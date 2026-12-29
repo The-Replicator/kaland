@@ -31,7 +31,19 @@ aside button{width:auto;margin:0;padding:0 .6rem}
 .face i{width:14px;height:14px;border-radius:50%;place-self:center;background:#8f231c;box-shadow:inset 0 2px 3px #0008}
 .spin{animation:tumble .7s linear infinite}.idle{animation:tumble 6s linear infinite}
 @keyframes tumble{to{transform:rotateX(360deg) rotateY(720deg)}}
-</style>
+
+body{background:radial-gradient(ellipse at 50% 0,#b5562b55,transparent 60%),radial-gradient(ellipse at 50% 100%,#000a,transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+main{position:relative;z-index:1}#dice{z-index:5}
+article,aside{border:1px solid #c9a24a;outline:4px double #c9a24a88;outline-offset:-9px;box-shadow:0 14px 40px #0009}
+article{animation:in .6s ease-out}@keyframes in{from{opacity:0;transform:translateY(18px) rotateX(8deg)}}
+h1,h2{text-shadow:0 2px 0 #c9a24a66}
+#art{display:block;width:100%;height:auto;border-radius:3px;margin-bottom:.75rem;border:2px solid #c9a24a}
+#bar button,article button,main>button{background-image:linear-gradient(90deg,#c9a24a33,transparent);border-color:#c9a24a;transition:transform .15s}article button:hover{transform:translateX(6px)}
+#hp{width:100%;height:10px;background:#0005;border-radius:5px;overflow:hidden}#hp div{height:100%;background:linear-gradient(90deg,#8f1f16,#e8623f);transition:width .6s}
+.hurt{animation:hurt .5s}@keyframes hurt{20%{transform:translateX(-10px);filter:sepia(1) saturate(5) hue-rotate(-40deg)}60%{transform:translateX(10px)}}
+.ember{position:fixed;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffb04a;box-shadow:0 0 8px 2px #ff7a1a;animation:up linear infinite;pointer-events:none}@keyframes up{to{transform:translate(40px,-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{border:2px solid #c9a24a;border-radius:6px;padding:.75rem;margin-top:1rem;box-shadow:0 8px 20px #0006}.card h3{margin:0;font-size:1.4rem}.card p{margin:.25rem 0}#set{background:var(--page);border:1px solid #c9a24a;border-radius:6px;padding:1rem;margin:.75rem 0}#set[hidden],#bar{display:none}#set h3{margin:0 0 .25rem}#set label{display:block;margin-top:.75rem}#set select,#set button{width:100%;margin:.25rem 0;padding:.6rem;font:inherit}#set #note{color:var(--ink)!important}#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:radial-gradient(circle,#1f3a36,#05080a);color:#f3ead0}#start h1{font-size:2.4rem}#start button{font:600 1.3rem Alegreya,Georgia,serif;padding:.9rem 2.5rem;border:2px solid #c9a24a;border-radius:6px;background:#c9a24a22;color:inherit}#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;gap:.6rem;align-items:center;width:max-content;max-width:92%;padding:.6rem 1rem;border-radius:2rem;border:1px solid #c9a24a;background:#10201e;color:#f3ead0;font-size:1rem}#toast[hidden]{display:none}#toast i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid #c9a24a55;border-top-color:#c9a24a;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}#win{position:fixed;inset:0;z-index:3;overflow:auto;background:var(--bg);padding:1rem}#win[hidden]{display:none}#win>div{max-width:36rem;margin:auto;background:var(--page);border:2px solid #c9a24a;border-radius:6px;padding:1.25rem}#win button,.hero{font:inherit;width:100%;padding:.6rem;margin-top:.5rem;color:var(--ink);background:#c9a24a22;border:1px solid #c9a24a;border-radius:4px}.hero.on{background:#c9a24a88;font-weight:700}</style>
 </head>
 <body>
 <main>
@@ -91,7 +103,15 @@ const B={
 23:{t:"A sárkány felüvölt.",foe:["Hamusárkány",11,14],c:[["Körülnézel a csatatéren",24]]},
 24:{t:"A sárkány elesett, a tojás kihűlt. A város megmenekült, de a diadal keserű.",end:1}
 };
-const BOOKS={a:["Az elsüllyedt harang",A],b:["A Hamusárkány, 1. fejezet",B]};let N=A;
+// ÚJ KALAND: elég a jeleneteit megírni, és egy bejegyzést felvenni ide.
+const STORIES={
+ a:{title:"Az elsüllyedt harang",nodes:A,cat:"fantasy",art:"tower",hard:1,thief:"ezüstkulcs",text:"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd.",
+    scene:n=>[2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower"},
+ b:{title:"A Hamusárkány, 1. fejezet",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
+    scene:n=>n<3?"tower":[6,8,9,11].includes(n)?"swamp":n===15||n>17?"dragon":"cave"}
+};
+const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
+const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=A;
 const KEY="harang1",$=i=>document.getElementById(i),d=()=>1+Math.floor(Math.random()*6);
 let S,pending=null,busy=false,talk=false,said={};
 let turn=0;
@@ -144,19 +164,6 @@ for(const k in BOOKS)btn(`Új játék: ${BOOKS[k][0]}`,()=>{S=fresh();S.story=k;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=fresh();menu();
 </script>
-<style>
-body{background:radial-gradient(ellipse at 50% 0,#b5562b55,transparent 60%),radial-gradient(ellipse at 50% 100%,#000a,transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
-main{position:relative;z-index:1}#dice{z-index:5}
-article,aside{border:1px solid #c9a24a;outline:4px double #c9a24a88;outline-offset:-9px;box-shadow:0 14px 40px #0009}
-article{animation:in .6s ease-out}@keyframes in{from{opacity:0;transform:translateY(18px) rotateX(8deg)}}
-h1,h2{text-shadow:0 2px 0 #c9a24a66}
-#art{display:block;width:100%;height:auto;border-radius:3px;margin-bottom:.75rem;border:2px solid #c9a24a}
-#bar button,article button,main>button{background-image:linear-gradient(90deg,#c9a24a33,transparent);border-color:#c9a24a;transition:transform .15s}article button:hover{transform:translateX(6px)}
-#hp{width:100%;height:10px;background:#0005;border-radius:5px;overflow:hidden}#hp div{height:100%;background:linear-gradient(90deg,#8f1f16,#e8623f);transition:width .6s}
-.hurt{animation:hurt .5s}@keyframes hurt{20%{transform:translateX(-10px);filter:sepia(1) saturate(5) hue-rotate(-40deg)}60%{transform:translateX(10px)}}
-.ember{position:fixed;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffb04a;box-shadow:0 0 8px 2px #ff7a1a;animation:up linear infinite;pointer-events:none}@keyframes up{to{transform:translate(40px,-105vh);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
 <script>
 function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"]}[k];
 let g=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><rect width="400" height="180" fill="url(#sky)"/>`;
@@ -169,7 +176,7 @@ if(k==="cave"){let d="M0 0H400V50";for(let x=400;x>0;x-=40)d+=`L${x-20} ${30+x*7
 if(k==="dragon"){path("M0 180V130L70 70L130 130L210 50L300 140L350 100L400 140V180Z","#170606");path("M140 180Q150 100 210 105Q270 100 280 180Z","#0a0202");path("M165 120L150 82L190 108ZM255 120L270 82L230 108Z","#0a0202");foe=1}
 if(foe)for(const x of [188,232])g+=`<ellipse cx="${x}" cy="138" rx="10" ry="5" fill="#ffd23f"><animate attributeName="ry" values="5;5;.5;5" dur="3s" repeatCount="indefinite"/></ellipse><rect x="${x-1}" y="134" width="2" height="8"/>`;
 return `<svg id="art" viewBox="0 0 400 180" aria-hidden="true">${g}</svg>`}
-function theme(){const n=S.at;if((S.story||"a")==="a")return [2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower";return n<3?"tower":[6,8,9,11].includes(n)?"swamp":n===15||n>17?"dragon":"cave"}
+function theme(){return STORIES[S.story||"a"].scene(S.at)}
 let lastHp=null;
 function decorate(isMenu){const p=$("page");p.style.animation="none";p.offsetWidth;p.style.animation="";
 p.insertAdjacentHTML("afterbegin",art(isMenu?"dragon":S.at?theme():(S.story==="b"?"cave":"tower"),!isMenu&&S.foe));
@@ -201,7 +208,6 @@ menu=()=>{ticket++;tape.pause();note("");menu1()};
 $("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
 for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
 </script>
-<style>.card{border:2px solid #c9a24a;border-radius:6px;padding:.75rem;margin-top:1rem;box-shadow:0 8px 20px #0006}.card h3{margin:0;font-size:1.4rem}.card p{margin:.25rem 0}</style>
 <script>
 const slot=k=>KEY+"_"+k;
 const load=k=>{try{return JSON.parse(localStorage.getItem(slot(k)))}catch(e){return null}};
@@ -210,7 +216,7 @@ put();
 const draw1=draw,restart1=restart,menu2=menu;
 draw=()=>{draw1();put()};
 restart=()=>{try{localStorage.removeItem(slot(S.story||"a"))}catch(e){}restart1()};
-const INFO={a:["tower",1,"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd."],b:["dragon",2,"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny."]};
+const INFO=fromStories(v=>[v.art,v.hard,v.text]);
 menu=()=>{menu2();const p=$("page");p.querySelectorAll("button,#art").forEach(e=>e.remove());
 for(const k in BOOKS){const [pic,hard,text]=INFO[k],save=load(k),c=document.createElement("div");c.className="card";
 c.innerHTML=art(pic).replaceAll("sky","sky"+k)+`<h3>${BOOKS[k][0]}</h3><p>${text}</p><p>Nehézség: ${"💀".repeat(hard)}</p>`;p.append(c);
@@ -220,7 +226,6 @@ if(live)add(`Folytatás (${save.at}. jelenet)`,()=>{S=save;said={};draw()});
 let sure=!live;add("Új játék",b=>{if(!sure){sure=true;b.textContent="Biztos? A mentés el fog veszni. Koppints újra.";return}S=fresh();S.story=k;said={};restart()})}};
 menu();
 </script>
-<style>#set{background:var(--page);border:1px solid #c9a24a;border-radius:6px;padding:1rem;margin:.75rem 0}#set[hidden],#bar{display:none}#set h3{margin:0 0 .25rem}#set label{display:block;margin-top:.75rem}#set select,#set button{width:100%;margin:.25rem 0;padding:.6rem;font:inherit}#set #note{color:var(--ink)!important}</style>
 <script>
 const opt=document.createElement("div");opt.id="set";opt.hidden=true;opt.innerHTML="<h3>Beállítások</h3>";
 const gear=document.createElement("button");gear.textContent="⚙️ Beállítások";gear.onclick=()=>{opt.hidden=!opt.hidden};
@@ -260,7 +265,6 @@ mb.onclick=()=>{musicOn=!musicOn;label();try{localStorage.setItem(KEY+"_music",m
 label();row("Főmenü zenéje",mb);
 document.addEventListener("click",sync);document.addEventListener("visibilitychange",()=>{if(AC)sync()});
 </script>
-<style>#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:radial-gradient(circle,#1f3a36,#05080a);color:#f3ead0}#start h1{font-size:2.4rem}#start button{font:600 1.3rem Alegreya,Georgia,serif;padding:.9rem 2.5rem;border:2px solid #c9a24a;border-radius:6px;background:#c9a24a22;color:inherit}</style>
 <script>
 function settings(open){opt.hidden=!open;$("page").hidden=open;gear.hidden=open;$("sheet").style.display=open?"none":"";scrollTo(0,0)}
 gear.onclick=()=>settings(true);
@@ -279,7 +283,7 @@ if(k==="horror"){o(300,55,32,"#c4252a");p("M0 180V145Q120 125 220 150T400 140V18
 if(k==="lany"){o(200,95,45,"#ffe3a8");p("M0 180V135Q100 95 200 135T400 125V180Z","#4f8f6b");for(let i=0;i<11;i++){const x=20+i*36,y=150+i*23%22;for(const [a,b] of [[0,-6],[6,0],[0,6],[-6,0]])o(x+a,y+b,5,i%2?"#ff6fa5":"#fff");o(x,y,4,"#ffd23f")}for(const [x,y] of [[85,60],[320,45]])p(`M${x} ${y}q-30-28-26 4q2 18 26-4q24 22 26 4q4-32-26-4Z`,"#d9468f");for(const [x,y] of [[40,30],[150,25],[260,35],[370,90]])p(`M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z`,"#fff")}
 if(k==="vicces"){o(200,92,66,"#ffd23f");o(176,72,15,"#fff");o(226,70,21,"#fff");o(180,75,6,"#222");o(220,66,8,"#222");p("M165 112Q200 165 240 108Z","#6b1520");p("M188 130Q203 160 220 128Z","#ff6f7d");for(let i=0;i<14;i++){const x=i<7?15+i*17:285+(i-7)*17,y=25+i*47%130;p(`M${x} ${y}l10 6`,"none",["#ff4f81","#7b4dff","#19b36b"][i%3])}}
 return `<svg id="art" viewBox="0 0 400 180" aria-hidden="true">${g}</svg>`}
-const CAT_OF={a:"fantasy",b:"fantasy"};
+const CAT_OF=fromStories(v=>v.cat);
 const count=k=>Object.keys(BOOKS).filter(b=>CAT_OF[b]===k).length;
 function openCat(key,name){menu5();const p=$("page"),ids=Object.keys(BOOKS);
 p.querySelectorAll(".card").forEach((c,i)=>{if(CAT_OF[ids[i]]!==key)c.remove()});
@@ -290,7 +294,6 @@ menu=()=>{menu5();const p=$("page");p.querySelectorAll(".card").forEach(c=>c.rem
 for(const [key,name,pic,text] of CATS){const n=count(key),b=btn("",()=>openCat(key,name));b.className="card";b.innerHTML=catArt(key)+`<h3>${name}</h3><p>${text}</p><p>${n?n+" kaland":"Hamarosan"}</p>`}};
 menu();
 </script>
-<style>#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;gap:.6rem;align-items:center;width:max-content;max-width:92%;padding:.6rem 1rem;border-radius:2rem;border:1px solid #c9a24a;background:#10201e;color:#f3ead0;font-size:1rem}#toast[hidden]{display:none}#toast i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid #c9a24a55;border-top-color:#c9a24a;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}</style>
 <script>
 const toast=document.createElement("div");toast.id="toast";toast.hidden=true;toast.setAttribute("role","status");document.body.append(toast);
 let fade=0;new MutationObserver(()=>{const m=$("note").textContent,busyNow=/készül|letölt|betölt/i.test(m);clearTimeout(fade);toast.hidden=!m;toast.innerHTML=busyNow?"<i></i>":"";toast.append(m);if(!busyNow)fade=setTimeout(()=>toast.hidden=true,4000)}).observe($("note"),{childList:true});
@@ -307,13 +310,12 @@ say0=async t=>{const me=++ticket;if(!ai||!aiBox.value)return say1(t);const all=c
 let i=0;try{note("A mesélő készül…");for(;i<parts.length;i++){const wav=await gen(parts[i]);if(me!==ticket||!talk)return;if(parts[i+1])gen(parts[i+1]).catch(()=>{});URL.revokeObjectURL(tape.src);tape.src=URL.createObjectURL(wav);tape.playbackRate=.92;const end=new Promise(r=>tape.addEventListener("ended",r,{once:true}));await tape.play();await end;if(me!==ticket)return}
 const x=S.at&&N[S.at];for(const c of x&&x.c&&!S.foe?x.c:[]){if(me!==ticket)return;await gen(cut(N[c[1]].t)[0])}}catch(e){if(me!==ticket)return;note("Az MI-hang itt nem indult el, a gépi hang szól.");say1(parts.slice(i).join(" "))}};
 </script>
-<style>#win{position:fixed;inset:0;z-index:3;overflow:auto;background:var(--bg);padding:1rem}#win[hidden]{display:none}#win>div{max-width:36rem;margin:auto;background:var(--page);border:2px solid #c9a24a;border-radius:6px;padding:1.25rem}#win button,.hero{font:inherit;width:100%;padding:.6rem;margin-top:.5rem;color:var(--ink);background:#c9a24a22;border:1px solid #c9a24a;border-radius:4px}.hero.on{background:#c9a24a88;font-weight:700}</style>
 <script>
 const win=document.createElement("div");win.id="win";win.hidden=true;document.body.append(win);
 function open_(html,extra){win.innerHTML=`<div>${html}</div>`;const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;win.firstChild.append(b)};extra&&extra(add);add("← Vissza",()=>win.hidden=true);win.hidden=false}
 const HEROES={harcos:["⚔️ Harcos","+1 ügyesség, +4 életerő"],tolvaj:["🗝️ Tolvaj","+2 szerencse, és nála van egy hasznos eszköz"],varazslo:["🔮 Varázsló","+2 gyógyital, +1 szerencse"]};
 function pickHero(k){const b=S.base||(S.base={sk:S.sk,hp:S.hp,lk:S.lk,pot:S.pot});Object.assign(S,b,{max:b.hp,inv:[],hero:k});
-if(k==="harcos"){S.sk++;S.hp+=4;S.max+=4}if(k==="tolvaj"){S.lk+=2;S.inv=[S.story==="b"?"vaskampó":"ezüstkulcs"]}if(k==="varazslo"){S.pot+=2;S.lk++}said={};draw()}
+if(k==="harcos"){S.sk++;S.hp+=4;S.max+=4}if(k==="tolvaj"){S.lk+=2;S.inv=[STORIES[S.story||"a"].thief]}if(k==="varazslo"){S.pot+=2;S.lk++}said={};draw()}
 const KEYT=KEY+"_tro";
 const troph=()=>{try{return JSON.parse(localStorage.getItem(KEYT))||[]}catch(e){return[]}};
 const award=id=>{const t=troph();if(!t.includes(id)){t.push(id);try{localStorage.setItem(KEYT,JSON.stringify(t))}catch(e){}}};
