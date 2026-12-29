@@ -291,5 +291,13 @@ const aiOn=()=>talk&&!!aiBox.value,show=()=>quick.textContent=aiOn()?"🔊 MI me
 quick.onclick=()=>{if(aiOn()){talk=false;ticket++;tape.pause();window.speechSynthesis&&speechSynthesis.cancel();turn++;note("");$("voice").textContent="Mesélő bekapcsolása"}else{aiBox.value=aiBox.value||"hu_HU-imre-medium";aiBox.onchange()}keep();show()};
 document.addEventListener("click",()=>setTimeout(show));document.addEventListener("change",()=>setTimeout(show));show();
 </script>
+<script>
+const made=new Map();let chain=Promise.resolve();
+function gen(s){const voiceId=aiBox.value,key=voiceId+s;if(!made.has(key)){const p=chain.then(()=>ai.predict({text:s,voiceId},x=>{if(x.total&&x.loaded<x.total)note(`Hang letöltése: ${Math.round(x.loaded/x.total*100)}%`)}));chain=p.catch(()=>{});p.catch(()=>made.delete(key));made.set(key,p);if(made.size>60)made.delete(made.keys().next().value)}return made.get(key)}
+const cut=t=>(t.match(/[^.!?…]+[.!?…”]*/g)||[t]).map(s=>s.trim()).filter(Boolean);
+say0=async t=>{const me=++ticket;if(!ai||!aiBox.value)return say1(t);const all=cut(t),parts=all.slice(0,1);for(let i=1;i<all.length;i+=2)parts.push(all.slice(i,i+2).join(" "));
+let i=0;try{note("A mesélő készül…");for(;i<parts.length;i++){const wav=await gen(parts[i]);if(me!==ticket||!talk)return;if(parts[i+1])gen(parts[i+1]).catch(()=>{});URL.revokeObjectURL(tape.src);tape.src=URL.createObjectURL(wav);tape.playbackRate=.92;const end=new Promise(r=>tape.addEventListener("ended",r,{once:true}));await tape.play();await end;if(me!==ticket)return}
+const x=S.at&&N[S.at];for(const c of x&&x.c&&!S.foe?x.c:[]){if(me!==ticket)return;await gen(cut(N[c[1]].t)[0])}}catch(e){if(me!==ticket)return;note("Az MI-hang itt nem indult el, a gépi hang szól.");say1(parts.slice(i).join(" "))}};
+</script>
 </body>
 </html>
