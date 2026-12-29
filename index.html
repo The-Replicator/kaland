@@ -216,5 +216,27 @@ if(live)add(`Folytatás (${save.at}. jelenet)`,()=>{S=save;said={};draw()});
 let sure=!live;add("Új játék",b=>{if(!sure){sure=true;b.textContent="Biztos? A mentés el fog veszni. Koppints újra.";return}S=fresh();S.story=k;said={};restart()})}};
 menu();
 </script>
+<style>#set{background:var(--page);border:1px solid #c9a24a;border-radius:6px;padding:1rem;margin:.75rem 0}#set[hidden],#bar{display:none}#set h3{margin:0 0 .25rem}#set label{display:block;margin-top:.75rem}#set select,#set button{width:100%;margin:.25rem 0;padding:.6rem;font:inherit}#set #note{color:var(--ink)!important}</style>
+<script>
+const opt=document.createElement("div");opt.id="set";opt.hidden=true;opt.innerHTML="<h3>Beállítások</h3>";
+const gear=document.createElement("button");gear.textContent="⚙️ Beállítások";gear.onclick=()=>{opt.hidden=!opt.hidden};
+$("sheet").before(gear,opt);
+const row=(title,...els)=>{const l=document.createElement("label");l.textContent=title;opt.append(l,...els)};
+const choose=(list,fn)=>{const s=document.createElement("select");list.forEach(([v,n])=>s.add(new Option(n,v)));s.onchange=()=>fn(s.value);return s};
+const setFont=v=>document.documentElement.style.fontSize=v||"";
+const setTheme=v=>v?document.documentElement.dataset.theme=v:delete document.documentElement.dataset.theme;
+const font=choose([["","Normál"],["115%","Nagy"],["130%","Nagyon nagy"]],setFont),look=choose([["","Automatikus"],["light","Világos"],["dark","Sötét"]],setTheme);
+row("Mesélő",$("voice"),aiBox,$("pick"));row("Dobás",$("shake"),$("note"));row("Betűméret",font);row("Megjelenés",look);
+const shakeOn=$("shake").onclick;
+$("shake").onclick=()=>{if(wanted){wanted=got=false;removeEventListener("devicemotion",motion);$("shake").textContent="Rázás bekapcsolása";note("")}else{$("shake").textContent="Rázás kikapcsolása";shakeOn()}};
+const keep=()=>setTimeout(()=>{try{localStorage.setItem(KEY+"_set",JSON.stringify({font:font.value,look:look.value,talk,ai:aiBox.value,pick:$("pick").value,shake:wanted}))}catch(e){}});
+opt.addEventListener("click",keep);opt.addEventListener("change",keep);
+let P={};try{P=JSON.parse(localStorage.getItem(KEY+"_set"))||{}}catch(e){}
+font.value=P.font||"";setFont(font.value);look.value=P.look||"";setTheme(look.value);
+if(P.talk){talk=true;$("voice").textContent="Mesélő kikapcsolása"}
+if(P.ai){aiBox.value=P.ai;import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm").then(m=>ai=m).catch(()=>{})}
+if(P.pick)setTimeout(()=>{fill();$("pick").value=P.pick},800);
+document.addEventListener("click",e=>{if(P.ai&&talk){tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{})}if(P.shake&&!wanted&&e.target!==$("shake"))$("shake").onclick()},{capture:true,once:true});
+</script>
 </body>
 </html>
