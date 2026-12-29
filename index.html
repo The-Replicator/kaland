@@ -400,5 +400,60 @@ const draw6=draw,sheet0=sheet;
 draw=()=>{draw6();if(S.story==="z"){unicum($("page"));unicum($("sheet"))}};
 sheet=()=>{sheet0();if(S.story==="z")unicum(win)};
 </script>
+<style>.crit{position:fixed;inset:0;z-index:4;pointer-events:none;animation:crit .8s forwards}@keyframes crit{from{background:var(--c)}to{background:transparent}}.pad{touch-action:none;user-select:none;height:200px;display:grid;place-items:center;font-size:5rem;border:3px dashed #c9a24a;border-radius:12px;cursor:pointer}.beat{width:110px;height:110px;border-radius:50%;background:#c9a24a;animation:beat .7s infinite}@keyframes beat{0%{transform:scale(1.35)}40%,100%{transform:scale(.8)}}</style>
+<script>
+// Élő főmenü és kategóriánkénti zene
+const MOOD={fantasy:[1,550],horror:[.5,800],lany:[1.5,500],vicces:[1.33,330]};let mood=[1,550];
+const tone0=tone;tone=(f,l,t,v)=>tone0(f*mood[0],l,t,v);
+const retune=m=>{mood=m;if(timer){clearInterval(timer);timer=setInterval(beat,m[1])}};
+const an=(a,v,d,b=0)=>`<animate attributeName="${a}" values="${v}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/>`;
+const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const LIVE=[
+ many(4,i=>`<circle cx="338" cy="62" r="4" fill="#ddd" opacity="0">${an("cx","338;395",3,i*.7)}${an("cy","62;20",3,i*.7)}${an("r","4;18",3,i*.7)}${an("opacity",".8;0",3,i*.7)}</circle>`),
+ `<path d="M120 0L100 60H122L95 125" fill="none" stroke="#fff" stroke-width="4" opacity="0">${an("opacity","0;0;1;0;1;0;0",4)}</path><rect width="400" height="180" fill="#fff" opacity="0">${an("opacity","0;0;.4;0;.2;0;0",4)}</rect>`,
+ many(9,i=>`<text x="${20+i*44}" y="180" font-size="18" fill="#ff5c93">♥${an("y","180;10",4,i*.45)}${an("opacity","1;0",4,i*.45)}</text>`),
+ many(28,i=>`<rect x="${i*15}" y="-10" width="6" height="10" fill="${["#ff4f81","#7b4dff","#19b36b","#ff9f1c"][i%4]}">${an("y","-10;190",2+i%4*.5,i*.13)}</rect>`)];
+const menu8=menu,openCat0=openCat;
+menu=()=>{retune([1,550]);menu8();$("page").querySelectorAll(".card svg").forEach((s,i)=>s.insertAdjacentHTML("beforeend",LIVE[i]||""))};
+openCat=(k,n)=>{openCat0(k,n);retune(MOOD[k])};
+// Kalandtérkép
+const seenKey=()=>KEY+"_seen_"+(S.story||"a");
+const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey()))||[]}catch(e){return[]}};
+function map(){const nodes=BOOKS[S.story||"a"][1],links=x=>[...(x.c||[]).map(c=>c[1]),...(x.luck||[])],depth={1:0},q=[1];
+while(q.length){const n=q.shift();for(const m of links(nodes[n]))if(!(m in depth)){depth[m]=depth[n]+1;q.push(m)}}
+const rows=[];for(const n in depth)(rows[depth[n]]=rows[depth[n]]||[]).push(+n);
+const at={};rows.forEach((r,y)=>r.forEach((n,x)=>at[n]=[(x+1)*320/(r.length+1),22+y*42]));
+const run=S.path||[],old=seen(),all=Object.keys(at);let lines="",dots="";
+for(const n of all){for(const m of links(nodes[n])){const hot=run.some((v,i)=>v==n&&run[i+1]==m);lines+=`<line x1="${at[n][0]}" y1="${at[n][1]}" x2="${at[m][0]}" y2="${at[m][1]}" stroke="${hot?"#e8a21c":"#8887"}" stroke-width="${hot?4:1}"/>`}
+const now=run.includes(+n),was=old.includes(+n);dots+=`<circle cx="${at[n][0]}" cy="${at[n][1]}" r="13" fill="${now?"#e8a21c":was?"#8a8f86":"#222"}"/><text x="${at[n][0]}" y="${at[n][1]+4}" text-anchor="middle" font-size="11" fill="#fff">${now||was?n:"?"}</text>`}
+open_(`<h2>🗺️ Kalandtérkép</h2><p>Arany: mostani utad. Szürke: korábban jártál ott. Még felfedezetlen: ${all.filter(n=>!old.includes(+n)).length} jelenet.</p><svg viewBox="0 0 320 ${rows.length*42+4}" width="100%">${lines}${dots}</svg>`)}
+const go7=go,draw8=draw;
+const advance=(n,msg)=>{(S.path=S.path||[]).push(n);const s=seen();if(!s.includes(n))try{localStorage.setItem(seenKey(),JSON.stringify([...s,n]))}catch(e){}go7(n,msg)};
+draw=()=>{draw8();if(S.at&&(S.hp<=0||N[S.at].end))btn("🗺️ Kalandtérkép",map)};
+// Minijátékok
+function game(title,play,done){busy=true;win.innerHTML=`<div><h2>${title}</h2><div></div></div>`;win.hidden=false;
+play(win.firstChild.lastChild,ok=>{win.firstChild.lastChild.innerHTML=`<h3>${ok?"Sikerült! 🎉":"Nem jött össze… 😬"}</h3>`;setTimeout(()=>{win.hidden=true;busy=false;done(ok)},1200)})}
+function drums(el,end){el.innerHTML=`<p>Koppints a körre, amikor a legnagyobb! 8 ütemből 5 kell.</p><div class="pad"><div class="beat"></div></div><h3></h3>`;
+const c=el.querySelector(".beat"),hits=new Set(),t0=performance.now();
+el.querySelector(".pad").onpointerdown=()=>{const t=performance.now()-t0,i=Math.round(t/700),ph=t-i*700;if(Math.abs(ph)<190&&i<=8&&i>0)hits.add(i);el.querySelector("h3").textContent=`Talált ütem: ${hits.size}`};
+c.style.animationDelay="0s";setTimeout(()=>end(hits.size>=5),6000)}
+function combo(el,end){const D=["⬆️","➡️","⬇️","⬅️"];let i=0,good=0,want=0,timer_=0,from=null;
+el.innerHTML=`<p>Húzd az ujjad a nyíl irányába! 4-ből 3 kell.</p><div class="pad"></div>`;const pad=el.querySelector(".pad");
+const next=()=>{if(i++===4)return end(good>=3);want=Math.random()*4|0;pad.textContent=D[want];timer_=setTimeout(next,2500)};
+const answer=d=>{if(i>4)return;clearTimeout(timer_);if(d===want)good++;next()};
+pad.onpointerdown=e=>{from=[e.clientX,e.clientY];pad.setPointerCapture(e.pointerId)};
+pad.onpointerup=e=>{if(!from)return;const x=e.clientX-from[0],y=e.clientY-from[1];from=null;if(Math.max(Math.abs(x),Math.abs(y))<30)return;answer(Math.abs(x)>Math.abs(y)?(x>0?1:3):(y>0?2:0))};
+next()}
+go=(n,msg)=>{const z=S.story==="z";
+if(z&&S.at===12&&n===14)return game("Mortal Kombat a kapuban",combo,ok=>advance(ok?13:14,ok?"FLAWLESS VICTORY! Goro félreáll.":"Goro nem hatódott meg."));
+if(z&&S.at===16&&n===18){const d=S.hero==="geris";return game(d?"Dobpárbaj":"Mortal Kombat",d?drums:combo,ok=>advance(ok?18:19,ok?"Pisti leesett állal bámul.":"Pisti vigyorog."))}
+advance(n,msg)};
+// Kritikus dobás
+const hit0=hit;
+hit=(x,y)=>{let m="",c="";if(x===12){S.foe.hp-=2;m="💥 DUPLA HATOS! Extra sebzés (−2). ";c="#ffd23faa"}
+if(x===2){S.hp--;m=S.story==="z"?"🙈 Dupla egyes! Elpattant egy húr, és arcon vágott. (−1) ":"🙈 Dupla egyes! Elestél a saját lábadban. (−1) ";c="#c0262699"}
+hit0(x,y);if(m){S.log=m+S.log;draw();const f=document.createElement("div");f.className="crit";f.style.setProperty("--c",c);document.body.append(f);setTimeout(()=>f.remove(),900);navigator.vibrate&&navigator.vibrate([80,60,160])}};
+menu();
+</script>
 </body>
 </html>
