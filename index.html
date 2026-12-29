@@ -265,5 +265,18 @@ const menu4=menu;menu=()=>{settings(false);menu4()};
 const start=document.createElement("div");start.id="start";start.innerHTML="<h1>Kaland, játék, kockázat</h1><p>A kockázat a tiéd.</p><button>Belépés</button>";
 start.querySelector("button").onclick=()=>start.remove();document.body.append(start);
 </script>
+<script>
+const CATS=[["fantasy","Fantasy történetek","tower","Sárkányok, boszorkányok, elveszett kincsek."],["horror","Horror történetek","swamp","Csak erős idegzetűeknek."],["lany","Történetek lányoknak","forest","Kalandok, ahol te vagy a hősnő."],["elborult","Elborult történetek","cave","Itt bármi megtörténhet."]];
+const CAT_OF={a:"fantasy",b:"fantasy"};
+const count=k=>Object.keys(BOOKS).filter(b=>CAT_OF[b]===k).length;
+function openCat(key,name){menu5();const p=$("page"),ids=Object.keys(BOOKS);
+p.querySelectorAll(".card").forEach((c,i)=>{if(CAT_OF[ids[i]]!==key)c.remove()});
+p.querySelector("h1").textContent=name;p.querySelector("p").textContent=count(key)?"Válassz történetet!":"Ide még nem készült kaland. Hamarosan!";
+btn("← Vissza a kategóriákhoz",()=>menu());scrollTo(0,0)}
+const menu5=menu;
+menu=()=>{menu5();const p=$("page");p.querySelectorAll(".card").forEach(c=>c.remove());p.querySelector("p").textContent="Válassz kategóriát!";
+for(const [key,name,pic,text] of CATS){const n=count(key),b=btn("",()=>openCat(key,name));b.className="card";b.innerHTML=art(pic).replaceAll("sky","sky-"+key)+`<h3>${name}</h3><p>${text}</p><p>${n?n+" kaland":"Hamarosan"}</p>`}};
+menu();
+</script>
 </body>
 </html>
