@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Az elsüllyedt harang</title>
+<meta name="claude:search" content="Magyar nyelvű, lapozgatós kaland-játék-kockázat könyv a böngészőben. Kockadobással harcolsz, szerencsét próbálsz és döntéseket hozol, hogy visszaszerezd a falu ellopott harangját, vagy egy másik történetben visszavidd egy sárkány tojását.">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f3a36;--page:#eef0e6;--ink:#1c211f;--red:#9c2f26;--line:#b9bfae;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a19;--page:#1b2624;--ink:#e3e6da;--red:#e0766a;--line:#43524d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a19;--page:#1b2624;--ink:#e3e6da;--red:#e0766a;--line:#43524d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.15rem/1.6 Alegreya,Georgia,serif}
+main{max-width:38rem;margin:auto;padding:1rem}
+article,aside{background:var(--page);padding:1.25rem 1.5rem;border-radius:3px}
+aside{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.75rem;font-size:1rem}
+aside[hidden]{display:none}
+h1{font-size:2rem;line-height:1.1;margin:0 0 .5rem}
+h2{text-align:center;font-size:2.5rem;color:var(--red);margin:0 0 .5rem}
+button{display:block;width:100%;margin-top:.6rem;padding:.65rem .9rem;font:500 1.05rem Alegreya,Georgia,serif;text-align:left;background:none;color:var(--ink);border:1px solid var(--line);border-radius:3px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--red);outline:2px solid var(--red)}
+aside button{width:auto;margin:0;padding:0 .6rem}
+#log{color:var(--red);font-weight:500}
+#bar{display:flex;gap:.5rem;margin-bottom:.75rem}#bar button{margin:0;text-align:center;background:var(--page)}
+#dice{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000c;color:#fff;font-size:5.5rem;line-height:1.1;z-index:5}#dice[hidden]{display:none}#dice small{font-size:1.3rem;text-align:center;padding:0 1rem}
+#dice>div{display:flex;gap:2.5rem;padding:1.2rem}
+.tilt{width:80px;height:80px;transform-style:preserve-3d;filter:none}
+.cube{width:80px;height:80px;position:relative;transform-style:preserve-3d}
+.face{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;border-radius:10px;background:linear-gradient(135deg,#fffdf4,#cfc9b4);border:1px solid #8d8770;backface-visibility:hidden}
+.face i{width:14px;height:14px;border-radius:50%;place-self:center;background:#8f231c;box-shadow:inset 0 2px 3px #0008}
+.spin{animation:tumble .7s linear infinite}.idle{animation:tumble 6s linear infinite}
+@keyframes tumble{to{transform:rotateX(360deg) rotateY(720deg)}}
+</style>
+</head>
+<body>
+<main>
+<div id="bar"><button id="voice">Mesélő bekapcsolása</button><button id="shake">Rázás bekapcsolása</button></div>
+<select id="pick" aria-label="Mesélő hangja" hidden style="width:100%;padding:.4rem"></select>
+<p id="note" style="color:#fff" role="status"></p>
+<div id="dice" hidden></div>
+<button onclick="if(!busy)menu()">Főmenü</button>
+<aside id="sheet"></aside>
+<article id="page" aria-live="polite"></article>
+</main>
+<script>
+const A={
+1:{t:"Gödörfalva harangját három éjjele elvitte a Lápi Boszorkány. Harang nélkül a köd egyre közelebb kúszik a házakhoz. Te vállaltad, hogy visszaszerzed. A torony a mocsár túloldalán áll.",c:[["Az erdei úton indulsz",2],["Átvágsz a lápon",3]]},
+2:{t:"A fenyvesben füstölgő kunyhót látsz. Az ajtaja résnyire nyitva.",c:[["Bekopogsz",4],["Továbbmész",5]]},
+4:{t:"Egy vak remete teát ad, majd a markodba nyom egy ezüstkulcsot. „A legfelső ajtóhoz” – suttogja.",item:"ezüstkulcs",c:[["Megköszönöd, és indulsz",5]]},
+5:{t:"Az ösvényen egy szürke farkas állja utadat, szeme sárgán izzik.",foe:["Szürke farkas",6,6],c:[["Tovább a toronyhoz",7]]},
+3:{t:"A zsombékok inognak a talpad alatt. Jó helyre lépsz?",luck:[7,6]},
+6:{t:"Derékig süllyedsz a sárba, és a piócák is megtalálnak, mire kimászol. (−4 életerő)",hp:-4,c:[["Vonszolod magad tovább",7]]},
+7:{t:"A félig elsüllyedt torony előtt állsz. A kapu nyitva, a falat pedig vastag borostyán futja be.",c:[["Belépsz a kapun",8],["Felmászol a borostyánon",9]]},
+9:{t:"Mászás közben reccsennek az indák.",luck:[10,11]},
+11:{t:"Leszakadsz, és a kapu elé zuhansz. (−3 életerő)",hp:-3,c:[["Bemész a kapun",8]]},
+8:{t:"A kapu mögött egy rozsdás páncélú csontváz emeli kardját.",foe:["Csontőr",7,8],c:[["Belépsz a nagyterembe",10]]},
+10:{t:"A nagyteremben egy vasalt láda áll. Lépcső visz fel a toronyba és le a pincébe.",c:[["Kinyitod a ládát",12],["Lemész a pincébe",14],["Felmész a lépcsőn",13]]},
+12:{t:"A ládában egy tükrös amulett lapul. Ahogy a nyakadba akasztod, biztosabbnak érzed a kezed. (+1 ügyesség)",item:"tükrös amulett",sk:1,c:[["Lemész a pincébe",14],["Felmész a lépcsőn",13]]},
+14:{t:"A pincepolcon poros gyógyitalt találsz.",pot:1,c:[["Visszamész, és fel a lépcsőn",13]]},
+13:{t:"A lépcső tetején tölgyfa ajtó, ezüst zárral.",c:[["Kinyitod az ezüstkulccsal",15,"ezüstkulcs"],["Betöröd a válladdal",16]]},
+16:{t:"Az ajtó végül enged, de a vállad megsínyli. (−3 életerő)",hp:-3,c:[["Belépsz",15]]},
+15:{t:"A harang a szoba közepén lebeg. Mögötte a Lápi Boszorkány kacag fel.",c:[["Kardot rántasz",19],["Felmutatod a tükrös amulettet",18,"tükrös amulett"]]},
+19:{t:"A boszorkány körmei pengeként villannak.",foe:["Lápi Boszorkány",9,10],c:[["A haranghoz lépsz",17]]},
+18:{t:"Meglátja saját arcát, felsikolt, és ereje elszivárog. De még harcol!",foe:["Meggyengült boszorkány",6,6],c:[["A haranghoz lépsz",17]]},
+17:{t:"Megkondítod a harangot. A köd szétfoszlik, és Gödörfalva hősként ünnepel. Győztél!",end:1}
+};
+const B={
+1:{t:"Sóvárban három napja forr a kutak vize. Vendel, a bányaváros csillagásza ellopta a Hamusárkány tojását, és a föld alá menekült vele. Ha a sárkány felébred, a város elhamvad. Vissza kell vinned a tojást.",c:[["Előbb körülnézel a piacon",2],["Egyenesen a bányába mész",3]]},
+2:{t:"A félkarú kovácsné végigmér, aztán a kezedbe ad egy háromágú vaskampót. „Odalent több a szakadék, mint a híd.”",item:"vaskampó",c:[["Indulsz a bányába",3]]},
+3:{t:"A lejárat alján két út nyílik: egy függőleges akna létrával, és egy régi csillesín a sötétbe.",c:[["Lemászol az aknán",4],["Követed a síneket",5]]},
+4:{t:"A létra fokai sótól fehérek és korhadtak.",luck:[6,7]},
+7:{t:"Egy fok kettétörik alattad, és nagyot esel. (−3 életerő)",hp:-3,c:[["Feltápászkodsz",6]]},
+5:{t:"Egy felborult csille mögül sápadt, hosszú karú lény mászik elő.",foe:["Vájárrém",6,7],c:[["Továbbmész",6]]},
+6:{t:"Földalatti tó csillog előtted. Egy lyukas csónak ring a parton, a fal mentén pedig keskeny párkány vezet.",c:[["Evezel",8],["A párkányon mész",9]]},
+8:{t:"Félúton páncélos fejű hal veti át magát a csónak peremén.",foe:["Sótestű csuka",6,6],c:[["Partra evezel",10]]},
+9:{t:"A párkány síkos, alattad fekete a víz.",luck:[10,11]},
+11:{t:"Belecsúszol a jeges tóba, és alig jutsz ki. (−3 életerő)",hp:-3,c:[["Dideregve továbbmész",10]]},
+10:{t:"Vendel rejtekhelyére érsz: könyvek, gyertyacsonkok, egy íróasztal és egy kis kamra.",c:[["Átkutatod az asztalt",12],["Benézel a kamrába",14],["Sietsz tovább",13]]},
+12:{t:"Egy csillagtérképet találsz. A szélén reszkető írás: a tojással akarta meggyógyítani beteg lányát.",item:"csillagtérkép",c:[["Benézel a kamrába",14],["Sietsz tovább",13]]},
+14:{t:"A polcon egy üveg gyógyital árválkodik.",pot:1,c:[["Sietsz tovább",13]]},
+13:{t:"Széles szakadék állja utadat. Kötélhíd lóg fölötte, foszladozva.",c:[["Átlendülsz a vaskampóval",15,"vaskampó"],["Átmész a hídon",16]]},
+16:{t:"A kötelek nyikorognak minden lépésnél.",luck:[15,17]},
+17:{t:"A híd leszakad, te pedig a túlsó falnak csapódsz, és felkapaszkodsz. (−4 életerő)",hp:-4,c:[["Tovább",15]]},
+15:{t:"A mélyben épített csillagda kapuját rézből kovácsolt őr védi.",foe:["Rézőr",8,8],c:[["Belépsz a csillagdába",18]]},
+18:{t:"Vendel a tojást szorongatja. „Nem adhatom vissza!” A padló alatt valami hatalmas megmozdul.",c:[["Rátámadsz",19],["Elé tartod a csillagtérképet, és a lányáról kérdezed",20,"csillagtérkép"]]},
+19:{t:"Vendel görbe kardot ránt.",foe:["Vendel",8,8],c:[["Felkapod a tojást",21]]},
+20:{t:"Vendel összeroskad. „A lányom sem akarná, hogy a város fizessen érte.” Átadja a tojást.",c:[["Átveszed",21]]},
+21:{t:"A padló felhasad, és a Hamusárkány izzó feje emelkedik eléd.",c:[["Leteszed a tojást, és letérdelsz",22],["Kardot emelsz",23]]},
+22:{t:"A sárkány sokáig néz, majd a tojással együtt visszasüllyed. Egy meleg pikkelyt hagy hátra Vendel lányának. Győztél!",end:1},
+23:{t:"A sárkány felüvölt.",foe:["Hamusárkány",11,14],c:[["Körülnézel a csatatéren",24]]},
+24:{t:"A sárkány elesett, a tojás kihűlt. A város megmenekült, de a diadal keserű.",end:1}
+};
+const BOOKS={a:["Az elsüllyedt harang",A],b:["A Hamusárkány, 1. fejezet",B]};let N=A;
+const KEY="harang1",$=i=>document.getElementById(i),d=()=>1+Math.floor(Math.random()*6);
+let S,pending=null,busy=false,talk=false,said={};
+let turn=0;
+const voices=()=>speechSynthesis.getVoices().filter(v=>v.lang.startsWith("hu")).sort((a,b)=>/natural|neural|enhanced|premium/i.test(b.name)-/natural|neural|enhanced|premium/i.test(a.name));
+function say(t){if(!talk||!window.speechSynthesis)return;speechSynthesis.cancel();const me=++turn,list=voices(),v=list.find(v=>v.name===$("pick").value)||list[0],parts=t.match(/[^.!?…]+[.!?…”]*/g)||[];let i=0;
+const next=()=>{if(me!==turn||!talk||i>=parts.length)return;const s=parts[i++].trim(),u=new SpeechSynthesisUtterance(s);u.lang="hu-HU";if(v)u.voice=v;u.rate=/!$/.test(s)?.92:.82;u.pitch=/!$/.test(s)?1:/\?$/.test(s)?.95:.85;u.onend=()=>setTimeout(next,/…$/.test(s)?900:500);speechSynthesis.speak(u)};next()}
+function fill(){const e=$("pick"),old=e.value;e.innerHTML="";voices().forEach(v=>e.add(new Option(v.name,v.name)));if(old)e.value=old;e.hidden=e.length<2}
+if(window.speechSynthesis){speechSynthesis.onvoiceschanged=fill;setTimeout(fill,0)}
+let shaken=null,wanted=false;
+function cube(n,r){const P=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],A=["","rotateY(90deg)","rotateX(90deg)","rotateX(-90deg)","rotateY(-90deg)","rotateY(180deg)"],T=["","rotateY(-90deg)","rotateX(-90deg)","rotateX(90deg)","rotateY(90deg)","rotateY(180deg)"];
+const faces=P.map((p,k)=>`<span class="face" style="transform:${A[k]} translateZ(40px)">${p.map(c=>`<i style="grid-area:${(c/3|0)+1}/${c%3+1}"></i>`).join("")}</span>`).join("");
+return `<span class="tilt"><span class="cube${r?" spin":""}" style="display:block;transform:${r?"":T[n-1]}">${faces}</span></span>`}
+function anim(rows,done){busy=true;const e=$("dice");e.hidden=false;let spin=0,stop=0,over=false;
+const show=(r,msg)=>e.innerHTML=rows.map(([name,v])=>`<small>${name}</small><div>${v.map(n=>cube(n,r)).join("")}</div>`).join("")+`<small>${msg||""}</small>`;
+const roll=()=>{if(!spin){spin=1;show(true)}};
+const finish=()=>{if(over)return;over=true;shaken=null;e.onclick=null;clearInterval(spin);clearTimeout(stop);rows.forEach(([,v])=>v.forEach((_,i)=>v[i]=d()));show(false);navigator.vibrate&&navigator.vibrate(60);setTimeout(()=>{e.hidden=true;busy=false;done()},1300)};
+if(wanted){show(false,got?"Rázd a telefont! A kockák akkor állnak meg, amikor abbahagyod. (Koppintással is dobhatsz.)":"Rázd a telefont! Ha nem történik semmi, az oldal nem kap mozgásadatot: koppints a dobáshoz.");e.querySelectorAll(".cube").forEach(c=>c.classList.add("idle"));shaken=()=>{roll();clearTimeout(stop);stop=setTimeout(finish,600)};e.onclick=()=>{e.onclick=null;roll();stop=setTimeout(finish,900)}}else{roll();stop=setTimeout(finish,900)}}
+function fresh(){const sk=d()+6,hp=d()+d()+12,lk=d()+6;return{at:0,sk,hp,max:hp,lk,pot:1,inv:[],foe:null,log:""}}
+function go(n,msg){const x=N[n];S.at=n;S.log=msg||"";S.hp+=x.hp||0;S.sk+=x.sk||0;S.pot+=x.pot||0;if(x.item)S.inv.push(x.item);S.foe=x.foe?{name:x.foe[0],sk:x.foe[1],hp:x.foe[2]}:null;draw();scrollTo(0,0)}
+function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$("page").append(b);return b}
+function restart(){said={};const st=S.story;S=fresh();S.story=st;draw()}
+function fight(){if(busy)return;const r=[d(),d()],q=[d(),d()];anim([["Te",r],[S.foe.name,q]],()=>hit(r[0]+r[1],q[0]+q[1]))}
+function hit(x,y){const f=S.foe,a=x+S.sk,b=y+f.sk;
+let r=`Te: ${a}, ellenfél: ${b}. `;
+if(a>b){f.hp-=2;r+="Eltaláltad! (−2)"}else if(b>a){S.hp-=2;r+="Megsebzett! (−2 életerő)"}else r+="Kivédtétek egymást.";
+if(f.hp<=0){r+=` Legyőzted: ${f.name}.`;S.foe=null}S.log=r;draw()}
+function luck(){if(busy)return;const v=[d(),d()];anim([["Szerencsepróba",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;go(N[S.at].luck[ok?0:1],`Szerencsepróba: ${r}. `+(ok?"Szerencséd volt!":"Nincs szerencséd."))})}
+function draw(){
+try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+N=BOOKS[S.story||"a"][1];const p=$("page"),s=$("sheet");p.innerHTML="";s.innerHTML="";pending=null;s.hidden=!S.at;
+if(!S.at){p.innerHTML=`<h1>${BOOKS[S.story||"a"][0]}</h1><p>Kaland, játék, kockázat: te vagy a hős. A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p")].map(x=>x.textContent).join(" "));return}
+s.innerHTML=`<span>Ügyesség <b>${S.sk}</b></span><span>Életerő <b>${Math.max(0,S.hp)}/${S.max}</b></span><span>Szerencse <b>${S.lk}</b></span><span>Tárgyak: ${S.inv.join(", ")||"nincs"}</span>`;
+if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end){const b=document.createElement("button");b.textContent=`Gyógyital (${S.pot})`;b.onclick=()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw()};s.append(b)}
+const x=N[S.at],dead=S.hp<=0;
+p.innerHTML=`<h2>${S.at}</h2><p>${x.t}</p><p id="log">${S.log}</p>`;
+if(dead){p.insertAdjacentHTML("beforeend","<p><b>Elfogyott az életerőd. A kalandod itt véget ért.</b></p>");btn("Új kalandot kezdek",restart)}
+else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name}: ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
+else if(x.luck){btn("Próbára teszem a szerencsémet",luck);pending=luck}
+else if(x.end)btn("Új kalandot kezdek",restart);
+else x.c.forEach(([l,to,need])=>{const b=btn(l,()=>go(to));if(need&&!S.inv.includes(need)){b.disabled=true;b.textContent+=` (nincs: ${need})`;b.style.opacity=.5}})
+if(said.at!==S.at)say(S.log+" "+x.t+(dead?" A kalandod véget ért.":""));else if(said.log!==S.log)say(S.log+(dead?" A kalandod véget ért.":""));said={at:S.at,log:S.log}
+}
+$("voice").onclick=()=>{if(!window.speechSynthesis){$("note").textContent="Ez a böngésző nem tud felolvasni.";return}talk=!talk;$("voice").textContent=talk?"Mesélő kikapcsolása":"Mesélő bekapcsolása";if(talk)say($("page").querySelector("p").textContent);else speechSynthesis.cancel()};
+let last=null,got=false,cool=0;
+function motion(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;got=true;if(last&&Math.abs(a.x-last.x)+Math.abs(a.y-last.y)+Math.abs(a.z-last.z)>18){if(!busy&&pending&&Date.now()>cool)pending();if(shaken){shaken();cool=Date.now()+2500}}last={x:a.x,y:a.y,z:a.z}}
+$("shake").onclick=async()=>{wanted=true;const n=$("note"),no="A rázás itt nem elérhető, dobj a gombbal.";try{const M=window.DeviceMotionEvent;if(!M)throw 0;if(M.requestPermission&&await M.requestPermission()!=="granted")throw 0;addEventListener("devicemotion",motion);n.textContent="Rázd meg a telefont, amikor dobnod kell.";setTimeout(()=>{if(!got)n.textContent=no},1500)}catch(e){n.textContent=no}};
+function menu(){pending=null;said={};window.speechSynthesis&&speechSynthesis.cancel();turn++;const s=$("sheet");s.innerHTML="";s.hidden=true;$("page").innerHTML="<h1>Kaland, játék, kockázat</h1><p>Válassz történetet!</p>";
+if(S.at)btn(`Folytatás: ${BOOKS[S.story||"a"][0]}`,()=>draw());
+for(const k in BOOKS)btn(`Új játék: ${BOOKS[k][0]}`,()=>{S=fresh();S.story=k;draw()})}
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=fresh();menu();
+</script>
+<style>
+body{background:radial-gradient(ellipse at 50% 0,#b5562b55,transparent 60%),radial-gradient(ellipse at 50% 100%,#000a,transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+main{position:relative;z-index:1}#dice{z-index:5}
+article,aside{border:1px solid #c9a24a;outline:4px double #c9a24a88;outline-offset:-9px;box-shadow:0 14px 40px #0009}
+article{animation:in .6s ease-out}@keyframes in{from{opacity:0;transform:translateY(18px) rotateX(8deg)}}
+h1,h2{text-shadow:0 2px 0 #c9a24a66}
+#art{display:block;width:100%;height:auto;border-radius:3px;margin-bottom:.75rem;border:2px solid #c9a24a}
+#bar button,article button,main>button{background-image:linear-gradient(90deg,#c9a24a33,transparent);border-color:#c9a24a;transition:transform .15s}article button:hover{transform:translateX(6px)}
+#hp{width:100%;height:10px;background:#0005;border-radius:5px;overflow:hidden}#hp div{height:100%;background:linear-gradient(90deg,#8f1f16,#e8623f);transition:width .6s}
+.hurt{animation:hurt .5s}@keyframes hurt{20%{transform:translateX(-10px);filter:sepia(1) saturate(5) hue-rotate(-40deg)}60%{transform:translateX(10px)}}
+.ember{position:fixed;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffb04a;box-shadow:0 0 8px 2px #ff7a1a;animation:up linear infinite;pointer-events:none}@keyframes up{to{transform:translate(40px,-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"]}[k];
+let g=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><rect width="400" height="180" fill="url(#sky)"/>`;
+if(k!=="cave")g+=`<circle cx="320" cy="45" r="24" fill="#ffeec2"/><circle cx="320" cy="45" r="36" fill="#ffeec2" opacity=".2"/>`;
+const path=(d,f)=>g+=`<path d="${d}" fill="${f}"/>`;
+if(k==="forest")for(let i=0;i<12;i++){const x=i*36,h=60+i*37%55;path(`M${x-26} 180L${x} ${180-h}L${x+26} 180Z`,i%2?"#0c1d1a":"#173129")}
+if(k==="swamp"){path("M0 130Q100 110 200 135T400 125V180H0Z","#16251c");for(let i=0;i<30;i++)path(`M${i*14} 180q${i%3*4-4} -30 ${i%5*3-6} -${30+i*23%35}l3 0q0 30 3 ${30+i*23%35}Z`,"#0b140e")}
+if(k==="tower"){path("M0 150Q90 120 170 140T400 135V180H0Z","#17102b");path("M150 180V60h-8V40h12v10h10V40h14v10h10V40h12v20h-8v120Z","#0d0918");path("M169 90a7 7 0 0 1 14 0v14h-14Z","#ffc14d")}
+if(k==="cave"){let d="M0 0H400V50";for(let x=400;x>0;x-=40)d+=`L${x-20} ${30+x*7%60}L${x-40} 25`;path(d+"Z","#05060c");path("M0 180V120L60 150L120 135L200 165L280 140L340 160L400 115V180Z","#05060c");path("M190 150l10-28 10 28-10 8Z","#7ff3e0")}
+if(k==="dragon"){path("M0 180V130L70 70L130 130L210 50L300 140L350 100L400 140V180Z","#170606");path("M140 180Q150 100 210 105Q270 100 280 180Z","#0a0202");path("M165 120L150 82L190 108ZM255 120L270 82L230 108Z","#0a0202");foe=1}
+if(foe)for(const x of [188,232])g+=`<ellipse cx="${x}" cy="138" rx="10" ry="5" fill="#ffd23f"><animate attributeName="ry" values="5;5;.5;5" dur="3s" repeatCount="indefinite"/></ellipse><rect x="${x-1}" y="134" width="2" height="8"/>`;
+return `<svg id="art" viewBox="0 0 400 180" aria-hidden="true">${g}</svg>`}
+function theme(){const n=S.at;if((S.story||"a")==="a")return [2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower";return n<3?"tower":[6,8,9,11].includes(n)?"swamp":n===15||n>17?"dragon":"cave"}
+let lastHp=null;
+function decorate(isMenu){const p=$("page");p.style.animation="none";p.offsetWidth;p.style.animation="";
+p.insertAdjacentHTML("afterbegin",art(isMenu?"dragon":S.at?theme():(S.story==="b"?"cave":"tower"),!isMenu&&S.foe));
+if(isMenu||!S.at){lastHp=null;return}
+$("sheet").insertAdjacentHTML("beforeend",`<div id="hp"><div style="width:${Math.max(0,S.hp/S.max*100)}%"></div></div>`);
+if(lastHp!==null&&S.hp<lastHp){p.style.animation="";p.classList.remove("hurt");p.offsetWidth;p.classList.add("hurt");navigator.vibrate&&navigator.vibrate(150)}else p.classList.remove("hurt");lastHp=S.hp}
+const draw0=draw,menu0=menu;
+draw=()=>{draw0();decorate()};
+menu=()=>{menu0();decorate(true)};
+decorate(true);
+const tape=new Audio(),say1=say,menu1=menu;let say0=say1;
+let ai=null,ticket=0;
+const note=m=>$("note").textContent=m;
+tape.addEventListener("play",()=>note(""));
+const aiBox=document.createElement("select");aiBox.setAttribute("aria-label","MI mesélő");aiBox.style.cssText="width:100%;padding:.5rem;margin-bottom:.5rem";
+[["","MI mesélő: kikapcsolva"],["hu_HU-imre-medium","MI mesélő: Imre"],["hu_HU-anna-medium","MI mesélő: Anna"],["hu_HU-berta-medium","MI mesélő: Berta"]].forEach(([v,n])=>aiBox.add(new Option(n,v)));
+$("bar").after(aiBox);
+say0=async t=>{const me=++ticket;if(!ai||!aiBox.value)return say1(t);try{note("A mesélő készül…");const wav=await ai.predict({text:t,voiceId:aiBox.value},p=>{if(p.total)note(`Hang letöltése: ${Math.round(p.loaded/p.total*100)}%`)});if(me!==ticket||!talk)return;URL.revokeObjectURL(tape.src);tape.src=URL.createObjectURL(wav);tape.playbackRate=.92;await tape.play()}catch(e){if(me!==ticket)return;note("Az MI-hang itt nem indult el, a gépi hang szól.");say1(t)}};
+aiBox.onchange=async()=>{ticket++;tape.pause();if(!aiBox.value){note("");return}
+tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{});
+talk=true;$("voice").textContent="Mesélő kikapcsolása";note("MI-hang betöltése…");
+try{ai=ai||await import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm");const p=$("page").querySelector("p");say(p.textContent)}catch(e){note("Az MI-hang itt nem tölthető be.")}};
+say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];if(x&&t.includes(x.t)){tape.src=`hang/${S.story||"a"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError")say0(t)})}else say0(t)};
+menu=()=>{ticket++;tape.pause();menu1()};
+$("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
+for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
+</script>
+</body>
+</html>
