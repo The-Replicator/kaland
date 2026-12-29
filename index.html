@@ -192,7 +192,7 @@ aiBox.onchange=async()=>{ticket++;tape.pause();if(!aiBox.value){note("");return}
 tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{});
 talk=true;$("voice").textContent="Mesélő kikapcsolása";note("MI-hang betöltése…");
 try{ai=ai||await import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm");const p=$("page").querySelector("p");say(p.textContent)}catch(e){note("Az MI-hang itt nem tölthető be.")}};
-say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];if(x&&t.includes(x.t)){tape.src=`hang/${S.story||"a"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError")say0(t)})}else say0(t)};
+say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];tape.onended=null;const o=x&&!S.foe&&!x.luck&&!x.end&&S.hp>0?x.c.filter(c=>!c[2]||S.inv.includes(c[2])).map(c=>c[0]):[],q=o.length?` Mit választasz: ${o.join(", vagy ")}?`:"";if(x&&t.includes(x.t)){tape.onended=()=>{tape.onended=null;if(q)say0(q)};tape.src=`hang/${S.story||"a"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError"){tape.onended=null;say0(t+q)}})}else say0(t+q)};
 menu=()=>{ticket++;tape.pause();menu1()};
 $("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
 for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
