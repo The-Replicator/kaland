@@ -122,9 +122,9 @@ const B={
 };
 // ÚJ KALAND: elég a jeleneteit megírni, és egy bejegyzést felvenni ide.
 const STORIES={
- a:{title:"Az elsüllyedt harang",nodes:A,cat:"fantasy",art:"tower",hard:1,thief:"ezüstkulcs",text:"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd.",
+ a:{flee:{5:3,8:9},title:"Az elsüllyedt harang",nodes:A,cat:"fantasy",art:"tower",hard:1,thief:"ezüstkulcs",text:"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd.",
     scene:n=>[2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower"},
- b:{title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
+ b:{flee:{5:4,8:9,34:33},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
     scene:n=>n<3||(n>=27&&n<=32)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
@@ -220,7 +220,7 @@ aiBox.onchange=async()=>{ticket++;tape.pause();if(!aiBox.value){note("");return}
 tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{});
 talk=true;$("voice").textContent="Mesélő kikapcsolása";note("MI-hang betöltése…");
 try{ai=ai||await makeAI();const p=$("page").querySelector("p");say(p.textContent)}catch(e){note("Az MI-hang itt nem tölthető be.")}};
-say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];tape.onended=null;const o=x&&!S.foe&&!x.luck&&!x.end&&S.hp>0?x.c.filter(c=>!c[2]||S.inv.includes(c[2])).map(c=>c[0]):[],q=o.length?` Mit választasz: ${o.join(", vagy ")}?`:"";if(x&&t.includes(x.t)){tape.onended=()=>{tape.onended=null;if(q)say0(q)};tape.src=`hang/${S.story||"a"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError"){tape.onended=null;say0(t+q)}})}else say0(t+q)};
+say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];tape.onended=null;const o=x&&!S.foe&&!x.luck&&!x.end&&S.hp>0?x.c.filter(c=>!c[2]||S.inv.includes(c[2])).map(c=>c[0]):[],q=S.foe&&S.hp>0&&STORIES[S.story||"a"].flee[S.at]&&S.noflee!==S.at?" Mit választasz: megküzdesz, vagy visszafordulsz?":o.length?` Mit választasz: ${o.join(", vagy ")}?`:"";if(x&&t.includes(x.t)){tape.onended=()=>{tape.onended=null;if(q)say0(q)};tape.src=`hang/${S.story||"a"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError"){tape.onended=null;say0(t+q)}})}else say0(t+q)};
 menu=()=>{ticket++;tape.pause();note("");menu1()};
 $("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
 for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
@@ -348,6 +348,11 @@ if(S.at&&N[S.at].end&&S.hp>0)award(k+":end"+S.at);
 if(!S.at){const go_=[...$("page").querySelectorAll("button")].find(b=>b.textContent==="Elindulok");if(!go_)return;go_.hidden=!S.hero;for(const h in HEROES){const b=document.createElement("button");b.className="hero"+(S.hero===h?" on":"");b.innerHTML=`${HEROES[h][0]}<br><small>${HEROES[h][1]}</small>`;b.onclick=()=>pickHero(h);go_.before(b)}if(S.hero)go_.before(document.createTextNode(`Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}`));else go_.before(document.createTextNode("Válassz hőst az induláshoz!"))}};
 menu=()=>{menu6();bag.hidden=true;win.hidden=true;btn("🏆 Trófeaterem",trophies);btn("📜 Játékszabályok",rules)};
 menu();
+</script>
+<script>
+const draw5=draw,go5=go;
+go=(n,msg)=>{S.noflee=null;go5(n,msg)};
+draw=()=>{draw5();const to=STORIES[S.story||"a"].flee[S.at];if(S.foe&&S.hp>0&&to&&S.noflee!==S.at){const flee=()=>{if(busy)return;const v=[d(),d()];anim([["Szerencsepróba a meneküléshez",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;if(ok)return go(to,`Szerencsepróba: ${r}. Sikerült elmenekülnie!`);S.noflee=S.at;S.hp-=2;S.log=`Szerencsepróba: ${r}. Nem sikerült elfutnod, így harcolnod kell! (−2 életerő)`;draw()})};btn("↩️ Visszafordulok (szerencsepróba)",flee)}};
 </script>
 </body>
 </html>
