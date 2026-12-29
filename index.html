@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Az elsüllyedt harang</title>
-<meta name="claude:search" content="Magyar nyelvű, lapozgatós kaland-játék-kockázat könyv a böngészőben. Kockadobással harcolsz, szerencsét próbálsz és döntéseket hozol, hogy visszaszerezd a falu ellopott harangját, vagy egy másik történetben visszavidd egy sárkány tojását.">
+<meta name="claude:search" content="Magyar nyelvű, lapozgatós kaland-játék-kockázat könyv a böngészőben. Kockadobással harcolsz, szerencsét próbálsz és döntéseket hozol, hogy visszaszerezd a falu ellopott harangját, vagy egy másik történetben visszavidd egy sárkány tojását, vagy megszerezd a Baziliszkusz Szemét Feketehomokban.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1f3a36;--page:#eef0e6;--ink:#1c211f;--red:#9c2f26;--line:#b9bfae;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
@@ -121,11 +121,46 @@ const B={
 41:{t:"A boltozás magával temeti a sót. A város megmenekült, de a bánya örökre elveszett, és a sóváriaknak új életet kell kezdeniük. Túlélted, és ez is valami.",end:1}
 };
 // ÚJ KALAND: elég a jeleneteit megírni, és egy bejegyzést felvenni ide.
+
+const C={
+1:{t:"Feketehomok kikötőjének sötét utcái fölött köd gomolyog. A Tolvajok klánjának szalonjában Rannik, a klánmestere vár rád. A próbád egyszerűnek tűnik: meg kell szerezned Brass kereskedő legendás drágakövét, a Baziliszkusz Szemét. A kő állítólag képes kővé változtatni azt, aki túl sokáig néz bele. Egyetlen éjszakád van, hogy megszerezd, és visszatérj vele.",c:[["Előbb információt szerzel a Kereskedők Céhénél",2],["Brass házához indulsz",3],["A Hurkok sikátoraiban keresel kapcsolatot",4]]},
+2:{t:"A Kereskedők Céhének kapujában egy mogorva írnok állja utadat. Pénzért cserébe elárulja, hogy Brass házának őrségét éjfélkor váltják, a drágakövet pedig egy belső szobában őrzik. Azt is megtudod, hogy a ház régi vízvezetéke a pincébe vezet.",c:[["Brass házához mész",3],["A vízvezeték bejáratát keresed",5]]},
+3:{t:"Brass háza a Mezõ Kapu közelében áll. Magas kőfal, kovácsoltvas kapu és két őr védi. Az egyik őr időnként elbóbiskol, a másik a sikátort figyeli.",c:[["Megpróbálod elterelni az őrök figyelmét",6],["A falon át próbálsz bejutni",7],["Visszavonulsz, és a vízvezetéket keresed",5]]},
+4:{t:"A Hurkokban egy félkarú koldus, Bargo szólít meg. Régen katona volt, most minden apró hírért cserébe alamizsnát kér. Elmondja, hogy Brass házának pincéjében egy régi alagút húzódik, de a lejáratot egy csapóajtó rejti.",c:[["Adsz Bargónak egy aranyat, és megjegyzed a tanácsát",5],["Nem bízol benne, és Brass házához mész",3]]},
+5:{t:"A vízvezeték bejárata egy omladozó raktár mögött rejtőzik. A nyirkos lépcső lefelé vezet. A falon friss karcolásokat látsz, mintha valaki nemrég járt volna odalent.",c:[["Lemész a járatba",8],["Megvizsgálod a raktárat",9]]},
+6:{t:"Egy részeg matrózt szólítasz meg, és hangos szóváltást kezdesz vele a kapu előtt. Az őrök odafordulnak. A pillanatnyi zűrzavarban átsurransz a kapun, de az egyik őr észrevesz.",c:[["Futásnak eredsz a belső udvar felé",10],["Megpróbálod ártalmatlanná tenni az őrt",11]]},
+7:{t:"A fal kövei között keskeny repedést találsz. Felkapaszkodsz, de egy laza kő megmozdul a lábad alatt.",luck:[12,13]},
+12:{t:"Sikerül hangtalanul átjutnod. Az udvarban egy farakás mögött húzódsz meg, és megvárod, míg az őr elhalad.",c:[["A hátsó ajtó felé lopózol",14],["A pinceablakot keresed",8]]},
+13:{t:"A kő lezuhan, és az udvar kövezetén csattan. Az őrök felriadnak. Megsebeznek, mielőtt el tudsz menekülni. (−3 életerő)",hp:-3,c:[["A hátsó ajtó felé sietsz",14]]},
+8:{t:"A járat egy dohos pincébe torkollik. A mennyezetről víz csöpög, a sarokban rozsdás ládák állnak. A sötétben halk kaparás hallatszik.",c:[["Átkutatod a ládákat",15],["A lépcsőn felosonsz a házba",14]]},
+9:{t:"A raktárban egy szakadt térképet találsz, rajta a régi alagút jelölésével. A papír hátoldalán egy rövid figyelmeztetés áll: „A kő őrzője nem alszik.”",item:"alagúttérkép",c:[["Követed a térképet a járatba",8]]},
+10:{t:"Átvágsz az udvaron, miközben az őrök utánad kiáltanak. Egy szolgálati ajtóhoz érsz, de belülről retesz zárja.",c:[["Feltöröd a zárat",16],["Visszafordulsz a pince felé",8]]},
+11:{t:"Az őr előrántja a kardját. Nincs időd tovább színlelni: meg kell küzdened vele.",foe:["Brass házőre",7,7],c:[["A szolgálati ajtóhoz mész",16]]},
+14:{t:"A ház belsejében drága szőnyegek és nehéz függönyök tompítják a lépteidet. A folyosó végén egy őr járőrözik, a bal oldali ajtó mögül pedig halk neszezés hallatszik.",c:[["Megvárod, míg az őr elhalad",17],["Benézel a bal oldali szobába",18]]},
+15:{t:"A ládák között egy keskeny rekeszt találsz. Benne egy kis üveg gyógyital és egy bronz pecsétgyűrű lapul.",item:"bronz pecsétgyűrű",pot:1,c:[["Továbbmész a pincéből",14]]},
+16:{t:"A zár makacsul ellenáll. Egy vékony fémdarabbal próbálkozol, és végül kattanást hallasz. A túloldalon egy keskeny lépcső vezet fel.",c:[["Felmégy a lépcsőn",14]]},
+17:{t:"A járőr elhalad melletted. A folyosó végén egy díszes ajtót látsz, amely mögül hideg, zöldes fény szűrődik ki.",c:[["Belépsz a díszes ajtón",19],["Megvizsgálod a közeli íróasztalt",20]]},
+18:{t:"A szobában egy alvó szolgálót találsz. Az asztalon kulcsok hevernek. Óvatosan elveszed a legkisebbet, mielőtt a szolgáló megmozdulna.",item:"kis kulcs",c:[["Visszalopózol a folyosóra",17]]},
+19:{t:"A belső szobában üvegszekrény áll, benne a Baziliszkusz Szeme. A terem túlsó végében egy csuklyás alak emelkedik fel. Brass nem bízta a véletlenre a kincs őrzését.",c:[["Megpróbálod elterelni az őr figyelmét",21],["Nekirontasz",22],["A kis kulccsal kinyitod a szekrényt",23,"kis kulcs"]]},
+20:{t:"Az íróasztalon levelet találsz. Brass egy ismeretlen vevőnek ír: a Baziliszkusz Szemét hajnalban akarja elszállíttatni. A levélből az is kiderül, hogy a csuklyás őr a kő látványától maga is retteg.",item:"Brass levele",c:[["A belső szoba felé indulsz",19]]},
+21:{t:"A csuklyás őr a levélre pillant, és egy pillanatra elbizonytalanodik. Ekkor előrelépsz, de a férfi rád támad.",foe:["Csuklyás őr",8,8],c:[["A szekrényhez lépsz",23]]},
+22:{t:"A csuklyás alak fegyvert ránt. A zöld fényben megvillan a penge. Küzdj meg vele!",foe:["A Baziliszkusz őre",8,9],c:[["A szekrényhez lépsz",23]]},
+23:{t:"A szekrény ajtaja kinyílik. A Baziliszkusz Szeme sötétzölden ragyog, és mintha egy pillanatra a saját arcodat látnád benne. A kő hideg, mégis lüktet a tenyeredben.",item:"Baziliszkusz Szeme",c:[["A pincén át próbálsz kijutni",24],["A főbejárat felé menekülsz",25]]},
+24:{t:"A pince felé vezető folyosón újabb őrök hangját hallod. A régi alagút felé fordulsz, de valami mozog a sötétben.",foe:["Alakváltó",9,9],c:[["A járaton át kijutsz a kikötőbe",26]]},
+25:{t:"A főbejáratnál Brass áll eléd két fegyveressel. Felismerte, hogy eltűnt a drágakő. „Azt hiszed, csak úgy kisétálhatsz a házamból?”",foe:["Brass",8,10],c:[["Átvágsz az udvaron a kikötő felé",26]]},
+26:{t:"A kikötő felé futsz. A háztetők fölött lassan világosodik az ég. A klán szalonjához vezető utcát már látod, de a ködben egy magas, pikkelyes árnyék mozdul.",c:[["Megpróbálsz elrejtőzni",27],["Fegyvert rántasz",28]]},
+27:{t:"Egy rakodóláda mögé húzódsz. A pikkelyes őr elhalad, és nem veszi észre a nálad lévő drágakövet. A klán szalonjához érsz.",c:[["Átadod a Baziliszkusz Szemét Ranniknak",29,"Baziliszkusz Szeme"]]},
+28:{t:"A pikkelyes teremtmény feléd fordul. A szeme zölden villan, és a levegő megdermed körülötted.",foe:["Baziliszkusz",9,10],c:[["Visszatérsz a klán szalonjába",29]]},
+29:{t:"Rannik átveszi a Baziliszkusz Szemét, és sokáig vizsgálja a fényét. „A próba sikerült. Most már a klán tagja vagy.” A kikötő harangja megkondul, miközben a hajnal első fénye végigsimít Feketehomok háztetőin. A Tolvajok klánja új tagot nyert – te pedig egy veszélyes titkot hoztál magaddal.",end:1}
+};
+
 const STORIES={
  a:{flee:{5:3,8:9},title:"Az elsüllyedt harang",nodes:A,cat:"fantasy",art:"tower",hard:1,thief:"ezüstkulcs",text:"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd.",
     scene:n=>[2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower"},
  b:{flee:{5:4,8:9,34:33},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
-    scene:n=>n<3||(n>=27&&n<=32)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
+    scene:n=>n<3||(n>=27&&n<=32)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"},
+ c:{flee:{11:10,21:20,22:24,24:26,25:26,28:27},title:"Az éjféli tolvaj",nodes:C,cat:"fantasy",art:"tower",hard:3,thief:"kis kulcs",text:"Feketehomok kikötőjében a Tolvajok klánjának próbáját teljesíted: meg kell szerezned Brass kereskedőtől a Baziliszkusz Szemét.",
+    scene:n=>[1,2,3,4,6,7,10,11,14,17,18,19,20,21,22,23,25].includes(n)?"tower":[5,8,9,15,16,24,26,27,28,29].includes(n)?"cave":"tower"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=A;
