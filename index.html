@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Az elsüllyedt harang</title>
-<meta name="claude:search" content="Magyar nyelvű, lapozgatós kaland-játék-kockázat könyv a böngészőben. Kockadobással harcolsz, szerencsét próbálsz és döntéseket hozol, hogy visszaszerezd a falu ellopott harangját, vagy egy másik történetben visszavidd egy sárkány tojását, vagy megszerezd a Baziliszkusz Szemét Feketehomokban.">
+<meta name="claude:search" content="Magyar nyelvű, lapozgatós kaland-játék-kockázat könyv a böngészőben. Kockadobással harcolsz, szerencsét próbálsz és döntéseket hozol, hogy visszaszerezd a falu ellopott harangját, vagy egy másik történetben visszavidd egy sárkány tojását.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#1f3a36;--page:#eef0e6;--ink:#1c211f;--red:#9c2f26;--line:#b9bfae;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
@@ -121,46 +121,50 @@ const B={
 41:{t:"A boltozás magával temeti a sót. A város megmenekült, de a bánya örökre elveszett, és a sóváriaknak új életet kell kezdeniük. Túlélted, és ez is valami.",end:1}
 };
 // ÚJ KALAND: elég a jeleneteit megírni, és egy bejegyzést felvenni ide.
-
-const C={
-1:{t:"Feketehomok kikötőjének sötét utcái fölött köd gomolyog. A Tolvajok klánjának szalonjában Rannik, a klánmestere vár rád. A próbád egyszerűnek tűnik: meg kell szerezned Brass kereskedő legendás drágakövét, a Baziliszkusz Szemét. A kő állítólag képes kővé változtatni azt, aki túl sokáig néz bele. Egyetlen éjszakád van, hogy megszerezd, és visszatérj vele.",c:[["Előbb információt szerzel a Kereskedők Céhénél",2],["Brass házához indulsz",3],["A Hurkok sikátoraiban keresel kapcsolatot",4]]},
-2:{t:"A Kereskedők Céhének kapujában egy mogorva írnok állja utadat. Pénzért cserébe elárulja, hogy Brass házának őrségét éjfélkor váltják, a drágakövet pedig egy belső szobában őrzik. Azt is megtudod, hogy a ház régi vízvezetéke a pincébe vezet.",c:[["Brass házához mész",3],["A vízvezeték bejáratát keresed",5]]},
-3:{t:"Brass háza a Mezõ Kapu közelében áll. Magas kőfal, kovácsoltvas kapu és két őr védi. Az egyik őr időnként elbóbiskol, a másik a sikátort figyeli.",c:[["Megpróbálod elterelni az őrök figyelmét",6],["A falon át próbálsz bejutni",7],["Visszavonulsz, és a vízvezetéket keresed",5]]},
-4:{t:"A Hurkokban egy félkarú koldus, Bargo szólít meg. Régen katona volt, most minden apró hírért cserébe alamizsnát kér. Elmondja, hogy Brass házának pincéjében egy régi alagút húzódik, de a lejáratot egy csapóajtó rejti.",c:[["Adsz Bargónak egy aranyat, és megjegyzed a tanácsát",5],["Nem bízol benne, és Brass házához mész",3]]},
-5:{t:"A vízvezeték bejárata egy omladozó raktár mögött rejtőzik. A nyirkos lépcső lefelé vezet. A falon friss karcolásokat látsz, mintha valaki nemrég járt volna odalent.",c:[["Lemész a járatba",8],["Megvizsgálod a raktárat",9]]},
-6:{t:"Egy részeg matrózt szólítasz meg, és hangos szóváltást kezdesz vele a kapu előtt. Az őrök odafordulnak. A pillanatnyi zűrzavarban átsurransz a kapun, de az egyik őr észrevesz.",c:[["Futásnak eredsz a belső udvar felé",10],["Megpróbálod ártalmatlanná tenni az őrt",11]]},
-7:{t:"A fal kövei között keskeny repedést találsz. Felkapaszkodsz, de egy laza kő megmozdul a lábad alatt.",luck:[12,13]},
-12:{t:"Sikerül hangtalanul átjutnod. Az udvarban egy farakás mögött húzódsz meg, és megvárod, míg az őr elhalad.",c:[["A hátsó ajtó felé lopózol",14],["A pinceablakot keresed",8]]},
-13:{t:"A kő lezuhan, és az udvar kövezetén csattan. Az őrök felriadnak. Megsebeznek, mielőtt el tudsz menekülni. (−3 életerő)",hp:-3,c:[["A hátsó ajtó felé sietsz",14]]},
-8:{t:"A járat egy dohos pincébe torkollik. A mennyezetről víz csöpög, a sarokban rozsdás ládák állnak. A sötétben halk kaparás hallatszik.",c:[["Átkutatod a ládákat",15],["A lépcsőn felosonsz a házba",14]]},
-9:{t:"A raktárban egy szakadt térképet találsz, rajta a régi alagút jelölésével. A papír hátoldalán egy rövid figyelmeztetés áll: „A kő őrzője nem alszik.”",item:"alagúttérkép",c:[["Követed a térképet a járatba",8]]},
-10:{t:"Átvágsz az udvaron, miközben az őrök utánad kiáltanak. Egy szolgálati ajtóhoz érsz, de belülről retesz zárja.",c:[["Feltöröd a zárat",16],["Visszafordulsz a pince felé",8]]},
-11:{t:"Az őr előrántja a kardját. Nincs időd tovább színlelni: meg kell küzdened vele.",foe:["Brass házőre",7,7],c:[["A szolgálati ajtóhoz mész",16]]},
-14:{t:"A ház belsejében drága szőnyegek és nehéz függönyök tompítják a lépteidet. A folyosó végén egy őr járőrözik, a bal oldali ajtó mögül pedig halk neszezés hallatszik.",c:[["Megvárod, míg az őr elhalad",17],["Benézel a bal oldali szobába",18]]},
-15:{t:"A ládák között egy keskeny rekeszt találsz. Benne egy kis üveg gyógyital és egy bronz pecsétgyűrű lapul.",item:"bronz pecsétgyűrű",pot:1,c:[["Továbbmész a pincéből",14]]},
-16:{t:"A zár makacsul ellenáll. Egy vékony fémdarabbal próbálkozol, és végül kattanást hallasz. A túloldalon egy keskeny lépcső vezet fel.",c:[["Felmégy a lépcsőn",14]]},
-17:{t:"A járőr elhalad melletted. A folyosó végén egy díszes ajtót látsz, amely mögül hideg, zöldes fény szűrődik ki.",c:[["Belépsz a díszes ajtón",19],["Megvizsgálod a közeli íróasztalt",20]]},
-18:{t:"A szobában egy alvó szolgálót találsz. Az asztalon kulcsok hevernek. Óvatosan elveszed a legkisebbet, mielőtt a szolgáló megmozdulna.",item:"kis kulcs",c:[["Visszalopózol a folyosóra",17]]},
-19:{t:"A belső szobában üvegszekrény áll, benne a Baziliszkusz Szeme. A terem túlsó végében egy csuklyás alak emelkedik fel. Brass nem bízta a véletlenre a kincs őrzését.",c:[["Megpróbálod elterelni az őr figyelmét",21],["Nekirontasz",22],["A kis kulccsal kinyitod a szekrényt",23,"kis kulcs"]]},
-20:{t:"Az íróasztalon levelet találsz. Brass egy ismeretlen vevőnek ír: a Baziliszkusz Szemét hajnalban akarja elszállíttatni. A levélből az is kiderül, hogy a csuklyás őr a kő látványától maga is retteg.",item:"Brass levele",c:[["A belső szoba felé indulsz",19]]},
-21:{t:"A csuklyás őr a levélre pillant, és egy pillanatra elbizonytalanodik. Ekkor előrelépsz, de a férfi rád támad.",foe:["Csuklyás őr",8,8],c:[["A szekrényhez lépsz",23]]},
-22:{t:"A csuklyás alak fegyvert ránt. A zöld fényben megvillan a penge. Küzdj meg vele!",foe:["A Baziliszkusz őre",8,9],c:[["A szekrényhez lépsz",23]]},
-23:{t:"A szekrény ajtaja kinyílik. A Baziliszkusz Szeme sötétzölden ragyog, és mintha egy pillanatra a saját arcodat látnád benne. A kő hideg, mégis lüktet a tenyeredben.",item:"Baziliszkusz Szeme",c:[["A pincén át próbálsz kijutni",24],["A főbejárat felé menekülsz",25]]},
-24:{t:"A pince felé vezető folyosón újabb őrök hangját hallod. A régi alagút felé fordulsz, de valami mozog a sötétben.",foe:["Alakváltó",9,9],c:[["A járaton át kijutsz a kikötőbe",26]]},
-25:{t:"A főbejáratnál Brass áll eléd két fegyveressel. Felismerte, hogy eltűnt a drágakő. „Azt hiszed, csak úgy kisétálhatsz a házamból?”",foe:["Brass",8,10],c:[["Átvágsz az udvaron a kikötő felé",26]]},
-26:{t:"A kikötő felé futsz. A háztetők fölött lassan világosodik az ég. A klán szalonjához vezető utcát már látod, de a ködben egy magas, pikkelyes árnyék mozdul.",c:[["Megpróbálsz elrejtőzni",27],["Fegyvert rántasz",28]]},
-27:{t:"Egy rakodóláda mögé húzódsz. A pikkelyes őr elhalad, és nem veszi észre a nálad lévő drágakövet. A klán szalonjához érsz.",c:[["Átadod a Baziliszkusz Szemét Ranniknak",29,"Baziliszkusz Szeme"]]},
-28:{t:"A pikkelyes teremtmény feléd fordul. A szeme zölden villan, és a levegő megdermed körülötted.",foe:["Baziliszkusz",9,10],c:[["Visszatérsz a klán szalonjába",29]]},
-29:{t:"Rannik átveszi a Baziliszkusz Szemét, és sokáig vizsgálja a fényét. „A próba sikerült. Most már a klán tagja vagy.” A kikötő harangja megkondul, miközben a hajnal első fénye végigsimít Feketehomok háztetőin. A Tolvajok klánja új tagot nyert – te pedig egy veszélyes titkot hoztál magaddal.",end:1}
+const Z={
+1:{t:"A Z!enemi ma ünnepli tizedik születésnapját. A koncert kilenckor kezdődik, most este hat van, a próbateremben pedig valaki az utolsó Unicumot keresi.",c:[["Bepakoltok a buszba", 2], ["Előbb felhívod a klubot", 3]]},
+2:{t:"A zenekari busz köhög egyet, és gyanúsan elhallgat.",luck:[4, 5]},
+3:{t:"A szervező suttog: „Jegy elfogyott. De A Király is jön.” Hogy ki az a Király, már nem mondja meg, mert lemerül.",c:[["Indulás a busszal", 2]]},
+4:{t:"A busz elindul! Senki nem meri megkérdezni, mi az a csörömpölés.",c:[["Irány a benzinkút", 6]]},
+5:{t:"Betoljátok. Kétszáz méteren át. Emelkedőn. (−2 életerő)",hp:-2,c:[["Irány a benzinkút", 6]]},
+6:{t:"A benzinkút büféjének specialitása a Szar-Szappan-Szalámi. A név sajnos pontos.",c:[["Veszel egyet, hozzá kapsz egy kupica Unicumot", 7], ["Inkább éhen halsz", 8]]},
+7:{t:"A szalámi habzik, az Unicum viszont ajándék volt. Megéri.",pot:1,c:[["Tovább", 8]]},
+8:{t:"Szakadék szélén álltok, szó szerint: a híd leszakadt.",c:[["Szvob hídnak használja, amije van", 9, "földig érő p*nisz"], ["Kerülő az erdőn át", 10]]},
+9:{t:"Szvob komoly arccal letekeri, átveti a szakadékon, és a busz átgurul rajta. Erről soha többé nem beszéltek. Kivéve minden interjúban.",c:[["Tovább a klubhoz", 12]]},
+10:{t:"Az erdei úton egy vaddisznó áll. A tekintete alapján rosszabb zenekarokat is látott.",foe:["Kritikus vaddisznó", 7, 7],c:[["Tovább a klubhoz", 12]]},
+11:{t:"A bozótban térdig süllyedtek a sárba. (−2 életerő)",hp:-2,c:[["Kimásztok, és irány a klub", 12]]},
+12:{t:"A klub ajtaján négykarú kidobóember áll. „Nincs a listán. Zenekar? Azt mindenki mondja.”",c:[["Juró kiénekli, ki vagytok", 13, "fémtorok"], ["Atis megpendít egy mély hangot", 13, "gyomorrengető basszus"], ["Kihívod Mortal Kombatra", 14]]},
+13:{t:"Bent vagytok! A színfalak mögött viszont üres a hangszerállvány. Egy cetli: „Gratulálok a tíz évhez. Playback Pisti.”",c:[["Átkutatod az öltözőt", 15], ["Megkeresed Pistit", 16]]},
+14:{t:"„FIGHT!” – kiáltja valaki a ruhatárból.",foe:["Goro, a kidobó", 8, 9],c:[["FINISH HIM, aztán befelé", 13]]},
+15:{t:"A kanapé alatt egy üveg Unicumot és Pisti belépőjét találod. A pincében van.",pot:1,c:[["Lemész a pincébe", 16]]},
+16:{t:"Playback Pisti egy játékgép előtt vár. „A cuccotokért Mortal Kombat. Vagy dobpárbaj, ha mertek.”",c:[["Kombózol", 18, "Mortal Kombat-kombó"], ["Geris dobpárbajt vállal", 18, "törhetetlen dobverő"], ["Leülsz a géphez, lesz, ami lesz", 17]]},
+17:{t:"Véletlenszerűen nyomkodod a gombokat. Ez egy elismert technika.",luck:[18, 19]},
+19:{t:"FLAWLESS VICTORY, sajnos neki. Pisti feláll, és a dobverővel hadonászva nem akarja betartani a szavát.",foe:["Playback Pisti", 8, 9],c:[["Visszaveszed a hangszereket", 18]]},
+18:{t:"Megvannak a hangszerek! Felmentek a színpadra, és abban a pillanatban elmegy az áram.",c:[["Szvob hosszabbítónak ajánlja magát", 20, "földig érő p*nisz"], ["Atis basszusa visszarázza a biztosítékot", 20, "gyomorrengető basszus"], ["Megbütykölöd a biztosítéktáblát", 21]]},
+21:{t:"Két drót, egy rágó, nulla szakértelem.",luck:[20, 22]},
+22:{t:"A biztosítéktábla füstöl, a tűzoltók udvariasak, a koncert elmarad. A tizedik évfordulót a parkolóban, egy üveg Unicummal ünneplitek. LEMONDVA – de együtt.",end:1},
+20:{t:"Fény! Ötszáz ember üvölt. Mivel nyitotok?",c:[["Főnix", 23], ["Szar-Szappan-Szalámi", 24], ["Előbb egy bátorító kör Unicum", 25]]},
+23:{t:"A Főnix úgy szól, hogy a füstgép is meghatódik. A harmadik percben valaki kihúzza a kábelt.",c:[["Megnézed, ki volt", 26]]},
+24:{t:"A közönség valódi szalámit dobál a színpadra. Geris szerint ez siker. A következő pillanatban elhallgat a hangfal.",c:[["Megnézed, ki volt", 26]]},
+25:{t:"Egy kör lett. Aztán még egy „a tíz évre”.",luck:[23, 28]},
+28:{t:"Juró a lábdobban alszik, Szvob a ruhatárossal vitatkozik. A koncert elmarad, a videó viszont milliós nézettségű lesz. LEMONDVA, VIRÁLISAN.",end:1},
+26:{t:"A keverőpultnál egy köntösös öregúr áll: A Király. A szomszéd. Tíz éve hallgatja a próbáitokat a fal túloldaláról.",c:[["Felhívod a színpadra", 29], ["Kombat! Most!", 30]]},
+29:{t:"Kiderül, hogy minden számot kívülről tud. Ő énekli a ráadást, a klub felrobban, és megkapjátok a következő tíz évre a próbatermet. LEGENDÁS KONCERT!",end:1},
+30:{t:"A Király leveti a köntöst.",foe:["A Király", 9, 10],c:[["Mikrofon a kézben, győztesen", 31]]},
+31:{t:"Legyőztétek, de ő a klub tulajdonosa is. Lekapcsol mindent. A közönség a sötétben, erősítés nélkül, veletek énekli végig az egész műsort. Nem így terveztétek, de jobb lett.",end:1}
 };
-
+const BAND={juro:["🎤 Juró (ének)","Fémtorok: énekével ajtókat nyit. +2 szerencse",0,0,2,"fémtorok"],
+krisz:["🎸 Krisz (gitár)","Mortal Kombat-kombó. +2 ügyesség",2,0,0,"Mortal Kombat-kombó"],
+szvob:["🎸 Szvob (gitár)","Földig érő p*nisz: híd, kábel, bármi. +4 életerő",0,4,0,"földig érő p*nisz"],
+atis:["🎸 Atis (basszusgitár)","Gyomorrengető basszus. +2 életerő, +1 Unicum",0,2,0,"gyomorrengető basszus"],
+geris:["🥁 Geris (dob)","Törhetetlen dobverő. +1 ügyesség, +2 életerő",1,2,0,"törhetetlen dobverő"]};
 const STORIES={
  a:{flee:{5:3,8:9},title:"Az elsüllyedt harang",nodes:A,cat:"fantasy",art:"tower",hard:1,thief:"ezüstkulcs",text:"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd.",
     scene:n=>[2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower"},
+ z:{flee:{10:11},title:"Z!enemi: 10 év, egy este",nodes:Z,cat:"vicces",art:"stage",hard:2,thief:"",heroes:BAND,text:"Jubileumi koncert, eltűnt hangszerek és egy titokzatos Király.",
+    scene:n=>n>=2&&n<8?"tower":n>=8&&n<12?"forest":"stage"},
  b:{flee:{5:4,8:9,34:33},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
-    scene:n=>n<3||(n>=27&&n<=32)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"},
- c:{flee:{11:10,21:20,22:24,24:26,25:26,28:27},title:"Az éjféli tolvaj",nodes:C,cat:"fantasy",art:"tower",hard:3,thief:"kis kulcs",text:"Feketehomok kikötőjében a Tolvajok klánjának próbáját teljesíted: meg kell szerezned Brass kereskedőtől a Baziliszkusz Szemét.",
-    scene:n=>[1,2,3,4,6,7,10,11,14,17,18,19,20,21,22,23,25].includes(n)?"tower":[5,8,9,15,16,24,26,27,28,29].includes(n)?"cave":"tower"}
+    scene:n=>n<3||(n>=27&&n<=32)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=A;
@@ -217,7 +221,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S)S=fresh();menu();
 </script>
 <script>
-function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"]}[k];
+function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"],stage:["#12052b","#c2308a"]}[k];
 let g=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><rect width="400" height="180" fill="url(#sky)"/>`;
 if(k!=="cave")g+=`<circle cx="320" cy="45" r="24" fill="#ffeec2"/><circle cx="320" cy="45" r="36" fill="#ffeec2" opacity=".2"/>`;
 const path=(d,f)=>g+=`<path d="${d}" fill="${f}"/>`;
@@ -225,6 +229,7 @@ if(k==="forest")for(let i=0;i<12;i++){const x=i*36,h=60+i*37%55;path(`M${x-26} 1
 if(k==="swamp"){path("M0 130Q100 110 200 135T400 125V180H0Z","#16251c");for(let i=0;i<30;i++)path(`M${i*14} 180q${i%3*4-4} -30 ${i%5*3-6} -${30+i*23%35}l3 0q0 30 3 ${30+i*23%35}Z`,"#0b140e")}
 if(k==="tower"){path("M0 150Q90 120 170 140T400 135V180H0Z","#17102b");path("M150 180V60h-8V40h12v10h10V40h14v10h10V40h12v20h-8v120Z","#0d0918");path("M169 90a7 7 0 0 1 14 0v14h-14Z","#ffc14d")}
 if(k==="cave"){let d="M0 0H400V50";for(let x=400;x>0;x-=40)d+=`L${x-20} ${30+x*7%60}L${x-40} 25`;path(d+"Z","#05060c");path("M0 180V120L60 150L120 135L200 165L280 140L340 160L400 115V180Z","#05060c");path("M190 150l10-28 10 28-10 8Z","#7ff3e0")}
+if(k==="stage"){for(const x of [60,200,340])path(`M${x} 0L${x-55} 180H${x+55}Z`,"#ffffff22");path("M0 180V145H400V180Z","#0d0618");for(const x of [90,200,300])path(`M${x-9} 145V105h18v40ZM${x-8} 97a8 8 0 1 0 16 0a8 8 0 1 0-16 0M${x+5} 120l32-18 4 6-32 18Z`,"#0d0618")}
 if(k==="dragon"){path("M0 180V130L70 70L130 130L210 50L300 140L350 100L400 140V180Z","#170606");path("M140 180Q150 100 210 105Q270 100 280 180Z","#0a0202");path("M165 120L150 82L190 108ZM255 120L270 82L230 108Z","#0a0202");foe=1}
 if(foe)for(const x of [188,232])g+=`<ellipse cx="${x}" cy="138" rx="10" ry="5" fill="#ffd23f"><animate attributeName="ry" values="5;5;.5;5" dur="3s" repeatCount="indefinite"/></ellipse><rect x="${x-1}" y="134" width="2" height="8"/>`;
 return `<svg id="art" viewBox="0 0 400 180" aria-hidden="true">${g}</svg>`}
@@ -366,12 +371,12 @@ const x=S.at&&N[S.at];for(const c of x&&x.c&&!S.foe?x.c:[]){if(me!==ticket)retur
 const win=document.createElement("div");win.id="win";win.hidden=true;document.body.append(win);
 function open_(html,extra){win.innerHTML=`<div>${html}</div>`;const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;win.firstChild.append(b)};extra&&extra(add);add("← Vissza",()=>win.hidden=true);win.hidden=false}
 const HEROES={harcos:["⚔️ Harcos","+1 ügyesség, +4 életerő"],tolvaj:["🗝️ Tolvaj","+2 szerencse, és nála van egy hasznos eszköz"],varazslo:["🔮 Varázsló","+2 gyógyital, +1 szerencse"]};
-function pickHero(k){const b=S.base||(S.base={sk:S.sk,hp:S.hp,lk:S.lk,pot:S.pot});Object.assign(S,b,{max:b.hp,inv:[],hero:k});
+function pickHero(k){const b=S.base||(S.base={sk:S.sk,hp:S.hp,lk:S.lk,pot:S.pot});Object.assign(S,b,{max:b.hp,inv:[],hero:k});const m=STORIES[S.story||"a"].heroes;if(m){const [,,sk,hp,lk,item]=m[k];S.sk+=sk;S.hp+=hp;S.max+=hp;S.lk+=lk;S.pot+=k==="atis"?1:0;S.inv=[item];said={};return draw()}
 if(k==="harcos"){S.sk++;S.hp+=4;S.max+=4}if(k==="tolvaj"){S.lk+=2;S.inv=[STORIES[S.story||"a"].thief]}if(k==="varazslo"){S.pot+=2;S.lk++}said={};draw()}
 const KEYT=KEY+"_tro";
 const troph=()=>{try{return JSON.parse(localStorage.getItem(KEYT))||[]}catch(e){return[]}};
 const award=id=>{const t=troph();if(!t.includes(id)){t.push(id);try{localStorage.setItem(KEYT,JSON.stringify(t))}catch(e){}}};
-function sheet(){const h=HEROES[S.hero];open_(`<h2>Kalandlap</h2><p><b>${h?h[0]:"Kalandor"}</b></p><p>Ügyesség: ${S.sk}<br>Életerő: ${Math.max(0,S.hp)} / ${S.max}<br>Szerencse: ${S.lk}<br>Gyógyital: ${S.pot}</p><h3>🎒 Hátizsák</h3><p>${[...new Set(S.inv)].join("<br>")||"Üres."}</p>`,add=>{if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end)add("Gyógyital megivása (+6)",()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw();sheet()})})}
+function sheet(){const h=(STORIES[S.story||"a"].heroes||HEROES)[S.hero];open_(`<h2>Kalandlap</h2><p><b>${h?h[0]:"Kalandor"}</b></p><p>Ügyesség: ${S.sk}<br>Életerő: ${Math.max(0,S.hp)} / ${S.max}<br>Szerencse: ${S.lk}<br>Gyógyital: ${S.pot}</p><h3>🎒 Hátizsák</h3><p>${[...new Set(S.inv)].join("<br>")||"Üres."}</p>`,add=>{if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end)add("Gyógyital megivása (+6)",()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw();sheet()})})}
 function trophies(){const t=troph();let h="<h2>🏆 Trófeaterem</h2>";for(const k in BOOKS){h+=`<h3>${BOOKS[k][0]}</h3>`;for(const [n,x] of Object.entries(BOOKS[k][1])){if(x.end)h+=`<p>${t.includes(k+":end"+n)?"🏅 Befejezés: "+n+". jelenet":"🔒 Ismeretlen befejezés"}</p>`;if(x.foe)h+=`<p>${t.includes(k+":"+x.foe[0])?"💀 Legyőzve: "+x.foe[0]:"🔒 ???"}</p>`}}open_(h)}
 const rules=()=>open_("<h2>📜 Játékszabályok</h2><p><b>Harc:</b> te és az ellenfeled is két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít.</p><p><b>Szerencsepróba:</b> a két kocka összege legfeljebb a szerencséd lehet. Minden próba 1 pontot elhasznál.</p><p><b>Gyógyital:</b> 6 életerőt ad vissza.</p><p><b>Vége:</b> ha elfogy az életerőd, a kalandnak vége.</p>");
 const bag=document.createElement("button");bag.textContent="🎒 Kalandlap";bag.onclick=sheet;bag.hidden=true;gear.before(bag);
@@ -380,7 +385,7 @@ const draw4=draw,menu6=menu;
 draw=()=>{draw4();const k=S.story||"a",id=k+S.at;bag.hidden=!S.at;
 if(prev.foe&&!S.foe&&prev.id===id&&S.hp>0)award(k+":"+prev.foe);prev={id,foe:S.foe&&S.foe.name};
 if(S.at&&N[S.at].end&&S.hp>0)award(k+":end"+S.at);
-if(!S.at){const go_=[...$("page").querySelectorAll("button")].find(b=>b.textContent==="Elindulok");if(!go_)return;go_.hidden=!S.hero;for(const h in HEROES){const b=document.createElement("button");b.className="hero"+(S.hero===h?" on":"");b.innerHTML=`${HEROES[h][0]}<br><small>${HEROES[h][1]}</small>`;b.onclick=()=>pickHero(h);go_.before(b)}if(S.hero)go_.before(document.createTextNode(`Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}`));else go_.before(document.createTextNode("Válassz hőst az induláshoz!"))}};
+if(!S.at){const go_=[...$("page").querySelectorAll("button")].find(b=>b.textContent==="Elindulok");if(!go_)return;go_.hidden=!S.hero;const H=STORIES[S.story||"a"].heroes||HEROES;for(const h in H){const b=document.createElement("button");b.className="hero"+(S.hero===h?" on":"");b.innerHTML=`${H[h][0]}<br><small>${H[h][1]}</small>`;b.onclick=()=>pickHero(h);go_.before(b)}if(S.hero)go_.before(document.createTextNode(`Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}`));else go_.before(document.createTextNode("Válassz hőst az induláshoz!"))}};
 menu=()=>{menu6();bag.hidden=true;win.hidden=true;btn("🏆 Trófeaterem",trophies);btn("📜 Játékszabályok",rules)};
 menu();
 </script>
@@ -388,6 +393,12 @@ menu();
 const draw5=draw,go5=go;
 go=(n,msg)=>{S.noflee=null;go5(n,msg)};
 draw=()=>{draw5();const to=STORIES[S.story||"a"].flee[S.at];if(S.foe&&S.hp>0&&to&&S.noflee!==S.at){const flee=()=>{if(busy)return;const v=[d(),d()];anim([["Szerencsepróba a meneküléshez",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;if(ok)return go(to,`Szerencsepróba: ${r}. Sikerült elmenekülnie!`);S.noflee=S.at;S.hp-=2;S.log=`Szerencsepróba: ${r}. Nem sikerült elfutnod, így harcolnod kell! (−2 életerő)`;draw()})};btn("↩️ Visszafordulok (szerencsepróba)",flee)}};
+</script>
+<script>
+const unicum=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/gyógyital|Az ital/i.test(t.data))t.data=t.data.replace(/Gyógyital/g,"Unicum").replace(/gyógyital/g,"Unicum").replace("Az ital","Az Unicum")};
+const draw6=draw,sheet0=sheet;
+draw=()=>{draw6();if(S.story==="z"){unicum($("page"));unicum($("sheet"))}};
+sheet=()=>{sheet0();if(S.story==="z")unicum(win)};
 </script>
 </body>
 </html>
