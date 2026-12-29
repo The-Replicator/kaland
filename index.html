@@ -238,5 +238,21 @@ if(P.ai){aiBox.value=P.ai;import("https://cdn.jsdelivr.net/npm/@diffusionstudio/
 if(P.pick)setTimeout(()=>{fill();$("pick").value=P.pick},800);
 document.addEventListener("click",e=>{if(P.ai&&talk){tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{})}if(P.shake&&!wanted&&e.target!==$("shake"))$("shake").onclick()},{capture:true,once:true});
 </script>
+<script>
+let AC=null,vol=null,timer=null,step=0,inMenu=true,musicOn=true;
+try{musicOn=localStorage.getItem(KEY+"_music")!=="0"}catch(e){}
+function tone(f,len,type,level){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(vol);o.start(t);o.stop(t+len)}
+function beat(){const bars=[[110,220,262,330,440,330],[87.3,175,220,262,349,262],[98,196,247,294,392,294],[82.4,165,208,247,330,247]],b=bars[(step/6|0)%4],i=step%6;if(!i)tone(b[0],3.6,"sine",.5);tone(b[i||1],1.4,"triangle",.25);if(i===4&&(step/6|0)%2)tone(b[4]*2,1.8,"sine",.12);step++}
+function sync(){const want=inMenu&&musicOn&&!document.hidden,C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+if(want&&!timer){if(!AC){AC=new C;vol=AC.createGain();vol.connect(AC.destination)}AC.resume();vol.gain.cancelScheduledValues(AC.currentTime);vol.gain.value=.25;step=0;beat();timer=setInterval(beat,550)}
+else if(!want&&timer){clearInterval(timer);timer=null;vol.gain.setTargetAtTime(0,AC.currentTime,.3)}}
+const draw3=draw,menu3=menu;
+draw=()=>{inMenu=false;draw3();sync()};
+menu=()=>{inMenu=true;menu3();if(AC)sync()};
+const mb=document.createElement("button"),label=()=>mb.textContent=musicOn?"Zene kikapcsolása":"Zene bekapcsolása";
+mb.onclick=()=>{musicOn=!musicOn;label();try{localStorage.setItem(KEY+"_music",musicOn?"1":"0")}catch(e){}};
+label();row("Főmenü zenéje",mb);
+document.addEventListener("click",sync);document.addEventListener("visibilitychange",()=>{if(AC)sync()});
+</script>
 </body>
 </html>
