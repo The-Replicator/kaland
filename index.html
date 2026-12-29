@@ -182,6 +182,10 @@ menu=()=>{menu0();decorate(true)};
 decorate(true);
 const tape=new Audio(),say1=say,menu1=menu;let say0=say1;
 let ai=null,ticket=0;
+async function makeAI(){const U="https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm",jobs={};let n=0,direct=null,w=null;
+try{const src=`import * as tts from "${U}";onmessage=async e=>{const{id,o}=e.data;try{const wav=await tts.predict(o,p=>postMessage({id,p:{loaded:p.loaded,total:p.total}}));postMessage({id,wav})}catch(x){postMessage({id,err:String(x)})}}`;
+w=new Worker(URL.createObjectURL(new Blob([src],{type:"text/javascript"})),{type:"module"});w.onmessage=({data})=>{const j=jobs[data.id];if(!j)return;if(data.p)return j.cb(data.p);delete jobs[data.id];data.wav?j.ok(data.wav):j.no(data.err)};w.onerror=()=>{w=null;Object.values(jobs).forEach(j=>j.no("worker"))}}catch(e){w=null}
+return{predict:async(o,cb)=>{if(w&&!direct)try{return await new Promise((ok,no)=>{jobs[++n]={ok,no,cb};w.postMessage({id:n,o})})}catch(e){}direct=direct||await import(U);return direct.predict(o,cb)}}}
 const note=m=>$("note").textContent=m;
 tape.addEventListener("play",()=>note(""));
 const aiBox=document.createElement("select");aiBox.setAttribute("aria-label","MI mesélő");aiBox.style.cssText="width:100%;padding:.5rem;margin-bottom:.5rem";
@@ -191,9 +195,9 @@ say0=async t=>{const me=++ticket;if(!ai||!aiBox.value)return say1(t);try{note("A
 aiBox.onchange=async()=>{ticket++;tape.pause();if(!aiBox.value){note("");return}
 tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{});
 talk=true;$("voice").textContent="Mesélő kikapcsolása";note("MI-hang betöltése…");
-try{ai=ai||await import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm");const p=$("page").querySelector("p");say(p.textContent)}catch(e){note("Az MI-hang itt nem tölthető be.")}};
+try{ai=ai||await makeAI();const p=$("page").querySelector("p");say(p.textContent)}catch(e){note("Az MI-hang itt nem tölthető be.")}};
 say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];tape.onended=null;const o=x&&!S.foe&&!x.luck&&!x.end&&S.hp>0?x.c.filter(c=>!c[2]||S.inv.includes(c[2])).map(c=>c[0]):[],q=o.length?` Mit választasz: ${o.join(", vagy ")}?`:"";if(x&&t.includes(x.t)){tape.onended=()=>{tape.onended=null;if(q)say0(q)};tape.src=`hang/${S.story||"a"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError"){tape.onended=null;say0(t+q)}})}else say0(t+q)};
-menu=()=>{ticket++;tape.pause();menu1()};
+menu=()=>{ticket++;tape.pause();note("");menu1()};
 $("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
 for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
 </script>
@@ -234,7 +238,7 @@ opt.addEventListener("click",keep);opt.addEventListener("change",keep);
 let P={};try{P=JSON.parse(localStorage.getItem(KEY+"_set"))||{}}catch(e){}
 font.value=P.font||"";setFont(font.value);look.value=P.look||"";setTheme(look.value);
 if(P.talk){talk=true;$("voice").textContent="Mesélő kikapcsolása"}
-if(P.ai){aiBox.value=P.ai;import("https://cdn.jsdelivr.net/npm/@diffusionstudio/vits-web@1.0.3/+esm").then(m=>ai=m).catch(()=>{})}
+if(P.ai){aiBox.value=P.ai;makeAI().then(m=>ai=m).catch(()=>{})}
 if(P.pick)setTimeout(()=>{fill();$("pick").value=P.pick},800);
 document.addEventListener("click",e=>{if(P.ai&&talk){tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{})}if(P.shake&&!wanted&&e.target!==$("shake"))$("shake").onclick()},{capture:true,once:true});
 </script>
@@ -277,6 +281,15 @@ const menu5=menu;
 menu=()=>{menu5();const p=$("page");p.querySelectorAll(".card").forEach(c=>c.remove());p.querySelector("p").textContent="Válassz kategóriát!";
 for(const [key,name,pic,text] of CATS){const n=count(key),b=btn("",()=>openCat(key,name));b.className="card";b.innerHTML=art(pic).replaceAll("sky","sky-"+key)+`<h3>${name}</h3><p>${text}</p><p>${n?n+" kaland":"Hamarosan"}</p>`}};
 menu();
+</script>
+<style>#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;gap:.6rem;align-items:center;width:max-content;max-width:92%;padding:.6rem 1rem;border-radius:2rem;border:1px solid #c9a24a;background:#10201e;color:#f3ead0;font-size:1rem}#toast[hidden]{display:none}#toast i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid #c9a24a55;border-top-color:#c9a24a;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}</style>
+<script>
+const toast=document.createElement("div");toast.id="toast";toast.hidden=true;toast.setAttribute("role","status");document.body.append(toast);
+let fade=0;new MutationObserver(()=>{const m=$("note").textContent,busyNow=/készül|letölt|betölt/i.test(m);clearTimeout(fade);toast.hidden=!m;toast.innerHTML=busyNow?"<i></i>":"";toast.append(m);if(!busyNow)fade=setTimeout(()=>toast.hidden=true,4000)}).observe($("note"),{childList:true});
+const quick=document.createElement("button");gear.before(quick);
+const aiOn=()=>talk&&!!aiBox.value,show=()=>quick.textContent=aiOn()?"🔊 MI mesélő: BE":"🔇 MI mesélő: KI";
+quick.onclick=()=>{if(aiOn()){talk=false;ticket++;tape.pause();window.speechSynthesis&&speechSynthesis.cancel();turn++;note("");$("voice").textContent="Mesélő bekapcsolása"}else{aiBox.value=aiBox.value||"hu_HU-imre-medium";aiBox.onchange()}keep();show()};
+document.addEventListener("click",()=>setTimeout(show));document.addEventListener("change",()=>setTimeout(show));show();
 </script>
 </body>
 </html>
