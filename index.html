@@ -307,5 +307,28 @@ say0=async t=>{const me=++ticket;if(!ai||!aiBox.value)return say1(t);const all=c
 let i=0;try{note("A mesélő készül…");for(;i<parts.length;i++){const wav=await gen(parts[i]);if(me!==ticket||!talk)return;if(parts[i+1])gen(parts[i+1]).catch(()=>{});URL.revokeObjectURL(tape.src);tape.src=URL.createObjectURL(wav);tape.playbackRate=.92;const end=new Promise(r=>tape.addEventListener("ended",r,{once:true}));await tape.play();await end;if(me!==ticket)return}
 const x=S.at&&N[S.at];for(const c of x&&x.c&&!S.foe?x.c:[]){if(me!==ticket)return;await gen(cut(N[c[1]].t)[0])}}catch(e){if(me!==ticket)return;note("Az MI-hang itt nem indult el, a gépi hang szól.");say1(parts.slice(i).join(" "))}};
 </script>
+<style>#win{position:fixed;inset:0;z-index:3;overflow:auto;background:var(--bg);padding:1rem}#win[hidden]{display:none}#win>div{max-width:36rem;margin:auto;background:var(--page);border:2px solid #c9a24a;border-radius:6px;padding:1.25rem}#win button,.hero{font:inherit;width:100%;padding:.6rem;margin-top:.5rem;color:var(--ink);background:#c9a24a22;border:1px solid #c9a24a;border-radius:4px}.hero.on{background:#c9a24a88;font-weight:700}</style>
+<script>
+const win=document.createElement("div");win.id="win";win.hidden=true;document.body.append(win);
+function open_(html,extra){win.innerHTML=`<div>${html}</div>`;const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;win.firstChild.append(b)};extra&&extra(add);add("← Vissza",()=>win.hidden=true);win.hidden=false}
+const HEROES={harcos:["⚔️ Harcos","+1 ügyesség, +4 életerő"],tolvaj:["🗝️ Tolvaj","+2 szerencse, és nála van egy hasznos eszköz"],varazslo:["🔮 Varázsló","+2 gyógyital, +1 szerencse"]};
+function pickHero(k){const b=S.base||(S.base={sk:S.sk,hp:S.hp,lk:S.lk,pot:S.pot});Object.assign(S,b,{max:b.hp,inv:[],hero:k});
+if(k==="harcos"){S.sk++;S.hp+=4;S.max+=4}if(k==="tolvaj"){S.lk+=2;S.inv=[S.story==="b"?"vaskampó":"ezüstkulcs"]}if(k==="varazslo"){S.pot+=2;S.lk++}said={};draw()}
+const KEYT=KEY+"_tro";
+const troph=()=>{try{return JSON.parse(localStorage.getItem(KEYT))||[]}catch(e){return[]}};
+const award=id=>{const t=troph();if(!t.includes(id)){t.push(id);try{localStorage.setItem(KEYT,JSON.stringify(t))}catch(e){}}};
+function sheet(){const h=HEROES[S.hero];open_(`<h2>Kalandlap</h2><p><b>${h?h[0]:"Kalandor"}</b></p><p>Ügyesség: ${S.sk}<br>Életerő: ${Math.max(0,S.hp)} / ${S.max}<br>Szerencse: ${S.lk}<br>Gyógyital: ${S.pot}</p><h3>🎒 Hátizsák</h3><p>${[...new Set(S.inv)].join("<br>")||"Üres."}</p>`,add=>{if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end)add("Gyógyital megivása (+6)",()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw();sheet()})})}
+function trophies(){const t=troph();let h="<h2>🏆 Trófeaterem</h2>";for(const k in BOOKS){h+=`<h3>${BOOKS[k][0]}</h3>`;for(const [n,x] of Object.entries(BOOKS[k][1])){if(x.end)h+=`<p>${t.includes(k+":end"+n)?"🏅 Befejezés: "+n+". jelenet":"🔒 Ismeretlen befejezés"}</p>`;if(x.foe)h+=`<p>${t.includes(k+":"+x.foe[0])?"💀 Legyőzve: "+x.foe[0]:"🔒 ???"}</p>`}}open_(h)}
+const rules=()=>open_("<h2>📜 Játékszabályok</h2><p><b>Harc:</b> te és az ellenfeled is két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít.</p><p><b>Szerencsepróba:</b> a két kocka összege legfeljebb a szerencséd lehet. Minden próba 1 pontot elhasznál.</p><p><b>Gyógyital:</b> 6 életerőt ad vissza.</p><p><b>Vége:</b> ha elfogy az életerőd, a kalandnak vége.</p>");
+const bag=document.createElement("button");bag.textContent="🎒 Kalandlap";bag.onclick=sheet;bag.hidden=true;gear.before(bag);
+let prev={};
+const draw4=draw,menu6=menu;
+draw=()=>{draw4();const k=S.story||"a",id=k+S.at;bag.hidden=!S.at;
+if(prev.foe&&!S.foe&&prev.id===id&&S.hp>0)award(k+":"+prev.foe);prev={id,foe:S.foe&&S.foe.name};
+if(S.at&&N[S.at].end&&S.hp>0)award(k+":end"+S.at);
+if(!S.at){const go_=[...$("page").querySelectorAll("button")].find(b=>b.textContent==="Elindulok");if(!go_)return;go_.hidden=!S.hero;for(const h in HEROES){const b=document.createElement("button");b.className="hero"+(S.hero===h?" on":"");b.innerHTML=`${HEROES[h][0]}<br><small>${HEROES[h][1]}</small>`;b.onclick=()=>pickHero(h);go_.before(b)}if(S.hero)go_.before(document.createTextNode(`Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}`));else go_.before(document.createTextNode("Válassz hőst az induláshoz!"))}};
+menu=()=>{menu6();bag.hidden=true;win.hidden=true;btn("🏆 Trófeaterem",trophies);btn("📜 Játékszabályok",rules)};
+menu();
+</script>
 </body>
 </html>
