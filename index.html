@@ -270,7 +270,15 @@ const start=document.createElement("div");start.id="start";start.innerHTML="<h1>
 start.querySelector("button").onclick=()=>start.remove();document.body.append(start);
 </script>
 <script>
-const CATS=[["fantasy","Fantasy történetek","tower","Sárkányok, boszorkányok, elveszett kincsek."],["horror","Horror történetek","swamp","Csak erős idegzetűeknek."],["lany","Történetek lányoknak","forest","Kalandok, ahol te vagy a hősnő."],["elborult","Elborult történetek","cave","Itt bármi megtörténhet."]];
+const CATS=[["fantasy","Fantasy történetek","tower","Sárkányok, boszorkányok, elveszett kincsek."],["horror","Horror történetek","swamp","Csak erős idegzetűeknek."],["lany","Történetek lányoknak","forest","Kalandok, ahol te vagy a hősnő."],["vicces","Vicces történetek","cave","Kalandok, amiken jókat lehet nevetni."]];
+function catArt(k){const C={fantasy:["#1b2a5c","#d9824a"],horror:["#050307","#4a0d12"],lany:["#6b4a9e","#f7b0bd"],vicces:["#38a8e8","#c8f0ff"]}[k];
+let g=`<defs><linearGradient id="c-${k}" x2="0" y2="1"><stop stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><rect width="400" height="180" fill="url(#c-${k})"/>`;
+const p=(d,f,s)=>g+=`<path d="${d}" fill="${f}"${s?` stroke="${s}" stroke-width="5" stroke-linecap="round"`:""}/>`,o=(x,y,r,f)=>g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+if(k==="fantasy"){o(320,45,26,"#ffe9b0");p("M0 180V140Q90 100 180 140T400 125V180Z","#1c1535");p("M60 140V70L72 50L84 70V95H100V60L115 35L130 60V95H146V70L158 50L170 70V140Z","#0f0b22");p("M230 70Q255 35 290 60L285 68Q300 66 315 52L322 62L338 60L325 74Q305 90 280 82L245 100L262 80Q245 85 230 70Z","#12301f")}
+if(k==="horror"){o(300,55,32,"#c4252a");p("M0 180V145Q120 125 220 150T400 140V180Z","#070305");for(const x of [40,110,185])p(`M${x} 160V125Q${x+18} 100 ${x+36} 125V160Z`,"#1d181c");p("M350 160Q340 100 355 60M350 100L320 75M352 85L385 60M346 125L375 108","none","#070305");for(const x of [246,268])o(x,120,5,"#ffdf3f")}
+if(k==="lany"){o(200,95,45,"#ffe3a8");p("M0 180V135Q100 95 200 135T400 125V180Z","#4f8f6b");for(let i=0;i<11;i++){const x=20+i*36,y=150+i*23%22;for(const [a,b] of [[0,-6],[6,0],[0,6],[-6,0]])o(x+a,y+b,5,i%2?"#ff6fa5":"#fff");o(x,y,4,"#ffd23f")}for(const [x,y] of [[85,60],[320,45]])p(`M${x} ${y}q-30-28-26 4q2 18 26-4q24 22 26 4q4-32-26-4Z`,"#d9468f");for(const [x,y] of [[40,30],[150,25],[260,35],[370,90]])p(`M${x} ${y-9}l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z`,"#fff")}
+if(k==="vicces"){o(200,92,66,"#ffd23f");o(176,72,15,"#fff");o(226,70,21,"#fff");o(180,75,6,"#222");o(220,66,8,"#222");p("M165 112Q200 165 240 108Z","#6b1520");p("M188 130Q203 160 220 128Z","#ff6f7d");for(let i=0;i<14;i++){const x=i<7?15+i*17:285+(i-7)*17,y=25+i*47%130;p(`M${x} ${y}l10 6`,"none",["#ff4f81","#7b4dff","#19b36b"][i%3])}}
+return `<svg id="art" viewBox="0 0 400 180" aria-hidden="true">${g}</svg>`}
 const CAT_OF={a:"fantasy",b:"fantasy"};
 const count=k=>Object.keys(BOOKS).filter(b=>CAT_OF[b]===k).length;
 function openCat(key,name){menu5();const p=$("page"),ids=Object.keys(BOOKS);
@@ -279,7 +287,7 @@ p.querySelector("h1").textContent=name;p.querySelector("p").textContent=count(ke
 btn("← Vissza a kategóriákhoz",()=>menu());scrollTo(0,0)}
 const menu5=menu;
 menu=()=>{menu5();const p=$("page");p.querySelectorAll(".card").forEach(c=>c.remove());p.querySelector("p").textContent="Válassz kategóriát!";
-for(const [key,name,pic,text] of CATS){const n=count(key),b=btn("",()=>openCat(key,name));b.className="card";b.innerHTML=art(pic).replaceAll("sky","sky-"+key)+`<h3>${name}</h3><p>${text}</p><p>${n?n+" kaland":"Hamarosan"}</p>`}};
+for(const [key,name,pic,text] of CATS){const n=count(key),b=btn("",()=>openCat(key,name));b.className="card";b.innerHTML=catArt(key)+`<h3>${name}</h3><p>${text}</p><p>${n?n+" kaland":"Hamarosan"}</p>`}};
 menu();
 </script>
 <style>#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;gap:.6rem;align-items:center;width:max-content;max-width:92%;padding:.6rem 1rem;border-radius:2rem;border:1px solid #c9a24a;background:#10201e;color:#f3ead0;font-size:1rem}#toast[hidden]{display:none}#toast i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid #c9a24a55;border-top-color:#c9a24a;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}</style>
