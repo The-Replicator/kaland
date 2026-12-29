@@ -218,7 +218,7 @@ function menu(){pending=null;said={};window.speechSynthesis&&speechSynthesis.can
 if(S.at)btn(`Folytatás: ${BOOKS[S.story||"a"][0]}`,()=>draw());
 for(const k in BOOKS)btn(`Új játék: ${BOOKS[k][0]}`,()=>{S=fresh();S.story=k;draw()})}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S)S=fresh();menu();
+if(!S||!BOOKS[S.story||"a"])S=fresh();menu();
 </script>
 <script>
 function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"],stage:["#12052b","#c2308a"]}[k];
