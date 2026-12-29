@@ -256,5 +256,14 @@ mb.onclick=()=>{musicOn=!musicOn;label();try{localStorage.setItem(KEY+"_music",m
 label();row("Főmenü zenéje",mb);
 document.addEventListener("click",sync);document.addEventListener("visibilitychange",()=>{if(AC)sync()});
 </script>
+<style>#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:radial-gradient(circle,#1f3a36,#05080a);color:#f3ead0}#start h1{font-size:2.4rem}#start button{font:600 1.3rem Alegreya,Georgia,serif;padding:.9rem 2.5rem;border:2px solid #c9a24a;border-radius:6px;background:#c9a24a22;color:inherit}</style>
+<script>
+function settings(open){opt.hidden=!open;$("page").hidden=open;gear.hidden=open;$("sheet").style.display=open?"none":"";scrollTo(0,0)}
+gear.onclick=()=>settings(true);
+const back=document.createElement("button");back.textContent="← Vissza";back.onclick=()=>settings(false);opt.append(back);
+const menu4=menu;menu=()=>{settings(false);menu4()};
+const start=document.createElement("div");start.id="start";start.innerHTML="<h1>Kaland, játék, kockázat</h1><p>A kockázat a tiéd.</p><button>Belépés</button>";
+start.querySelector("button").onclick=()=>start.remove();document.body.append(start);
+</script>
 </body>
 </html>
