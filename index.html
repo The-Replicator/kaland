@@ -99,16 +99,33 @@ const B={
 19:{t:"Vendel görbe kardot ránt.",foe:["Vendel",8,8],c:[["Felkapod a tojást",21]]},
 20:{t:"Vendel összeroskad. „A lányom sem akarná, hogy a város fizessen érte.” Átadja a tojást.",c:[["Átveszed",21]]},
 21:{t:"A padló felhasad, és a Hamusárkány izzó feje emelkedik eléd.",c:[["Leteszed a tojást, és letérdelsz",22],["Kardot emelsz",23]]},
-22:{t:"A sárkány sokáig néz, majd a tojással együtt visszasüllyed. Egy meleg pikkelyt hagy hátra Vendel lányának. Győztél!",end:1},
+22:{t:"A sárkány sokáig néz, majd a tojással együtt visszasüllyed. Egy meleg pikkelyt hagy hátra Vendel lányának.",c:[["Felveszed a pikkelyt",25]]},
 23:{t:"A sárkány felüvölt.",foe:["Hamusárkány",11,14],c:[["Körülnézel a csatatéren",24]]},
-24:{t:"A sárkány elesett, a tojás kihűlt. A város megmenekült, de a diadal keserű.",end:1}
+24:{t:"A sárkány elesett, a tojás kihűlt. A diadal keserű, és a föld még mindig remeg alattad.",c:[["Visszaindulsz a felszínre",26]]},
+25:{t:"A pikkely melege átjárja a tenyeredet. Már indulnál haza, amikor a mélyből hosszú, csikorgó hang hallatszik. Valami más is ébred odalent.",item:"meleg pikkely",c:[["Felsietsz a városba",27]]},
+26:{t:"Útközben megérted: a sárkány forrósága tartotta álomban a Sófalót, a mély ősi szörnyét. Most már semmi sem tartja vissza.",c:[["Felsietsz a városba",27]]},
+27:{t:"Sóvár utcáin fehér kéreg kúszik a falakra, a kutak sóvá dermednek. Vendel házában még ég a gyertya.",c:[["Beúgrasz a kovácsnéhoz",28],["Egyenesen Vendel házához mész",29]]},
+28:{t:"A kovácsné szó nélkül egy üveg gyógyitalt nyom a kezedbe. „Ez még a férjemé volt.”",pot:1,c:[["Továbbsietsz",29]]},
+29:{t:"Lili, Vendel lánya sápadtan fekszik az ágyban. Az ablakpárkányon különös, rozsásló lámpás áll.",c:[["A kezébe adod a meleg pikkelyt",30,"meleg pikkely"],["Segítséget kérsz tőle",31]]},
+30:{t:"Lili arcába visszatér a szín. Visszaadja a pikkelyt, és a kezedbe teszi a sólámpást. „Ennek a fényétől fél.”",item:"sólámpás",c:[["Lemész a mélybe",32]]},
+31:{t:"Lili gyenge hangon a sólámpásra mutat. „Vidd. A fényétől fél. Csak gyere vissza.”",item:"sólámpás",c:[["Lemész a mélybe",32]]},
+32:{t:"Két út vezet le: a régi kútakna, vagy a főtáró, ahonnan dübörgés hallatszik.",c:[["Leereszkedsz a kútaknán",33],["A főtárón mész",34]]},
+33:{t:"A kötélre vastag só rakódott.",luck:[35,36]},
+36:{t:"A kötél elpattan, és a sókristályok közé zuhansz. (−3 életerő)",hp:-3,c:[["Felállsz",35]]},
+34:{t:"A táró falából egy sótömbökből összeállt alak lép elő.",foe:["Sógólem",8,8],c:[["Továbbmész",35]]},
+35:{t:"A legalsó barlangban meglátod a Sófalót: háznyi, kovászos test, száz vak szemmel.",c:[["Magasra emeled a sólámpást",37,"sólámpás"],["Karddal rontasz rá",38]]},
+37:{t:"A rózsaszín fényben a szörny teste repedésekkel telik meg.",foe:["Repedező Sófaló",8,8],c:[["Körülnézel",39]]},
+38:{t:"A Sófaló feldûbödve feled fordul.",foe:["Sófaló",10,12],c:[["Körülnézel",39]]},
+39:{t:"A szörny összeomlik, de a só még mindig nő. A barlang közepén füstölgő hasadék tátong.",c:[["A hasadékba teszed a meleg pikkelyt",40,"meleg pikkely"],["Beomlasztod a barlangot",41]]},
+40:{t:"A pikkely felizzik, a só elolvad, a kutak vize kitisztul. Lili másnap már a piacon nevet, Sóvár pedig nem felejti el a nevedet. Győztél!",end:1},
+41:{t:"A boltozás magával temeti a sót. A város megmenekült, de a bánya örökre elveszett, és a sóváriaknak új életet kell kezdeniük. Túlélted, és ez is valami.",end:1}
 };
 // ÚJ KALAND: elég a jeleneteit megírni, és egy bejegyzést felvenni ide.
 const STORIES={
  a:{title:"Az elsüllyedt harang",nodes:A,cat:"fantasy",art:"tower",hard:1,thief:"ezüstkulcs",text:"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd.",
     scene:n=>[2,4,5].includes(n)?"forest":[3,6].includes(n)?"swamp":n===14?"cave":"tower"},
- b:{title:"A Hamusárkány, 1. fejezet",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
-    scene:n=>n<3?"tower":[6,8,9,11].includes(n)?"swamp":n===15||n>17?"dragon":"cave"}
+ b:{title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
+    scene:n=>n<3||(n>=27&&n<=32)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=A;
