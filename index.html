@@ -197,5 +197,24 @@ menu=()=>{ticket++;tape.pause();menu1()};
 $("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
 for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
 </script>
+<style>.card{border:2px solid #c9a24a;border-radius:6px;padding:.75rem;margin-top:1rem;box-shadow:0 8px 20px #0006}.card h3{margin:0;font-size:1.4rem}.card p{margin:.25rem 0}</style>
+<script>
+const slot=k=>KEY+"_"+k;
+const load=k=>{try{return JSON.parse(localStorage.getItem(slot(k)))}catch(e){return null}};
+const put=()=>{if(S.at)try{localStorage.setItem(slot(S.story||"a"),JSON.stringify(S))}catch(e){}};
+put();
+const draw1=draw,restart1=restart,menu2=menu;
+draw=()=>{draw1();put()};
+restart=()=>{try{localStorage.removeItem(slot(S.story||"a"))}catch(e){}restart1()};
+const INFO={a:["tower",1,"A Lápi Boszorkány elvitte a falu harangját, és közeleg a köd."],b:["dragon",2,"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny."]};
+menu=()=>{menu2();const p=$("page");p.querySelectorAll("button,#art").forEach(e=>e.remove());
+for(const k in BOOKS){const [pic,hard,text]=INFO[k],save=load(k),c=document.createElement("div");c.className="card";
+c.innerHTML=art(pic).replaceAll("sky","sky"+k)+`<h3>${BOOKS[k][0]}</h3><p>${text}</p><p>Nehézség: ${"💀".repeat(hard)}</p>`;p.append(c);
+const add=(label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>fn(b);c.append(b)};
+const live=save&&save.hp>0&&!BOOKS[k][1][save.at]?.end;
+if(live)add(`Folytatás (${save.at}. jelenet)`,()=>{S=save;said={};draw()});
+let sure=!live;add("Új játék",b=>{if(!sure){sure=true;b.textContent="Biztos? A mentés el fog veszni. Koppints újra.";return}S=fresh();S.story=k;said={};restart()})}};
+menu();
+</script>
 </body>
 </html>
