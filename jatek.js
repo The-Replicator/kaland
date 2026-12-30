@@ -6,8 +6,8 @@ szvob:["🎸 Szvob (gitár)","Földig érő p*nisz: híd, kábel, bármi. +4 él
 atis:["🎸 Atis (basszusgitár)","Gyomorrengető basszus. +2 életerő, +1 Unicum",0,2,0,"gyomorrengető basszus"],
 geris:["🥁 Geris (dob)","Törhetetlen dobverő. +1 ügyesség, +2 életerő",1,2,0,"törhetetlen dobverő"]};
 const STORIES={
- f:{flee:{19:20,23:24},title:"Filmbarátok: Az Oscar-éj",nodes:FBN,cat:"vicces",art:"cinema",hard:2,thief:"",text:"Rajongói paródia: eltűnt tippszelvény, TuneUP és egy nem létező film.",
-  get heroes(){return troph().some(t=>t.startsWith("f:end"))?{...FBH,karoly:KAROLY}:FBH},scene:n=>n>=21&&n<=26?"tower":"cinema"},
+ m:{flee:{106:108,128:127,146:147,148:147},title:"Filmbarátok: A titkos vetítés",nodes:FBN,cat:"vicces",art:"cinema",hard:2,thief:"",text:"Három városból egy moziba. Rajongói paródia, kitalált történet.",
+  get heroes(){return troph().some(t=>t.startsWith("m:end"))?{...FBH,karoly:KAROLY}:FBH},scene:n=>n>=160?"cinema":n>=121&&n<=131?"tower":"forest"},
  z:{flee:{10:11,54:55,105:104,124:125},title:"Z!enemi: 10 év, egy este",nodes:Z,cat:"vicces",art:"stage",hard:2,thief:"",heroes:BAND,text:"Jubileumi koncert, eltűnt hangszerek és egy titokzatos Király.",
     scene:n=>n>=101&&n<112?"tower":n>=112&&n<123?"forest":n>=2&&n<8?"tower":(n>=8&&n<12)||(n>=40&&n<48)||(n>=201&&n<=217)?"forest":"stage"},
  b:{flee:{5:4,8:9,34:33,115:113,145:142},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
@@ -324,5 +324,5 @@ menu();
 
 const pop=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/gyógyital|Az ital/i.test(t.data))t.data=t.data.replace(/gyógyital/gi,"Popcorn").replace("Az ital","A popcorn")};
 const draw10=draw,sheet10=sheet;
-draw=()=>{draw10();if(S.story==="f"){pop($("page"));pop($("sheet"))}};
-sheet=()=>{sheet10();if(S.story==="f")pop(win)};
+draw=()=>{draw10();if(S.story==="m"){pop($("page"));pop($("sheet"))}};
+sheet=()=>{sheet10();if(S.story==="m")pop(win)};
