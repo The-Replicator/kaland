@@ -622,8 +622,46 @@ const STORIES={
  b:{flee:{5:4,8:9,34:33,115:113,145:142},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
     scene:n=>n<3||(n>=27&&n<=32)||(n>=101&&n<113)||(n>=137&&n<149)||(n>=441&&n<=460)||(n>=601&&n<=625)||(n>=651&&n<=675)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
 };
+
+// Új, önállóan megírt fantasy-kaland a feltöltött KJK-kötet
+// Feketehomok kikötője, a Tolvajok klánja, Brass és a Baziliszkusz Szeme motívumai alapján.
+STORIES.k={
+ title:"A Baziliszkusz Szeme",
+ nodes:{
+  1:{t:"Feketehomok kikötőjének sikátoraiban jársz. A Tolvajok klánja próbára tesz: Rannik, a klánmestere egy Brass nevű kereskedő nyomára küld. A férfi megszerezte a Baziliszkusz Szemét, egy különös drágakövet, amelyről azt beszélik, hogy képes kővé változtatni azt, aki túl sokáig néz bele. A klán jutalmat ígér, de figyelmeztet: Brass házát őrök és csapdák védik.",c:[["Először a Kereskedők Céhéhez mész",2],["A Hurkok nevű negyedben kérdezősködsz",3],["Egyenesen Brass házához indulsz",4]]},
+  2:{t:"A Kereskedők Céhében egy könyvelő elárulja, hogy Brass a kikötői raktárakban tart titkos megbeszéléseket. Cserébe arra kér, hozd vissza az ellopott főkönyvét.",c:[["Megígéred, hogy segítesz",5],["Nem vállalsz mellékküldetést",6]]},
+  3:{t:"A Hurkokban egy koldus, Bargo felismer. Egykor katona volt, és látott egy fekete köpenyes alakot Brass házának hátsó kapujánál. Azt is megsúgja, hogy a kapu kulcsát egy apró skorpió őrzi.",c:[["Megköszönöd, és a hátsó kapuhoz mész",7],["Megjutalmazod egy aranytallérral",8]]},
+  4:{t:"Brass háza előtt két őr áll. Az ablakok mögött gyertyafény mozog, az udvaron pedig egy láncra vert, csontos kutya járkál.",c:[["Megpróbálsz bejutni a főkapun",9],["Megkerülöd a házat",7]]},
+  5:{t:"A raktárban megtalálod a főkönyvet, de egy zsoldos rajtakap. A férfi kardot ránt.",foe:["Céh-zsoldos",7,7],c:[["Visszaviszed a főkönyvet",10]]},
+  6:{t:"A rakparton egy részeg matróz Brass nevét motyogja. Szerinte a kereskedő ma éjjel a saját házában fogad egy titokzatos vendéget.",c:[["A házhoz sietsz",4]]},
+  7:{t:"A hátsó udvar falánál keskeny eresz fut fel a tetőig. A kapu mellett egy vasrácsos pincelejáratot is észreveszel.",c:[["Felkapaszkodsz a tetőre",11],["Megvizsgálod a pincelejáratot",12]]},
+  8:{t:"Bargo hálásan elfogadja a pénzt, és egy kopott rézkulcsot ad. „A régi raktár ajtaját nyitja. Brass emberei ott rejtegetnek valamit.”",item:"rézkulcs",c:[["A raktár felé indulsz",13]]},
+  9:{t:"Az őrök félreállnak, de csak akkor engednek be, ha lefizeted őket. A pénzedet elveszik, majd a folyosóra kísérnek.",c:[["Belépsz a házba",14]]},
+  10:{t:"A könyvelő megtartja az ígéretét: elmondja, hogy a Baziliszkusz Szeme Brass dolgozószobájának falába rejtett titkos fülkében van. Egy aranytallért is ad.",item:"céhes jelvény",c:[["Brass házához mész",4]]},
+  11:{t:"A tetőcserepek megcsúsznak alattad. A kémény mögött egy nyitott padlásablakot találsz.",luck:[14,15]},
+  12:{t:"A pinceajtó zárja bonyolult, de a rézkulcs illik bele. Odabent egy keskeny folyosó vezet a ház alapja alá.",c:[["Belépsz a folyosóra",16,"rézkulcs"],["Visszamászol az udvarra",7]]},
+  13:{t:"A régi raktárban ládák sorakoznak. Az egyikből halk kaparás hallatszik, a másikon Brass pecsétje látható.",c:[["Feltöröd a Brass-pecsétes ládát",17],["A kaparás felé indulsz",18]]},
+  14:{t:"A folyosón egy fehér köpenyes fiatalember jön veled szembe. Brass vendégének mondja magát, de a tekintete nyugtalan.",c:[["Követed a dolgozószobáig",19],["Megpróbálod ártalmatlanná tenni",20]]},
+  15:{t:"A cserepek hangosan megroppannak, és egy őr felkiált. Leugrasz az ereszre, de megütöd a vállad. (−2 életerő)",hp:-2,c:[["Bemászol a padlásablakon",14]]},
+  16:{t:"A folyosó végén egy régi kőajtó áll. Közepébe egy szem alakú mélyedést vájtak. A falon figyelmeztetés: „A tekintet néha erősebb a pengénél.”",c:[["Megvizsgálod a kőajtót",21],["Visszafordulsz",7]]},
+  17:{t:"A ládában egy zsák arany és egy viasszal lezárt levél lapul. A levélből kiderül: Brass a drágakövet nem eladni akarja, hanem egy ősi szentélyben felhasználni.",item:"lezárt levél",c:[["A ház felé indulsz",4]]},
+  18:{t:"A ládában egy mérges skorpió lapul. Félreugrasz, de a fullánkja felsérti a karodat. (−2 életerő)",hp:-2,c:[["Átkutatod a raktárt",17]]},
+  19:{t:"Brass a dolgozószobában vár. Az asztalon egy fekete bársonydoboz fekszik. „A klánodnak semmi köze ehhez a kőhöz” – mondja, és a dobozra teszi a kezét.",c:[["Alkut ajánlasz neki",22],["Eltereled a figyelmét, és a dobozért nyúlsz",23]]},
+  20:{t:"A fiatalember gyorsabb nálad: előránt egy vékony pengét.",foe:["Fehér köpenyes idegen",8,6],c:[["A dolgozószobába lépsz",19]]},
+  21:{t:"A kőajtó mögött hideg, kék fény dereng. A mélyben egy ősi őrző mozdul meg.",foe:["Baziliszkusz-őr",8,9],c:[["A terem közepéhez lépsz",24]]},
+  22:{t:"Brass elárulja, hogy a kő egy régi átok kulcsa. Ha a szentélyben hagyják, a kikötő egész népe veszélybe kerül. Felajánlja, hogy együtt pusztítsátok el.",c:[["Elfogadod az ajánlatát",25],["Nem bízol benne, és elveszed a követ",23]]},
+  23:{t:"A doboz felpattan. A Baziliszkusz Szeme zöld fénnyel izzik, és a szoba levegője megdermed. Brass rád támad, hogy visszaszerezze.",foe:["Brass",9,9],c:[["A követ magadhoz veszed",26]]},
+  24:{t:"Az őrző szemei felvillannak. A falakon kígyózó árnyak futnak végig, és a kőpadló megreped.",c:[["Elfordítod a tekinteted, és a hangokra figyelsz",25],["A szörny szemébe nézel",27]]},
+  25:{t:"Brass-szal együtt a szentély oltárához juttatjátok a követ. A férfi egy régi igét mond, te pedig összetöröd a drágakövet. A zöld fény kialszik; a kikötő megmenekült.",end:1},
+  26:{t:"A Baziliszkusz Szeme a birtokodban van, de a kő minden árnyékban mintha téged figyelne. Rannik jutalmat ad, ám a klánmesteren látod: fél attól, amit hazahoztál.",end:1},
+  27:{t:"A kő fénye eléri a szemed. A tested lassan megmerevedik, és utolsó gondolatod az, hogy a próba talán nem a bátorságodról szólt, hanem az önuralmadról.",end:1}
+ },
+ cat:"fantasy",art:"dragon",hard:2,thief:"rézkulcs",
+ text:"Feketehomok kikötőjében a Tolvajok klánja egy veszélyes drágakő nyomába küld."
+};
+
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
-const INTRO={"b": "Vándor vagy, aki csak egy éjszakára akart megpihenni Sóvárban. Hajnalban azonban kongani kezdtek a harangok: a kutakból forró gőz tört fel, a föld pedig úgy remegett, mintha valami óriás forgolódna álmában. A bíró kihirdette, hogy segítséget keres. A sóváriak egymásra néztek, aztán mind rád.", "z": "Tíz év. Ennyi telt el azóta, hogy a Z!enemi először lépett színpadra, és ma este mindezt meg kellene ünnepelni. A közönség már gyülekezik, a sör hideg, a hangulat forró lenne – csakhogy a hangszerek eltűntek, és egyre többen emlegetnek egy titokzatos Királyt. A kezdésig alig maradt idő."};
+const INTRO={"b": "Vándor vagy, aki csak egy éjszakára akart megpihenni Sóvárban. Hajnalban azonban kongani kezdtek a harangok: a kutakból forró gőz tört fel, a föld pedig úgy remegett, mintha valami óriás forgolódna álmában. A bíró kihirdette, hogy segítséget keres. A sóváriak egymásra néztek, aztán mind rád.", "k": "Feketehomok kikötőjében a Tolvajok klánjának tagjai próbára tesznek. Rannik, a klánmestere egy Brass nevű kereskedő nyomára küld: meg kell szerezned a Baziliszkusz Szemét, mielőtt a drágakő rossz kezekbe kerül. A kikötőben mindenki tud valamit, de senki sem mondja el ingyen.", "z": "Tíz év. Ennyi telt el azóta, hogy a Z!enemi először lépett színpadra, és ma este mindezt meg kellene ünnepelni. A közönség már gyülekezik, a sör hideg, a hangulat forró lenne – csakhogy a hangszerek eltűntek, és egyre többen emlegetnek egy titokzatos Királyt. A kezdésig alig maradt idő."};
 const TIER={1:["gyenge",-2,-2],2:["átlagos",0,0],3:["erős",1,2],4:["főellenfél",1,5]};
 function mkFoe([name,sk,hp]){const d=/sárkány|^sófaló|vendel|király|goro/i.test(name)?4:/őr|gólem|lovag|rák|ökör|másod|ivadék/i.test(name)?3:/kölyök|disznó|szörnyike|egerek|denevér|bőregér|mosómedve|béka|angolna|macska|kesztyű/i.test(name)?1:2,[,a,b]=TIER[d];return{name,sk:sk+a,hp:hp+b,d}}
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=B;
