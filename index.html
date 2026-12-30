@@ -57,9 +57,9 @@ h1,h2{text-shadow:0 2px 0 #c9a24a66}
 </main>
 <script>
 const B={
-1:{t:"Sóvárban három napja forr a kutak vize. Vendel, a bányaváros csillagásza ellopta a Hamusárkány tojását, és a föld alá menekült vele. Ha a sárkány felébred, a város elhamvad. Vissza kell vinned a tojást.",c:[["Előbb körülnézel a piacon",2],["Egyenesen a bányába mész",101]]},
-2:{t:"A félkarú kovácsné végigmér, aztán a kezedbe ad egy háromágú vaskampót. „Odalent több a szakadék, mint a híd.”",item:"vaskampó",c:[["Indulsz a bányába",101]]},
-3:{t:"A lejárat alján két út nyílik: egy függőleges akna létrával, és egy régi csillesín a sötétbe.",c:[["Lemászol az aknán",401],["Követed a síneket",5]]},
+1:{t:"Sóvárban immár harmadik napja forr a kutak vize. A bányaváros utcáit sűrű gőz lepi el, az emberek suttogva beszélnek, és senki sem mer a föld alá nézni. Vendel, a város csillagásza ellopta a Hamusárkány tojását, majd eltűnt vele a mélyben. Tudod, mit jelent ez: ha a sárkány felébred, Sóvár porig ég. Neked kell visszavinned a tojást, mielőtt túl késő lesz.",c:[["Előbb körülnézel a piacon",2],["Egyenesen a bányába mész",101]]},
+2:{t:"A piac sarkán a félkarú kovácsné hosszan végigmér, mintha azt latolgatná, visszatérsz-e még valaha. Végül szó nélkül a pult alá nyúl, és a kezedbe ad egy nehéz, háromágú vaskampót. „Odalent több a szakadék, mint a híd” – mondja rekedten, aztán visszafordul az üllőjéhez.",item:"vaskampó",c:[["Indulsz a bányába",101]]},
+3:{t:"A lejárat alján hűvös, sószagú levegő csap meg, és a fáklyád fénye két utat rajzol ki a sötétből. Az egyik egy függőleges akna, amelyben öreg falétra vezet a mélybe. A másik egy rozsdás csillesín, amely hangtalanul kanyarodik bele a feketeségbe. Melyiket választod?",c:[["Lemászol az aknán",401],["Követed a síneket",5]]},
 4:{t:"A létra fokai sótól fehérek és korhadtak.",luck:[301,7]},
 7:{t:"Egy fok kettétörik alattad, és nagyot esel. (−3 életerő)",hp:-3,c:[["Feltápászkodsz",301]]},
 5:{t:"Egy felborult csille mögül sápadt, hosszú karú lény mászik elő.",foe:["Vájárrém",301,7],c:[["Továbbmész",301]]},
@@ -83,7 +83,7 @@ const B={
 24:{t:"A sárkány elesett, a tojás kihűlt. A diadal keserű, és a föld még mindig remeg alattad.",c:[["Visszaindulsz a felszínre",26]]},
 25:{t:"A pikkely melege átjárja a tenyeredet. Már indulnál haza, amikor a mélyből hosszú, csikorgó hang hallatszik. Valami más is ébred odalent.",item:"meleg pikkely",c:[["Felsietsz a városba",137]]},
 26:{t:"Útközben megérted: a sárkány forrósága tartotta álomban a Sófalót, a mély ősi szörnyét. Most már semmi sem tartja vissza.",c:[["Felsietsz a városba",137]]},
-27:{t:"Sóvár utcáin fehér kéreg kúszik a falakra, a kutak sóvá dermednek. Vendel házában még ég a gyertya.",c:[["Beúgrasz a kovácsnéhoz",28],["Egyenesen Vendel házához mész",441]]},
+27:{t:"Sóvár utcáin fehér kéreg kúszik a falakra, a kutak sóvá dermednek. Vendel házában még ég a gyertya.",c:[["Beugrasz a kovácsnéhoz",28],["Egyenesen Vendel házához mész",441]]},
 28:{t:"A kovácsné szó nélkül egy üveg gyógyitalt nyom a kezedbe. „Ez még a férjemé volt.”",pot:1,c:[["Továbbsietsz",441]]},
 29:{t:"Lili, Vendel lánya sápadtan fekszik az ágyban. Az ablakpárkányon különös, rozsásló lámpás áll.",c:[["A kezébe adod a meleg pikkelyt",30,"meleg pikkely"],["Segítséget kérsz tőle",31]]},
 30:{t:"Lili arcába visszatér a szín. Visszaadja a pikkelyt, és a kezedbe teszi a sólámpást. „Ennek a fényétől fél.”",item:"sólámpás",c:[["Lemész a mélybe",331]]},
@@ -94,11 +94,11 @@ const B={
 34:{t:"A táró falából egy sótömbökből összeállt alak lép elő.",foe:["Sógólem",8,8],c:[["Továbbmész",149]]},
 35:{t:"A legalsó barlangban meglátod a Sófalót: háznyi, kovászos test, száz vak szemmel.",c:[["Magasra emeled a sólámpást",37,"sólámpás"],["Karddal rontasz rá",38]]},
 37:{t:"A rózsaszín fényben a szörny teste repedésekkel telik meg.",foe:["Repedező Sófaló",8,8],c:[["Körülnézel",341]]},
-38:{t:"A Sófaló feldûbödve feled fordul.",foe:["Sófaló",113,12],c:[["Körülnézel",341]]},
+38:{t:"A Sófaló feldühödve feled fordul.",foe:["Sófaló",113,12],c:[["Körülnézel",341]]},
 39:{t:"A szörny összeomlik, de a só még mindig nő. A barlang közepén füstölgő hasadék tátong.",c:[["A hasadékba teszed a meleg pikkelyt",481,"meleg pikkely"],["Beomlasztod a barlangot",41]]},
 40:{t:"A pikkely felizzik, a só elolvad, a kutak vize kitisztul. Lili másnap már a piacon nevet, Sóvár pedig nem felejti el a nevedet. Győztél!",end:1},
 41:{t:"A boltozás magával temeti a sót. A város megmenekült, de a bánya örökre elveszett, és a sóváriaknak új életet kell kezdeniük. Túlélted, és ez is valami.",end:1},
-101:{t:"A bánya felé a főtéri kút gőzölög, körülötte veszekednek.",c:[["Megnézed a kutat", 102], ["Kikerülöd a tömeget", 103]]},
+101:{t:"Ahogy a bánya felé tartasz, a főtéri kút mellett visz el az utad. A víz úgy gőzölög, mint a tűzre tett fazék, körülötte pedig dühös emberek veszekednek: ki a csillagászt szidja, ki a bírót, ki magát az eget.",c:[["Megnézed a kutat", 102], ["Kikerülöd a tömeget", 103]]},
 102:{t:"A vödörben egy izzó pikkelydarab serceg. Az alvó sárkány nyugtalan.",c:[["Tovább", 104]]},
 103:{t:"A sikátorban egy zsebtolvaj a zsákodhoz nyúl.",c:[["Utána eredsz", 104], ["Ráförmedsz", 105]]},
 105:{t:"A fiú késsel felel, inkább ijedtében, mint bátorságból.",foe:["Utcakölyök",301,4],c:[["Elengeded", 104]]},
@@ -111,7 +111,7 @@ const B={
 111:{t:"Dobban. Lassan, mélyen. Aztán még egyszer, gyorsabban.",c:[["Sietsz", 112]]},
 112:{t:"A lejárat előtt még utoljára visszanézel a városra.",c:[["Leereszkedsz", 601]]},
 113:{t:"A tó túlpartján gombák világítanak kéken.",c:[["Átvágsz a gombaerdőn", 114], ["A fal mentén osonsz", 115]]},
-114:{t:"A spórák viszketnek. Lélegzet-visszatartva próbálsz átjutni.",luck:[116,117]},
+114:{t:"A spórák viszketnek. Lélegzet-visszafojtva próbálsz átjutni.",luck:[116,117]},
 116:{t:"Egy csepp spóra sem jut a tüdődbe.",c:[["Tovább", 118]]},
 117:{t:"Köhögve, szédelegve botorkálsz ki. (−2 életerő)",hp:-2,c:[["Tovább", 118]]},
 115:{t:"A fal repedéséből csápok nyúlnak ki.",foe:["Barlangi csápos",7,6],c:[["Lecsapod őket", 118]]},
@@ -577,7 +577,7 @@ const Z={
 216:{t:"A bika megöklel. (−2 életerő)",hp:-2,c:[["Menekülés", 215]]},
 215:{t:"Szvob észreveszi, hogy a gitárja a kocsmában maradt.",c:[["Visszamentek", 217], ["Kölcsönkértek egyet útközben", 40]]},
 217:{t:"A papagáj őrzi. Cserébe megtanítjátok neki a refrént.",c:[["Irány tovább", 40]]},
-218:{t:"A hangtechnikus előtt még a fényes is jelentkezik: Vak Vili.",c:[["Megbeszéled a fényeket", 219], ["Rábízod", 220]]},
+218:{t:"A hangtechnikus előtt még a fénytechnikus is jelentkezik: Vak Vili.",c:[["Megbeszéled a fényeket", 219], ["Rábízod", 220]]},
 219:{t:"Vili mindent felír egy sörös alátétre, majd ráteszi a sörét.",c:[["Tovább", 221]]},
 220:{t:"Az első próbánál a stroboszkóp telibe talál. (−1 életerő)",hp:-1,c:[["Tovább", 221]]},
 221:{t:"Az öltözőben egy újságíró vár: „Igaz, hogy feloszlotok?”",c:[["Komolyan válaszolsz", 222], ["Kitalálsz valami vadat", 223]]},
@@ -616,72 +616,16 @@ krisz:["🎸 Krisz (gitár)","Mortal Kombat-kombó. +2 ügyesség",2,0,0,"Mortal
 szvob:["🎸 Szvob (gitár)","Földig érő p*nisz: híd, kábel, bármi. +4 életerő",0,4,0,"földig érő p*nisz"],
 atis:["🎸 Atis (basszusgitár)","Gyomorrengető basszus. +2 életerő, +1 Unicum",0,2,0,"gyomorrengető basszus"],
 geris:["🥁 Geris (dob)","Törhetetlen dobverő. +1 ügyesség, +2 életerő",1,2,0,"törhetetlen dobverő"]};
-const FBN={
-1:{t:"Oscar-éjszaka. A Filmbarátok Podcast eddig minden tippversenyt elbukott a TuneUP ellen. Idén nem lehet. Csakhogy a kitöltött tippszelvény eltűnt a stúdióból.",c:[["Átkutatod a stúdiót", 2], ["Rögtön a TuneUP-ra gyanakszol", 3]]},
-2:{t:"A keverőpult alatt egy DVD lapul: Végső harcosok. Ilyen film nincs.",c:[["Beteszed a lejátszóba", 4], ["Zsebre vágod, és indulsz", 5]]},
-3:{t:"Telefonon a TuneUP ártatlanul kuncog, és leteszi.",c:[["Elindulsz hozzájuk", 5]]},
-4:{t:"A képernyőn csak ennyi: „Tony Jay-jel a főszerepben”. Aztán elmegy a kép.",c:[["Ezt még kinyomozzuk", 5]]},
-5:{t:"A lépcsőházban valaki popcornt szórt el nyomnak.",c:[["Követed a nyomot", 6], ["Lifttel mész", 7]]},
-6:{t:"A nyom egy mozi hátsó ajtajához visz.",c:[["Belépsz", 10]]},
-7:{t:"A lift két emelet között megáll. Kocka alakú, és ez senkit nem nyugtat meg.",c:[["Felismered a csapdát", 8, "Kocka-radar"], ["Nyomkodod a gombokat", 9]]},
-8:{t:"FreddyD szerint ilyen rossz ötletet már látott filmen. A vészkijárat tényleg ott van.",c:[["Kimászol", 10]]},
-9:{t:"Egy gomb sem jó.",luck:[8,11]},
-11:{t:"A lift zöttyen egyet, és beütöd a fejed. (−2 popcornnyi életerő)",hp:-2,c:[["Kimászol", 10]]},
-10:{t:"A mozi büféjében egy öreg jegyszedő ül. „Károly vagyok” – mondaná, de elalszik.",c:[["Betakarod", 12], ["Elveszel egy vödör popcornt", 13]]},
-12:{t:"Álmában motyogja: „A harmadik sor, a hetes szék.”",c:[["Megjegyzed", 14]]},
-13:{t:"A popcorn tegnapi, de táplál.",pot:1,c:[["Tovább", 14]]},
-14:{t:"Az egyes teremben maraton fut: Szeress ha mersz. Mindenki szenved.",c:[["Végigülöd fél szemmel", 15], ["Kitalálsz egy szóviccet, és kimenekülsz", 16, "szóvicc-arzenál"], ["A másik folyosón mész", 17]]},
-15:{t:"Negyven perc múlva már te is mersz. Mármint elmenni. (−2 életerő)",hp:-2,c:[["Tovább", 18]]},
-16:{t:"A szóvicc annyira fáj, hogy a vetítő is leáll. Mindenki hálás.",c:[["Tovább", 18]]},
-17:{t:"A folyosón egy óriási bonbonosdobozt kínál valaki: „Mersz?”",foe:["Kihívó Kálmán",7,7],c:[["Elintézed", 18]]},
-18:{t:"A kettes terem ajtaja mögül erdei hörgés és nagyon olcsó jelmez zizegése hallatszik.",c:[["Benyitsz", 19], ["Megkerülöd a vetítőfülkén át", 20]]},
-19:{t:"Suburban Sasquatch lép le a vászonról, látható cipzárral.",foe:["Kertvárosi Sasquatch",7,8],c:[["Legyőzöd", 21]]},
-20:{t:"A vetítőfülkében a tekercsek dominóként dőlnek.",luck:[21,22]},
-22:{t:"Egy filmtekercs a lábadra esik. (−1 életerő)",hp:-1,c:[["Sántítva tovább", 21]]},
-21:{t:"A parkolóban holland kisbusz bőg, körülötte New Kids Turbo-rajongók tréningben.",c:[["Elmondod, mit gondolsz a filmről", 23], ["Átlopakodsz mögöttük", 24]]},
-23:{t:"Rosszul fogadják.",foe:["Tréninges fővezér",8,7],c:[["Megvéded magad", 25]]},
-24:{t:"Halkan, lehajolva. Majdnem sikerül.",luck:[25,26]},
-26:{t:"Észrevesznek, és megdobálnak sörösdobozzal. (−2 életerő)",hp:-2,c:[["Futás", 25]]},
-25:{t:"Egy antikváriumban az eladó csak filmkvízért ad útbaigazítást: „Hány Marvel-filmet láttál?”",c:[["Az összeset", 27, "Marvel-lexikon"], ["Blöffölsz", 28], ["Sorter a Space Jamről kezd beszélni", 29, "Space Jam-mez"]]},
-27:{t:"Gergő időrendben is felsorolja. Az eladó sír, és ad egy térképet.",c:[["Tovább", 30]]},
-28:{t:"Rákérdez a stáblista utáni jelenetre. Lebuktál. (−1 életerő)",hp:-1,c:[["Tovább", 30]]},
-29:{t:"Húsz perc múlva az eladó könyörög, hogy menjetek, és ad egy zsák popcornt.",pot:1,c:[["Tovább", 30]]},
-30:{t:"A TuneUP főhadiszállása előtt két út: a főbejárat, vagy a szellőző.",c:[["Csengetsz", 31], ["Bemászol a szellőzőn", 32]]},
-31:{t:"A portás szerint csak meghívóval.",c:[["Meglengeted a Végső harcosok DVD-t", 33], ["Átverekszed magad", 34]]},
-34:{t:"A portás régi karatefilmeken nőtt fel.",foe:["Portás Pityu",8,8],c:[["Legyűröd", 33]]},
-32:{t:"A szellőző szűk és poros.",luck:[33,35]},
-35:{t:"Beszakad alattad, egyenesen a büféasztalra. (−2 életerő)",hp:-2,c:[["Lekapod magadról a szendvicset", 33]]},
-33:{t:"Bent a TuneUP az „Oscarjós 3000”-rel tippel. A szelvényetek a gép alatt hever.",c:[["Kihúzod a gépet", 36], ["Kikapod a szelvényt", 37]]},
-36:{t:"A gép sértődötten felbúg, és karokat növeszt.",foe:["Oscarjós 3000",9,9],c:[["Szétszereled", 38]]},
-37:{t:"A gép ránt egyet a szelvényen.",luck:[38,36]},
-38:{t:"Megvan a szelvény! De az utolsó kategória üres, és két perc múlva kezdődik a díjátadó.",c:[["A kedvenceteket írjátok be", 39], ["A papírformát írjátok be", 40], ["Megkeresed Károlyt a hetes széknél", 41]]},
-39:{t:"Szívvel tippeltetek. A közvetítés elindul, a pontok fej fej mellett.",c:[["Izgulsz", 42]]},
-40:{t:"Ésszel tippeltetek. A közvetítés elindul, fej fej mellett.",c:[["Izgulsz", 43]]},
-41:{t:"A harmadik sor hetes széke alatt egy boríték: Károly harminc éve egyszer sem tévedett.",c:[["Beírod, amit talál", 44]]},
-42:{t:"Az utolsó boríték nyílik.",luck:[45,46]},
-43:{t:"Az utolsó boríték nyílik.",luck:[46,47]},
-44:{t:"Károly tippje: valami, amire senki sem gondolt.",c:[["Visszatartod a levegőt", 48]]},
-45:{t:"BEJÖTT! Először a történelemben megveritek a TuneUP-ot. Az adás öt órás lesz, és egy percet sem vágtok ki.",end:1},
-46:{t:"Egyetlen ponttal kikaptok. Mint mindig. A hallgatók megnyugszanak: a világ rendje helyreállt.",end:1},
-47:{t:"Az áramszünet elviszi a közvetítést, az adás elmarad. Gyertyafénynél a Kockáról vitatkoztok hajnalig.",end:1},
-48:{t:"Károlynak igaza lett. Győzelem! Ekkor csörög a telefon: a TuneUP visszavágót kér, mozifilm formájában.",c:[["Meghallgatod a címet", 49]]},
-49:{t:"„Végső harcosok 2.” Az első rész még mindig nem létezik.",c:[["Elvállalod", 50], ["Lecsapod a telefont", 45]]},
-50:{t:"Megnyílik a díszbemutató, a vásznon Tony Jay neve, és senki nem érti, hogyan. Ti lettetek a legenda. TITKOS BEFEJEZÉS.",end:1}
-};
-const FBH={freddy:["🎬 FreddyD","Kocka-radar: utálja a Kockát, messziről kiszagolja. +1 ügyesség, +2 életerő",1,2,0,"Kocka-radar"],
-sheep:["🐑 BlackSheep","Szóvicc-arzenál: fegyverként is bevethető. +2 szerencse",0,0,2,"szóvicc-arzenál"],
-sorter:["🏀 Sorter","Space Jam-mez: feltölti erővel. +4 életerő",0,4,0,"Space Jam-mez"],
-gergo:["🦸 Gergő","Marvel-lexikon: az összeset látta. +2 ügyesség",2,0,0,"Marvel-lexikon"]};
-const KAROLY=["🗝️ Károly","A titkos karakter. +2 ügyesség, +2 szerencse, minden tudás nála van",2,2,2,"Marvel-lexikon"];
 const STORIES={
- f:{flee:{19:20,23:24},title:"Filmbarátok: Az Oscar-éj",nodes:FBN,cat:"vicces",art:"cinema",hard:2,thief:"",text:"Rajongói paródia: eltűnt tippszelvény, TuneUP és egy nem létező film.",
-  get heroes(){return troph().some(t=>t.startsWith("f:end"))?{...FBH,karoly:KAROLY}:FBH},scene:n=>n>=21&&n<=26?"tower":"cinema"},
  z:{flee:{10:11,54:55,105:104,124:125},title:"Z!enemi: 10 év, egy este",nodes:Z,cat:"vicces",art:"stage",hard:2,thief:"",heroes:BAND,text:"Jubileumi koncert, eltűnt hangszerek és egy titokzatos Király.",
     scene:n=>n>=101&&n<112?"tower":n>=112&&n<123?"forest":n>=2&&n<8?"tower":(n>=8&&n<12)||(n>=40&&n<48)||(n>=201&&n<=217)?"forest":"stage"},
  b:{flee:{5:4,8:9,34:33,115:113,145:142},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
     scene:n=>n<3||(n>=27&&n<=32)||(n>=101&&n<113)||(n>=137&&n<149)||(n>=441&&n<=460)||(n>=601&&n<=625)||(n>=651&&n<=675)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
+const INTRO={"b": "Vándor vagy, aki csak egy éjszakára akart megpihenni Sóvárban. Hajnalban azonban kongani kezdtek a harangok: a kutakból forró gőz tört fel, a föld pedig úgy remegett, mintha valami óriás forgolódna álmában. A bíró kihirdette, hogy segítséget keres. A sóváriak egymásra néztek, aztán mind rád.", "z": "Tíz év. Ennyi telt el azóta, hogy a Z!enemi először lépett színpadra, és ma este mindezt meg kellene ünnepelni. A közönség már gyülekezik, a sör hideg, a hangulat forró lenne – csakhogy a hangszerek eltűntek, és egyre többen emlegetnek egy titokzatos Királyt. A kezdésig alig maradt idő."};
+const TIER={1:["gyenge",-2,-2],2:["átlagos",0,0],3:["erős",1,2],4:["főellenfél",1,5]};
+function mkFoe([name,sk,hp]){const d=/sárkány|^sófaló|vendel|király|goro/i.test(name)?4:/őr|gólem|lovag|rák|ökör|másod|ivadék/i.test(name)?3:/kölyök|disznó|szörnyike|egerek|denevér|bőregér|mosómedve|béka|angolna|macska|kesztyű/i.test(name)?1:2,[,a,b]=TIER[d];return{name,sk:sk+a,hp:hp+b,d}}
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=B;
 const KEY="harang1",$=i=>document.getElementById(i),d=()=>1+Math.floor(Math.random()*6);
 let S,pending=null,busy=false,talk=false,said={};
@@ -701,25 +645,25 @@ const roll=()=>{if(!spin){spin=1;show(true)}};
 const finish=()=>{if(over)return;over=true;shaken=null;e.onclick=null;clearInterval(spin);clearTimeout(stop);rows.forEach(([,v])=>v.forEach((_,i)=>v[i]=d()));show(false);navigator.vibrate&&navigator.vibrate(60);setTimeout(()=>{e.hidden=true;busy=false;done()},1300)};
 if(wanted){show(false,got?"Rázd a telefont! A kockák akkor állnak meg, amikor abbahagyod. (Koppintással is dobhatsz.)":"Rázd a telefont! Ha nem történik semmi, az oldal nem kap mozgásadatot: koppints a dobáshoz.");e.querySelectorAll(".cube").forEach(c=>c.classList.add("idle"));shaken=()=>{roll();clearTimeout(stop);stop=setTimeout(finish,600)};e.onclick=()=>{e.onclick=null;roll();stop=setTimeout(finish,900)}}else{roll();stop=setTimeout(finish,900)}}
 function fresh(){const sk=d()+6,hp=d()+d()+12,lk=d()+6;return{at:0,sk,hp,max:hp,lk,pot:1,inv:[],foe:null,log:""}}
-function go(n,msg){const x=N[n];S.at=n;S.log=msg||"";S.hp+=x.hp||0;S.sk+=x.sk||0;S.pot+=x.pot||0;if(x.item)S.inv.push(x.item);S.foe=x.foe?{name:x.foe[0],sk:x.foe[1],hp:x.foe[2]}:null;draw();scrollTo(0,0)}
+function go(n,msg){const x=N[n];S.at=n;S.log=msg||"";S.hp+=x.hp||0;S.sk+=x.sk||0;S.pot+=x.pot||0;if(x.item)S.inv.push(x.item);S.foe=x.foe?mkFoe(x.foe):null;draw();scrollTo(0,0)}
 function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$("page").append(b);return b}
 function restart(){said={};const st=S.story;S=fresh();S.story=st;draw()}
 function fight(){if(busy)return;const r=[d(),d()],q=[d(),d()];anim([["Te",r],[S.foe.name,q]],()=>hit(r[0]+r[1],q[0]+q[1]))}
 function hit(x,y){const f=S.foe,a=x+S.sk,b=y+f.sk;
 let r=`Te: ${a}, ellenfél: ${b}. `;
-if(a>b){f.hp-=2;r+="Eltaláltad! (−2)"}else if(b>a){S.hp-=2;r+="Megsebzett! (−2 életerő)"}else r+="Kivédtétek egymást.";
+if(a>b){f.hp-=2;r+="Eltaláltad! (−2)"}else if(b>a){const k=Math.min(f.d||2,3);S.hp-=k;r+=`Megsebzett! (−${k} életerő)`}else r+="Kivédtétek egymást.";
 if(f.hp<=0){r+=` Legyőzted: ${f.name}.`;S.foe=null}S.log=r;draw()}
 function luck(){if(busy)return;const v=[d(),d()];anim([["Szerencsepróba",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;go(N[S.at].luck[ok?0:1],`Szerencsepróba: ${r}. `+(ok?"Szerencséd volt!":"Nincs szerencséd."))})}
 function draw(){
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 N=BOOKS[S.story||"b"][1];const p=$("page"),s=$("sheet");p.innerHTML="";s.innerHTML="";pending=null;s.hidden=!S.at;
-if(!S.at){p.innerHTML=`<h1>${BOOKS[S.story||"b"][0]}</h1><p>Kaland, játék, kockázat: te vagy a hős. A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p")].map(x=>x.textContent).join(" "));return}
+if(!S.at){p.innerHTML=`<h1>${BOOKS[S.story||"b"][0]}</h1><p><i>${INTRO[S.story||"b"]}</i></p><p>Kaland, játék, kockázat: te vagy a hős. A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p")].map(x=>x.textContent).join(" "));return}
 s.innerHTML=`<span>Ügyesség <b>${S.sk}</b></span><span>Életerő <b>${Math.max(0,S.hp)}/${S.max}</b></span><span>Szerencse <b>${S.lk}</b></span><span>Tárgyak: ${S.inv.join(", ")||"nincs"}</span>`;
 if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end){const b=document.createElement("button");b.textContent=`Gyógyital (${S.pot})`;b.onclick=()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw()};s.append(b)}
 const x=N[S.at],dead=S.hp<=0;
 p.innerHTML=`<h2>${S.at}</h2><p>${x.t}</p><p id="log">${S.log}</p>`;
 if(dead){p.insertAdjacentHTML("beforeend","<p><b>Elfogyott az életerőd. A kalandod itt véget ért.</b></p>");btn("Új kalandot kezdek",restart)}
-else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name}: ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
+else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name} (${TIER[S.foe.d||2][0]}): ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
 else if(x.luck){btn("Próbára teszem a szerencsémet",luck);pending=luck}
 else if(x.end)btn("Új kalandot kezdek",restart);
 else x.c.forEach(([l,to,need])=>{const b=btn(l,()=>go(to));if(need&&!S.inv.includes(need)){b.disabled=true;b.textContent+=` (nincs: ${need})`;b.style.opacity=.5}})
@@ -736,7 +680,7 @@ try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!BOOKS[S.story])S=fresh();menu();
 </script>
 <script>
-function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"],stage:["#12052b","#c2308a"],cinema:["#14060a","#6b1f2a"]}[k];
+function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"],stage:["#12052b","#c2308a"]}[k];
 let g=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><rect width="400" height="180" fill="url(#sky)"/>`;
 if(k!=="cave")g+=`<circle cx="320" cy="45" r="24" fill="#ffeec2"/><circle cx="320" cy="45" r="36" fill="#ffeec2" opacity=".2"/>`;
 const path=(d,f)=>g+=`<path d="${d}" fill="${f}"/>`;
@@ -744,7 +688,6 @@ if(k==="forest")for(let i=0;i<12;i++){const x=i*36,h=60+i*37%55;path(`M${x-26} 1
 if(k==="swamp"){path("M0 130Q100 110 200 135T400 125V180H0Z","#16251c");for(let i=0;i<30;i++)path(`M${i*14} 180q${i%3*4-4} -30 ${i%5*3-6} -${30+i*23%35}l3 0q0 30 3 ${30+i*23%35}Z`,"#0b140e")}
 if(k==="tower"){path("M0 150Q90 120 170 140T400 135V180H0Z","#17102b");path("M150 180V60h-8V40h12v10h10V40h14v10h10V40h12v20h-8v120Z","#0d0918");path("M169 90a7 7 0 0 1 14 0v14h-14Z","#ffc14d")}
 if(k==="cave"){let d="M0 0H400V50";for(let x=400;x>0;x-=40)d+=`L${x-20} ${30+x*7%60}L${x-40} 25`;path(d+"Z","#05060c");path("M0 180V120L60 150L120 135L200 165L280 140L340 160L400 115V180Z","#05060c");path("M190 150l10-28 10 28-10 8Z","#7ff3e0")}
-if(k==="cinema"){path("M70 25H330V115H70Z","#e8e4d6");path("M70 115L20 180H380L330 115Z","#ffffff18");for(let r=0;r<2;r++)for(let i=0;i<9;i++)path(`M${i*46+r*20-10} 180v-${30-r*8}q15-16 30 0v${30-r*8}Z`,r?"#3d0d14":"#220609")}
 if(k==="stage"){for(const x of [60,200,340])path(`M${x} 0L${x-55} 180H${x+55}Z`,"#ffffff22");path("M0 180V145H400V180Z","#0d0618");for(const x of [90,200,300])path(`M${x-9} 145V105h18v40ZM${x-8} 97a8 8 0 1 0 16 0a8 8 0 1 0-16 0M${x+5} 120l32-18 4 6-32 18Z`,"#0d0618")}
 if(k==="dragon"){path("M0 180V130L70 70L130 130L210 50L300 140L350 100L400 140V180Z","#170606");path("M140 180Q150 100 210 105Q270 100 280 180Z","#0a0202");path("M165 120L150 82L190 108ZM255 120L270 82L230 108Z","#0a0202");foe=1}
 if(foe)for(const x of [188,232])g+=`<ellipse cx="${x}" cy="138" rx="10" ry="5" fill="#ffd23f"><animate attributeName="ry" values="5;5;.5;5" dur="3s" repeatCount="indefinite"/></ellipse><rect x="${x-1}" y="134" width="2" height="8"/>`;
@@ -983,7 +926,7 @@ article{animation:none;transform-origin:left center}article.turn{animation:turn2
 <script>
 const art0=art;art=(k,foe)=>{const stars=k==="cave"||k==="forest"||k==="swamp"?"":Array.from({length:18},(_,i)=>`<circle cx="${i*83%400}" cy="${i*37%80}" r="1.2" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="${2+i%3}s" repeatCount="indefinite"/></circle>`).join("");
 return art0(k,foe).replace("</svg>",`${stars}<ellipse class="fog" cx="120" cy="158" rx="190" ry="14" fill="#fff" opacity=".1"/><ellipse class="fog" style="animation-delay:-7s" cx="300" cy="140" rx="160" ry="10" fill="#fff" opacity=".08"/></svg>`)};
-const FACE={freddy:"🎬",sheep:"🐑",sorter:"🏀",gergo:"🦸",karoly:"🗝️",harcos:"🧝",tolvaj:"🥷",varazslo:"🧙",juro:"🎤",krisz:"🎸",szvob:"🎸",atis:"🎸",geris:"🥁"};
+const FACE={harcos:"🧝",tolvaj:"🥷",varazslo:"🧙",juro:"🎤",krisz:"🎸",szvob:"🎸",atis:"🎸",geris:"🥁"};
 const foeFace=n=>[[/farkas/i,"🐺"],[/csontőr/i,"💀"],[/boszorkány/i,"🧙‍♀️"],[/rém/i,"👹"],[/csuka/i,"🐟"],[/őr|gólem/i,"🗿"],[/sárkány/i,"🐉"],[/sófaló/i,"👾"],[/vaddisznó/i,"🐗"],[/kecske/i,"🐐"],[/kálmán$/i,"🍫"],[/sasquatch/i,"🦍"],[/tréninges/i,"🚐"],[/oscarjós/i,"🤖"],[/pityu/i,"🥋"],[/muki/i,"🏍️"],[/mosómedve/i,"🦝"],[/karcsi/i,"🔌"],[/béka/i,"🐸"],[/egerek/i,"🐭"],[/báb$/i,"🎃"],[/sókapu|sóinda/i,"🧂"],[/disznó/i,"🐖"],[/madarak|sóvarjú/i,"🐦"],[/ökör/i,"🐂"],[/lovag/i,"⚔️"],[/bőregér/i,"🦇"],[/angolna/i,"🐍"],[/rák/i,"🦀"],[/agyag/i,"🗿"],[/nyúlvány|hordólakó|másod/i,"🧂"],[/vakond/i,"🐀"],[/bagoly/i,"🦉"],[/gyík/i,"🦎"],[/őrszem|ivadék/i,"🧂"],[/lidérc/i,"🏮"],[/varjú/i,"🐦‍⬛"],[/patkány/i,"🐀"],[/kesztyű/i,"🧤"],[/denevér/i,"🦇"],[/macska/i,"🐈‍⬛"],[/inda/i,"🌿"],[/lovag/i,"⚔️"],[/eb$|kutya/i,"🐕"],[/kölyök/i,"🧒"],[/csápos/i,"🐙"],[/sószolga|sóbábok/i,"🧂"],[/gúnár/i,"🪿"],[/tubás/i,"🎺"],[/kálmán/i,"👨‍🍳"],[/rajongó/i,"🤕"],[/örömapa/i,"🤵"],[/béla/i,"🧲"],[/goro/i,"💪"],[/pisti/i,"😎"],[/király/i,"👑"],[/vendel/i,"🧔"]].find(([r])=>r.test(n))?.[1]||"👹";
 let last_={};
 const cat_=c=>{document.body.dataset.cat=c||"";document.body.dataset.story=""};
@@ -993,17 +936,19 @@ openCat=(k,n)=>{cat_(k);openCat9(k,n)};
 draw=()=>{draw9();const p=$("page"),k=S.story||"b",id=k+S.at;cat_(STORIES[k].cat);document.body.dataset.story=k;
 p.classList.remove("turn");if(last_.id!==id){p.classList.remove("hurt");p.offsetWidth;p.classList.add("turn")}
 const f=S.foe,max=f&&N[S.at].foe[2],prevF=last_.id===id?last_.foe:null;
-if(S.at&&(f||prevF!=null)&&N[S.at].foe){const name=N[S.at].foe[0],hp=f?f.hp:0,full=N[S.at].foe[2];
+if(S.at&&(f||prevF!=null)&&N[S.at].foe){const name=N[S.at].foe[0],hp=f?f.hp:0,full=mkFoe(N[S.at].foe).hp;
 const box=(face,label,v,m,hit)=>`<div class="f"><div class="p">${face}</div><div>${label}</div><div class="b"><i style="width:${Math.max(0,v/m*100)}%"></i></div><small>${Math.max(0,v)} / ${m}</small>${hit>0?`<div class="dmg">−${hit}</div>`:""}</div>`;
 $("art").insertAdjacentHTML("afterend",`<div class="vs">${box(FACE[S.hero]||"🧝","Te",S.hp,S.max,last_.id===id?last_.hp-S.hp:0)}<b>VS</b>${box(foeFace(name),name,hp,full,prevF!=null?prevF-hp:0)}</div>`)}
 last_={id,hp:S.hp,foe:f?f.hp:null}};
 menu();
 </script>
+<style>#res{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:1rem;background:#000b}#res>div{max-width:24rem;width:100%;max-height:90vh;overflow:auto;text-align:center;background:var(--page);border:2px solid #c9a24a;border-radius:8px;padding:1.25rem}#res p{font-size:1.4rem;font-weight:800;color:var(--red)}#res button{text-align:center}</style>
 <script>
-const pop=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/gyógyital|Az ital/i.test(t.data))t.data=t.data.replace(/gyógyital/gi,"Popcorn").replace("Az ital","A popcorn")};
-const draw10=draw,sheet10=sheet;
-draw=()=>{draw10();if(S.story==="f"){pop($("page"));pop($("sheet"))}};
-sheet=()=>{sheet10();if(S.story==="f")pop(win)};
+function result(msg,again){document.getElementById("res")?.remove();const o=document.createElement("div");o.id="res";o.setAttribute("role","dialog");o.innerHTML="<div><p></p></div>";o.querySelector("p").textContent=msg;
+const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{o.remove();f&&f()};o.firstChild.append(b)};
+if(again)add("🎲 Újradobás",fight);add(again?"Vissza a történethez":"Tovább");document.body.append(o)}
+const hit1=hit;hit=(x,y)=>{hit1(x,y);result(S.log,S.foe&&S.hp>0)};
+const go1=go;go=(n,msg)=>{go1(n,msg);if(msg&&msg.startsWith("Szerencsepróba")){const h=N[n].hp;result(msg+(h<0?` Sebződtél: ${-h} életerő.`:""))}};
 </script>
 </body>
 </html>
