@@ -23,11 +23,8 @@ button:hover,button:focus-visible{border-color:var(--red);outline:2px solid var(
 aside button{width:auto;margin:0;padding:0 .6rem}
 #log{color:var(--red);font-weight:500}
 #bar{display:flex;gap:.5rem;margin-bottom:.75rem}#bar button{margin:0;text-align:center;background:var(--page)}
-#dice{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000d;color:#fff;font-size:5.5rem;line-height:1.1;z-index:5;padding:1rem;text-align:center}#dice[hidden]{display:none}#dice small{font-size:1.3rem;text-align:center;padding:0 1rem}
+#dice{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000c;color:#fff;font-size:5.5rem;line-height:1.1;z-index:5}#dice[hidden]{display:none}#dice small{font-size:1.3rem;text-align:center;padding:0 1rem}
 #dice>div{display:flex;gap:2.5rem;padding:1.2rem}
-#dice .res-box{display:flex;flex-direction:column;align-items:center;gap:.8rem;margin-top:1rem;padding:1.25rem 1.5rem;background:rgba(27,38,36,.95);border:2px solid #c9a24a;border-radius:10px;max-width:28rem;width:100%;font-size:1.25rem;line-height:1.4;box-shadow:0 10px 30px #000a}
-#dice .res-box button{width:100%;text-align:center;background:#c9a24a33;color:#f3ead0;border:1px solid #c9a24a;margin:0;font-size:1.15rem;font-weight:600}
-#dice .res-box button:hover{background:#c9a24a66}
 .tilt{width:80px;height:80px;transform-style:preserve-3d;filter:none}
 .cube{width:80px;height:80px;position:relative;transform-style:preserve-3d}
 .face{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;border-radius:10px;background:linear-gradient(135deg,#fffdf4,#cfc9b4);border:1px solid #8d8770;backface-visibility:hidden}
@@ -46,8 +43,7 @@ h1,h2{text-shadow:0 2px 0 #c9a24a66}
 .hurt{animation:hurt .5s}@keyframes hurt{20%{transform:translateX(-10px);filter:sepia(1) saturate(5) hue-rotate(-40deg)}60%{transform:translateX(10px)}}
 .ember{position:fixed;bottom:-8px;width:5px;height:5px;border-radius:50%;background:#ffb04a;box-shadow:0 0 8px 2px #ff7a1a;animation:up linear infinite;pointer-events:none}@keyframes up{to{transform:translate(40px,-105vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.card{border:2px solid #c9a24a;border-radius:6px;padding:.75rem;margin-top:1rem;box-shadow:0 8px 20px #0006}.card h3{margin:0;font-size:1.4rem}.card p{margin:.25rem 0}#set{background:var(--page);border:1px solid #c9a24a;border-radius:6px;padding:1rem;margin:.75rem 0}#set[hidden],#bar{display:none}#set h3{margin:0 0 .25rem}#set label{display:block;margin-top:.75rem}#set select,#set button{width:100%;margin:.25rem 0;padding:.6rem;font:inherit}#set #note{color:var(--ink)!important}#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:radial-gradient(circle,#1f3a36,#05080a);color:#f3ead0}#start h1{font-size:2.4rem}#start button{font:600 1.3rem Alegreya,Georgia,serif;padding:.9rem 2.5rem;border:2px solid #c9a24a;border-radius:6px;background:#c9a24a22;color:inherit}#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;gap:.6rem;align-items:center;width:max-content;max-width:92%;padding:.6rem 1rem;border-radius:2rem;border:1px solid #c9a24a;background:#10201e;color:#f3ead0;font-size:1rem}#toast[hidden]{display:none}#toast i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid #c9a24a55;border-top-color:#c9a24a;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}#win{position:fixed;inset:0;z-index:3;overflow:auto;background:var(--bg);padding:1rem}#win[hidden]{display:none}#win>div{max-width:36rem;margin:auto;background:var(--page);border:2px solid #c9a24a;border-radius:6px;padding:1.25rem}#win button,.hero{font:inherit;width:100%;padding:.6rem;margin-top:.5rem;color:var(--ink);background:#c9a24a22;border:1px solid #c9a24a;border-radius:4px}.hero.on{background:#c9a24a88;font-weight:700}
-.intro-box{border-left:4px solid #c9a24a;padding-left:1rem;margin:1rem 0;font-style:italic;opacity:.92}</style>
+.card{border:2px solid #c9a24a;border-radius:6px;padding:.75rem;margin-top:1rem;box-shadow:0 8px 20px #0006}.card h3{margin:0;font-size:1.4rem}.card p{margin:.25rem 0}#set{background:var(--page);border:1px solid #c9a24a;border-radius:6px;padding:1rem;margin:.75rem 0}#set[hidden],#bar{display:none}#set h3{margin:0 0 .25rem}#set label{display:block;margin-top:.75rem}#set select,#set button{width:100%;margin:.25rem 0;padding:.6rem;font:inherit}#set #note{color:var(--ink)!important}#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:radial-gradient(circle,#1f3a36,#05080a);color:#f3ead0}#start h1{font-size:2.4rem}#start button{font:600 1.3rem Alegreya,Georgia,serif;padding:.9rem 2.5rem;border:2px solid #c9a24a;border-radius:6px;background:#c9a24a22;color:inherit}#toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;display:flex;gap:.6rem;align-items:center;width:max-content;max-width:92%;padding:.6rem 1rem;border-radius:2rem;border:1px solid #c9a24a;background:#10201e;color:#f3ead0;font-size:1rem}#toast[hidden]{display:none}#toast i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid #c9a24a55;border-top-color:#c9a24a;animation:turn .8s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}#win{position:fixed;inset:0;z-index:3;overflow:auto;background:var(--bg);padding:1rem}#win[hidden]{display:none}#win>div{max-width:36rem;margin:auto;background:var(--page);border:2px solid #c9a24a;border-radius:6px;padding:1.25rem}#win button,.hero{font:inherit;width:100%;padding:.6rem;margin-top:.5rem;color:var(--ink);background:#c9a24a22;border:1px solid #c9a24a;border-radius:4px}.hero.on{background:#c9a24a88;font-weight:700}</style>
 </head>
 <body>
 <main>
@@ -61,467 +57,468 @@ h1,h2{text-shadow:0 2px 0 #c9a24a66}
 </main>
 <script>
 const B={
-1:{t:"Sóvárban három napja forr a kutak vize, és a kövekből keserű sópára szivárog. Vendel, a bányaváros csillagásza ellopta a mélyben alvó Hamusárkány tojását, és a tárnák sötétjébe menekült vele. A vének suttogása szerint ha az ősi fenevad felébred, a város percek alatt hamuvá omlik. Lámpásod imbolyog a huzatban, hátadon a fegyvered: le kell ereszkedned a mélybe, mielőtt túl késő lenne.",c:[["Előbb körülnézel a piacon",2],["Egyenesen a bányába mész",101]]},
-2:{t:"A piactér nyüzsgése furcsán fojtott, az árusok félve tekingetnek a bánya felé. A félkarú kovácsné a műhelye előtt áll, végigmér a szikrázó parázs fényében, aztán szó nélkül a kezedbe ad egy erős, háromágú vaskampót. „Odalent több a szakadék, mint a híd” – mondja rekedten. „Még jól jöhet.”",item:"vaskampó",c:[["Indulsz a bányába",101]]},
-3:{t:"A lejárat alján hűvös, sószagú légáramlat csap meg. A fáklyád fénye kétfelé oszlik a sötétben: az egyik irányba egy függőleges akna nyílik korhadó falétrával, a másik irányba pedig régi, rozsdás csillesínek kígyóznak a mélybe.",c:[["Lemászol az aknán",401],["Követed a síneket",5]]},
-4:{t:"A létra fokai vastag sórétegtől fehérek és ránézésre is korhadtak. Ahogy ránehezedsz, a fa veszélyesen megnyikordul a lábad alatt.",luck:[301,7]},
-7:{t:"Egy elvékonyodott fok hirtelen kettétörik alattad. Megpróbálsz kapaszkodni, de a só kicsúszik a kezedből, és nagyot zuhansz a sziklás mélybe. (−3 életerő)",hp:-3,c:[["Feltápászkodsz",301]]},
-5:{t:"Ahogy a sínek mentén haladsz, egy felborult csille mögül sápadt, ijesztően hosszú karú lény mászik elő. A szemei vakon fehérlik a sötétben, és hörgő hangon veti magát rád.",foe:["Vájárrém",6,7],c:[["Továbbmész",301]]},
-6:{t:"Egy hatalmas földalatti tó tárul eléd, melynek fekete vizén halványan csillog a fáklyád fénye. A parton egy lyukas csónak ringatózik, míg a nedves sziklafal mentén egy keskeny, csúszós párkány vezet körbe.",c:[["Evezel a csónakkal",8],["A párkányon óvakodsz tovább",9]]},
-8:{t:"Már majdnem a tó közepén jársz, amikor a víz hirtelen felhabzik. Egy vastag pikkelyű, páncélos fejű ragadozó hal veti át magát a csónak peremén, és éles fogaival feléd csattogtat.",foe:["Sótestű csuka",6,6],c:[["Partra evezel",113]]},
-9:{t:"A párkány síkos a rárakódott sótól és vízpárától, alattad pedig feneketlennek tűnő, jéghideg víz sötétlik. Minden lépésnél vigyáznod kell az egyensúlyodra.",luck:[113,11]},
-11:{t:"A csizmád megcsúszik egy nedves sókristályon, és hangos csobbanással a jeges tóba zuhansz. A ruhád azonnal elnehezül, de nagy nehezen sikerül visszakapaszkodnod a partra. (−3 életerő)",hp:-3,c:[["Dideregve továbbmész",113]]},
-10:{t:"Vendel rejtekhelyére érsz: egy sziklába vájt, huzatos üregbe, amely tele van szórva könyvekkel és félig leégett gyertyacsonkokkal. A sarokban egy faragott íróasztal és egy kis kamra ajtaja látható.",c:[["Átkutatod az asztalt",12],["Benézel a kamrába",14],["Sietsz tovább",421]]},
-12:{t:"A pergamenek között egy gyönyörűen rajzolt csillagtérképet találsz. A szélére reszkető kézzel írták: Vendel nem kapzsiságból, hanem a halálos beteg lánya meggyógyításáért lopta el a tojást.",item:"csillagtérkép",c:[["Benézel a kamrába",14],["Sietsz tovább",421]]},
-14:{t:"A kamra poros polcán, néhány száraz kenyérdarab mellett egy épen maradt, meleg fényű üveg gyógyital árválkodik.",pot:1,c:[["Sietsz tovább",421]]},
-13:{t:"Egy széles, sötét szakadék állja utadat, amelynek az aljáról csak a mélység moraja hallatszik. Egy régi, foszladozó kötélhíd lóg fölötte, és óvatosan inog a huzatban.",c:[["Átlendülsz a vaskampóval",125,"vaskampó"],["Átmész a hídon",16]]},
-16:{t:"A kifeszített kötelek vészjóslóan nyikorognak és pattognak minden egyes lépésednél. A deszkák közül több is hiányzik alattad.",luck:[125,17]},
-17:{t:"A híd egyik tartókötele éles reccsenéssel elszakad! A túloldali sziklafalnak csapódsz, és csak kínkeservesen tudsz felkapaszkodni a peremre. (−4 életerő)",hp:-4,c:[["Tovább",125]]},
-15:{t:"A mélyben épített, titokzatos obszervatórium hatalmas rézkapuja előtt egy csillogó, rézből kovácsolt őrszem áll. Ahogy meglát, szemeiben vörös fény gyúl, és nehéz léptekkel feléd indul.",foe:["Rézőr",8,8],c:[["Belépsz a csillagdába",311]]},
-18:{t:"A csarnok közepén Vendel áll, kormos arccal, remegve szorongatva a vörösen izzó sárkánytojást. „Nem adhatom vissza!” – kiáltja megtört hangon. A kőpadló alatt ekkor tompa, mély rengés fut végig, és a por lepereg a boltozatról."},c:[["Rátámadsz",19],["Elé tartod a csillagtérképet, és a lányáról kérdezed",20,"csillagtérkép"]]},
-19:{t:"Vendel könnyes szemmel, de elszántan görbe kardot ránt, hogy megvédje az egyetlen reményét.",foe:["Vendel",8,8],c:[["Felkapod a tojást",321]]},
-20:{t:"Vendel térdre roskad, és a kezeiből kisiklik a feszültség. „Igazad van... A lányom sem akarná, hogy az egész város fizessen érte.” Lassan átadja a meleg tojást.",c:[["Átveszed",321]]},
-21:{t:"A kőpadló fülsiketítő robajjal felhasad, és forró hamufelhő közepette a Hamusárkány izzó, aranyszínű szemei emelkednek eléd. Minden lélegzete parazsat szór.",c:[["Leteszed a tojást, és letérdelsz",22],["Kardot emelsz ellene",23]]},
-22:{t:"A sárkány hosszú, súlyos pillantást vet rád, majd óvatosan a tojás köré tekeredik, és visszasüllyed a mélybe. Mielőtt eltűnne, egyetlen meleg, izzó pikkelyt hagy hátra a lábad előtt Vendel lányának.",c:[["Felveszed a pikkelyt",25]]},
-23:{t:"A Hamusárkány fülsiketítően felüvölt, lángok csapnak fel a torkából, és az egész csarnok beleremeg.",foe:["Hamusárkány",11,15],c:[["Körülnézel a csatatéren",24]]},
-24:{t:"A hatalmas sárkány végül elesett, de a tojás kihűlt a porban. A diadal keserű, és hiába ért véget a harc, a föld még mindig nyugtalanul remeg a lábad alatt.",c:[["Visszaindulsz a felszínre",26]]},
-25:{t:"A pikkely kellemes melege átjárja a tenyeredet. Már épp indulnál haza, amikor a mélyből hosszú, csikorgó, éhes hang hallatszik. Úgy tűnik, valami egészen más is ébred odalent.",item:"meleg pikkely",c:[["Felsietsz a városba",137]]},
-26:{t:"Útközben szörnyű igazságra jössz rá: a sárkány forrósága tartotta évszázadok óta álomban a Sófalót, a mély ősi szörnyét. Most már semmi sem tartja vissza.",c:[["Felsietsz a városba",137]]},
-27:{t:"Sóvár utcáin ijesztő fehér kéreg kúszik végig a falakon, a kutak vize sóvá dermed. A város csendes és rémült, de Vendel házának ablakában még magányosan ég egy gyertya.",c:[["Beugrasz a kovácsnéhoz",28],["Egyenesen Vendel házához mész",441]]},
-28:{t:"A kovácsné szó nélkül egy üveg gyógyitalt nyom a kezedbe. „Ez még a férjemé volt. Ha valakinek, neked most szükséged lesz rá.”",pot:1,c:[["Továbbsietsz",441]]},
-29:{t:"Lili, Vendel kislánya sápadtan, lázasan fekszik az ágyban. Az ablakpárkányon különös, rózsaszín fényben izzó sólámpás áll.",c:[["A kezébe adod a meleg pikkelyt",30,"meleg pikkely"],["Segítséget kérsz tőle",31]]},
-30:{t:"Amint a pikkely megérinti Lili kezét, az arcába visszatér a szín, a láza alábbhagy. Hálásan visszaadja a pikkelyt, és a kezedbe teszi a sólámpást. „A szörny fél ennek a fényétől.”",item:"sólámpás",c:[["Lemész a mélybe",331]]},
-31:{t:"Lili gyenge, fáradt hangon a rózsaszín lámpásra mutat. „Vidd el. A fényétől fél. Csak kérlek, gyere vissza.”",item:"sólámpás",c:[["Lemész a mélybe",331]]},
-32:{t:"Két sötét út vezet le a mélybe: a régi, elfeledett kútakna, vagy a főtáró, ahonnan tompa, dübörgő hangok szűrődnek fel.",c:[["Leereszkedsz a kútaknán",33],["A főtárón mész tovább",34]]},
-33:{t:"A kötélre vastag, éles sókéreg rakódott, amely minden mozdulatra veszélyesen recseg.",luck:[149,36]},
-36:{t:"A kötél váratlanul elpattan, és a kemény sókristályok közé zuhansz. (−3 életerő)",hp:-3,c:[["Felállsz",149]]},
-34:{t:"A táró falából recsegve egy hatalmas, sótömbökből összeállt alak válik le, és elállja az utadat.",foe:["Sógólem",8,8],c:[["Továbbmész",149]]},
-35:{t:"A legalsó, óriási csarnokban végre szemtől szemben állsz a Sófalóval: kristályos, lüktető tömege megtölti a teret, és száz vak, ezüstös szem fordul feléd a sötétben."},c:[["Magasra emeled a sólámpást",37,"sólámpás"],["Karddal rontasz rá",38]]},
-37:{t:"A sólámpás rózsaszín fényében a szörny teste sisteregni kezd, és mély repedésekkel telik meg. Láthatóan meggyengült!",foe:["Repedező Sófaló",8,8],c:[["Körülnézel",341]]},
-38:{t:"A Sófaló feldühödten feléd fordul, és az egész barlang beleremeg a robajába.",foe:["Sófaló",12,14],c:[["Körülnézel",341]]},
-39:{t:"A hatalmas szörny összeomlik, de a só még mindig nőni látszik a falakon. A barlang közepén egy mély, füstölgő hasadék tátong.",c:[["A hasadékba teszed a meleg pikkelyt",481,"meleg pikkely"],["Beomlasztod a barlangot",41]]},
-40:{t:"A pikkely vakítóan felizzik, a felesleges só sisteregve elolvad, és a kutak vize kitisztul. Lili másnap már a piacon nevet, Sóvár pedig sosem felejti el a nevedet. Győztél!",end:1},
-41:{t:"A mennyezet leomlik, és magával temeti a sóátkot. A város megmenekült, de a bánya örökre elveszett, és a sóváriaknak új életet kell kezdeniük. Túlélted, és ez is nagy dolog.",end:1},
-101:{t:"A bánya felé vezető úton a főtéri kút forró gőzt okád, körülötte ijedt emberek veszekednek.",c:[["Megnézed a kutat", 102], ["Kikerülöd a tömeget", 103]]},
-102:{t:"A felhúzott vödörben egy apró, izzó pikkelydarab serceg. Az alvó sárkány nagyon nyugtalan lehet.",c:[["Tovább", 104]]},
-103:{t:"A szűk sikátorban egy rongyos zsebtolvaj nesztelenül a zsákodhoz nyúl.",c:[["Utána eredsz", 104], ["Ráförmedsz", 105]]},
-105:{t:"A fiú rozsdás késsel felel, látszik, hogy inkább ijedtében, mint bátorságból.",foe:["Utcakölyök",5,4],c:[["Elengeded", 104]]},
+1:{t:"Sóvárban immár harmadik napja forr a kutak vize. A bányaváros utcáit sűrű gőz lepi el, az emberek suttogva beszélnek, és senki sem mer a föld alá nézni. Vendel, a város csillagásza ellopta a Hamusárkány tojását, majd eltűnt vele a mélyben. Tudod, mit jelent ez: ha a sárkány felébred, Sóvár porig ég. Neked kell visszavinned a tojást, mielőtt túl késő lesz.",c:[["Előbb körülnézel a piacon",2],["Egyenesen a bányába mész",101]]},
+2:{t:"A piac sarkán a félkarú kovácsné hosszan végigmér, mintha azt latolgatná, visszatérsz-e még valaha. Végül szó nélkül a pult alá nyúl, és a kezedbe ad egy nehéz, háromágú vaskampót. „Odalent több a szakadék, mint a híd” – mondja rekedten, aztán visszafordul az üllőjéhez.",item:"vaskampó",c:[["Indulsz a bányába",101]]},
+3:{t:"A lejárat alján hűvös, sószagú levegő csap meg, és a fáklyád fénye két utat rajzol ki a sötétből. Az egyik egy függőleges akna, amelyben öreg falétra vezet a mélybe. A másik egy rozsdás csillesín, amely hangtalanul kanyarodik bele a feketeségbe. Melyiket választod?",c:[["Lemászol az aknán",401],["Követed a síneket",5]]},
+4:{t:"A létra fokai sótól fehérek és korhadtak.",luck:[301,7]},
+7:{t:"Egy fok kettétörik alattad, és nagyot esel. (−3 életerő)",hp:-3,c:[["Feltápászkodsz",301]]},
+5:{t:"Egy felborult csille mögül sápadt, hosszú karú lény mászik elő.",foe:["Vájárrém",301,7],c:[["Továbbmész",301]]},
+6:{t:"Földalatti tó csillog előtted. Egy lyukas csónak ring a parton, a fal mentén pedig keskeny párkány vezet.",c:[["Evezel",8],["A párkányon mész",9]]},
+8:{t:"Félúton páncélos fejű hal veti át magát a csónak peremén.",foe:["Sótestű csuka",301,6],c:[["Partra evezel",113]]},
+9:{t:"A párkány síkos, alattad fekete a víz.",luck:[113,11]},
+11:{t:"Belecsúszol a jeges tóba, és alig jutsz ki. (−3 életerő)",hp:-3,c:[["Dideregve továbbmész",113]]},
+10:{t:"Vendel rejtekhelyére érsz: könyvek, gyertyacsonkok, egy íróasztal és egy kis kamra.",c:[["Átkutatod az asztalt",12],["Benézel a kamrába",14],["Sietsz tovább",421]]},
+12:{t:"Egy csillagtérképet találsz. A szélén reszkető írás: a tojással akarta meggyógyítani beteg lányát.",item:"csillagtérkép",c:[["Benézel a kamrába",14],["Sietsz tovább",421]]},
+14:{t:"A polcon egy üveg gyógyital árválkodik.",pot:1,c:[["Sietsz tovább",421]]},
+13:{t:"Széles szakadék állja utadat. Kötélhíd lóg fölötte, foszladozva.",c:[["Átlendülsz a vaskampóval",125,"vaskampó"],["Átmész a hídon",16]]},
+16:{t:"A kötelek nyikorognak minden lépésnél.",luck:[125,17]},
+17:{t:"A híd leszakad, te pedig a túlsó falnak csapódsz, és felkapaszkodsz. (−4 életerő)",hp:-4,c:[["Tovább",125]]},
+15:{t:"A mélyben épített csillagda kapuját rézből kovácsolt őr védi.",foe:["Rézőr",8,8],c:[["Belépsz a csillagdába",311]]},
+18:{t:"Vendel a tojást szorongatja. „Nem adhatom vissza!” A padló alatt valami hatalmas megmozdul.",c:[["Rátámadsz",19],["Elé tartod a csillagtérképet, és a lányáról kérdezed",20,"csillagtérkép"]]},
+19:{t:"Vendel görbe kardot ránt.",foe:["Vendel",8,8],c:[["Felkapod a tojást",321]]},
+20:{t:"Vendel összeroskad. „A lányom sem akarná, hogy a város fizessen érte.” Átadja a tojást.",c:[["Átveszed",321]]},
+21:{t:"A padló felhasad, és a Hamusárkány izzó feje emelkedik eléd.",c:[["Leteszed a tojást, és letérdelsz",22],["Kardot emelsz",23]]},
+22:{t:"A sárkány sokáig néz, majd a tojással együtt visszasüllyed. Egy meleg pikkelyt hagy hátra Vendel lányának.",c:[["Felveszed a pikkelyt",25]]},
+23:{t:"A sárkány felüvölt.",foe:["Hamusárkány",11,14],c:[["Körülnézel a csatatéren",24]]},
+24:{t:"A sárkány elesett, a tojás kihűlt. A diadal keserű, és a föld még mindig remeg alattad.",c:[["Visszaindulsz a felszínre",26]]},
+25:{t:"A pikkely melege átjárja a tenyeredet. Már indulnál haza, amikor a mélyből hosszú, csikorgó hang hallatszik. Valami más is ébred odalent.",item:"meleg pikkely",c:[["Felsietsz a városba",137]]},
+26:{t:"Útközben megérted: a sárkány forrósága tartotta álomban a Sófalót, a mély ősi szörnyét. Most már semmi sem tartja vissza.",c:[["Felsietsz a városba",137]]},
+27:{t:"Sóvár utcáin fehér kéreg kúszik a falakra, a kutak sóvá dermednek. Vendel házában még ég a gyertya.",c:[["Beugrasz a kovácsnéhoz",28],["Egyenesen Vendel házához mész",441]]},
+28:{t:"A kovácsné szó nélkül egy üveg gyógyitalt nyom a kezedbe. „Ez még a férjemé volt.”",pot:1,c:[["Továbbsietsz",441]]},
+29:{t:"Lili, Vendel lánya sápadtan fekszik az ágyban. Az ablakpárkányon különös, rozsásló lámpás áll.",c:[["A kezébe adod a meleg pikkelyt",30,"meleg pikkely"],["Segítséget kérsz tőle",31]]},
+30:{t:"Lili arcába visszatér a szín. Visszaadja a pikkelyt, és a kezedbe teszi a sólámpást. „Ennek a fényétől fél.”",item:"sólámpás",c:[["Lemész a mélybe",331]]},
+31:{t:"Lili gyenge hangon a sólámpásra mutat. „Vidd. A fényétől fél. Csak gyere vissza.”",item:"sólámpás",c:[["Lemész a mélybe",331]]},
+32:{t:"Két út vezet le: a régi kútakna, vagy a főtáró, ahonnan dübörgés hallatszik.",c:[["Leereszkedsz a kútaknán",33],["A főtárón mész",34]]},
+33:{t:"A kötélre vastag só rakódott.",luck:[149,36]},
+36:{t:"A kötél elpattan, és a sókristályok közé zuhansz. (−3 életerő)",hp:-3,c:[["Felállsz",149]]},
+34:{t:"A táró falából egy sótömbökből összeállt alak lép elő.",foe:["Sógólem",8,8],c:[["Továbbmész",149]]},
+35:{t:"A legalsó barlangban meglátod a Sófalót: háznyi, kovászos test, száz vak szemmel.",c:[["Magasra emeled a sólámpást",37,"sólámpás"],["Karddal rontasz rá",38]]},
+37:{t:"A rózsaszín fényben a szörny teste repedésekkel telik meg.",foe:["Repedező Sófaló",8,8],c:[["Körülnézel",341]]},
+38:{t:"A Sófaló feldühödve feled fordul.",foe:["Sófaló",113,12],c:[["Körülnézel",341]]},
+39:{t:"A szörny összeomlik, de a só még mindig nő. A barlang közepén füstölgő hasadék tátong.",c:[["A hasadékba teszed a meleg pikkelyt",481,"meleg pikkely"],["Beomlasztod a barlangot",41]]},
+40:{t:"A pikkely felizzik, a só elolvad, a kutak vize kitisztul. Lili másnap már a piacon nevet, Sóvár pedig nem felejti el a nevedet. Győztél!",end:1},
+41:{t:"A boltozás magával temeti a sót. A város megmenekült, de a bánya örökre elveszett, és a sóváriaknak új életet kell kezdeniük. Túlélted, és ez is valami.",end:1},
+101:{t:"Ahogy a bánya felé tartasz, a főtéri kút mellett visz el az utad. A víz úgy gőzölög, mint a tűzre tett fazék, körülötte pedig dühös emberek veszekednek: ki a csillagászt szidja, ki a bírót, ki magát az eget.",c:[["Megnézed a kutat", 102], ["Kikerülöd a tömeget", 103]]},
+102:{t:"A vödörben egy izzó pikkelydarab serceg. Az alvó sárkány nyugtalan.",c:[["Tovább", 104]]},
+103:{t:"A sikátorban egy zsebtolvaj a zsákodhoz nyúl.",c:[["Utána eredsz", 104], ["Ráförmedsz", 105]]},
+105:{t:"A fiú késsel felel, inkább ijedtében, mint bátorságból.",foe:["Utcakölyök",301,4],c:[["Elengeded", 104]]},
 104:{t:"A bíró kihirdeti: aki lemegy, annak a városkapu zárva marad, míg nincs meg a tojás.",c:[["Beszélsz a bíróval", 106], ["Beszélsz a pappal", 107]]},
 106:{t:"A bíró egy poros bányatervet mutat. Három tárna be van rajta húzva pirossal.",c:[["Tovább", 108]]},
-107:{t:"A pap megáld, és szentelt vizet ad. Legalábbis ő annak hívja: valójában egy jó gyógyital.",pot:1,c:[["Tovább", 108]]},
-108:{t:"A régi malomnál vad kutyaugatás és kétségbeesett segélykiáltás hallatszik.",c:[["Odasietsz", 109], ["Nincs rá idő", 112]]},
-109:{t:"Egy elvadult láncos eb sarokba szorított egy rémült molnárt.",foe:["Láncos eb",6,6],c:[["A molnárhoz lépsz", 110]]},
-110:{t:"A molnár hálás: szerinte a bánya szellőzőin át hallani lehet a sárkány szívverését.",c:[["Belehallgatsz", 111]]},
+107:{t:"A pap megáld, és szentelt vizet ad. Legalábbis ő annak hívja: gyógyital.",pot:1,c:[["Tovább", 108]]},
+108:{t:"A régi malomnál kutyaugatás és segélykiáltás hallatszik.",c:[["Odasietsz", 109], ["Nincs rá idő", 112]]},
+109:{t:"Egy elvadult láncos eb sarokba szorított egy molnárt.",foe:["Láncos eb",301,6],c:[["A molnárhoz lépsz", 110]]},
+110:{t:"A molnár hálás: a bánya szellőzőin át szerinte hallani lehet a sárkány szívverését.",c:[["Belehallgatsz", 111]]},
 111:{t:"Dobban. Lassan, mélyen. Aztán még egyszer, gyorsabban.",c:[["Sietsz", 112]]},
-112:{t:"A lejárat előtt még utoljára visszanézel a gőzölgő városra.",c:[["Leereszkedsz", 601]]},
-113:{t:"A tó túlpartján furcsa, kéken világító gombák erdeje vár.",c:[["Átvágsz a gombaerdőn", 114], ["A fal mentén osonsz", 115]]},
-114:{t:"A levegőben szálló spórák csípnek és viszketnek. Lélegzet-visszatartva próbálsz átjutni.",luck:[116,117]},
-116:{t:"Egy csepp spóra sem jut a tüdődbe, szerencsésen átérsz.",c:[["Tovább", 118]]},
-117:{t:"Köhögve, szédelegve botorkálsz ki a gombaerdőből. (−2 életerő)",hp:-2,c:[["Tovább", 118]]},
-115:{t:"A fal repedéséből hirtelen nyálkás, erős csápok nyúlnak ki feléd.",foe:["Barlangi csápos",7,6],c:[["Lecsapod őket", 118]]},
-118:{t:"Egy öreg bányász ül egy csillében, mozdulatlanul, mintha évek óta rád várna.",c:[["Leülsz mellé", 119], ["Elmész mellette", 121]]},
+112:{t:"A lejárat előtt még utoljára visszanézel a városra.",c:[["Leereszkedsz", 601]]},
+113:{t:"A tó túlpartján gombák világítanak kéken.",c:[["Átvágsz a gombaerdőn", 114], ["A fal mentén osonsz", 115]]},
+114:{t:"A spórák viszketnek. Lélegzet-visszafojtva próbálsz átjutni.",luck:[116,117]},
+116:{t:"Egy csepp spóra sem jut a tüdődbe.",c:[["Tovább", 118]]},
+117:{t:"Köhögve, szédelegve botorkálsz ki. (−2 életerő)",hp:-2,c:[["Tovább", 118]]},
+115:{t:"A fal repedéséből csápok nyúlnak ki.",foe:["Barlangi csápos",7,6],c:[["Lecsapod őket", 118]]},
+118:{t:"Egy öreg bányász ül egy csillében, mintha évek óta várna.",c:[["Leülsz mellé", 119], ["Elmész mellette", 121]]},
 119:{t:"„A tudós sírva ment erre. A tojást úgy vitte, mint egy csecsemőt.”",c:[["Megköszönöd", 120]]},
-120:{t:"Az öreg a kezedbe nyom egy laposüveget. Mire felnézel, a csille teljesen üres.",pot:1,c:[["Borzongva tovább", 121]]},
-121:{t:"Három alagút nyílik előtted. Az egyikből meleg levegő árad, a másikból egyenletes csöpögés hallatszik.",c:[["A meleg felé", 122], ["A csöpögés felé", 123]]},
-122:{t:"A meleg egy elhagyott kovácsműhelyből árad, ahol törpe fújtatók járnak maguktól.",c:[["Átsietsz", 124]]},
-123:{t:"A víz hamar a bokádig ér, aztán már a térdedig.",luck:[124,122]},
-124:{t:"Szétszórt könyvlapok hevernek a földön. Vendel már nagyon közel járhat.",c:[["Követed a lapokat", 10]]},
-125:{t:"A híd után egy ősi terem következik, amelynek falán a sárkány története látható képekben.",c:[["Megnézed a képeket", 126], ["Átvágsz a termen", 127]]},
-126:{t:"Az utolsó képen egy ember fegyver nélkül, alázattal visszaadja a tojást. Ezt jól megjegyzed.",c:[["Tovább", 127]]},
-127:{t:"A padló néhány kőlapja gyanúsan besüllyedt a többihez képest.",c:[["Átugrálsz rajtuk", 128], ["Kampóval végigtapogatod", 129, "vaskampó"]]},
-128:{t:"Ugrás, ugrás, majd egy baljós reccsenés.",luck:[129,130]},
-129:{t:"Átértél, a kőcsapda hangosan mögötted csattan be.",c:[["Tovább", 131]]},
-130:{t:"Egy rejtett nyílvessző csúnyán felhorzsolja a karodat. (−2 életerő)",hp:-2,c:[["Tovább", 131]]},
-131:{t:"A teremőr, egy mohos, vörös szemű kőkutya, lassan felemeli a fejét.",foe:["Kőkutya",7,8],c:[["Megküzdesz vele", 132]]},
-132:{t:"A kutya kőnyakörvén kopott felirat áll: „Aki éhes szívvel jön, éhen marad.”",c:[["Tovább", 133]]},
-133:{t:"Vendel jegyzetfüzetét találod a földön: „A láza nem múlik. Csak a tojás melege segíthet.”",c:[["Elteszed, és tovább", 134]]},
-134:{t:"Egy lépcsőfordulóban tiszta forrás bugyog, a vize kellemesen langyos.",c:[["Iszol belőle", 135], ["Megtöltöd az üvegedet", 136]]},
-135:{t:"Jólesik, és kitisztul a fejed. Ennyi, de ez is sokat számít.",c:[["Tovább", 136]]},
-136:{t:"Fentről réz csikorgása hallatszik. A obszervatórium már nagyon közel van.",c:[["Felmész", 15]]},
-137:{t:"A felszínre vezető aknában a felvonó rozsdás lánca lazán himbálózik.",c:[["Beszállsz a felvonóba", 138], ["Létrán mászol", 139]]},
-138:{t:"A lánc nyikorog, megáll, aztán hirtelen zuhanni kezd!",luck:[140,141]},
-139:{t:"A létra végtelennek tűnik. A karod ég, de végül felérsz.",c:[["Tovább", 140]]},
-140:{t:"Fent már hajnalodik, de a fény természetellenesen fehér: mindent só borít.",c:[["Körülnézel", 142]]},
-141:{t:"A felvonó keményet koppan az akna alján. (−3 életerő)",hp:-3,c:[["Kimászol", 140]]},
-142:{t:"A templom lépcsőjén az emberek rémülten összezsúfolódtak. A bíró a fejét fogja.",c:[["Átveszed az irányítást", 143], ["Továbbmész egyedül", 145]]},
-143:{t:"Vizet, takarót és fáklyát osztatsz. A pánik lassan alábbhagy.",c:[["Tovább", 144]]},
-144:{t:"A patikárius hálából a kezedbe ad egy üveg erős gyógyitalt.",pot:1,c:[["Indulás", 145]]},
-145:{t:"A piactéren egy sóból nőtt, néma alak kóvályog az elhagyott bódék között.",foe:["Sószolga",7,7],c:[["Szembeszállsz vele", 146]]},
-146:{t:"A széthullott alak maradványai közt egy bányászlámpa hever. Az elveszettek is a Sófaló szolgái lettek.",c:[["Tovább", 147]]},
-147:{t:"A kút mélyéről halkan a nevedet suttogja valami.",c:[["Nem figyelsz rá", 148]]},
-148:{t:"Meglátod Vendel házát a növekvő sókéreg között.",c:[["Odaverekeded magad", 651]]},
-149:{t:"A mélyben egy elhagyott bányászfalu fekszik, az ablakokban fehér sólepte bábok figyelnek.",c:[["Átmész a főutcán", 150], ["A háztetőkön haladsz", 151]]},
-150:{t:"Az egyik báb hirtelen megmozdul, aztán még kettő lép le a küszöbről.",foe:["Sóbábok",8,8],c:[["Utat vágsz", 152]]},
-151:{t:"A tetők veszélyesen ropognak a súlyod alatt.",luck:[152,153]},
-152:{t:"A falu végén egy régi harang lóg, sókristályokkal befonva.",c:[["Megkongatod", 154], ["Csendben elosonsz", 155]]},
-153:{t:"Beszakad egy korhadt tető! (−2 életerő)",hp:-2,c:[["Kimászol", 152]]},
-154:{t:"A kongásra a kristályok megrepednek, és szabad utat nyitnak.",c:[["Tovább", 156]]},
-155:{t:"Lassú, de biztos út. A hátad mögött valami halkan szuszog.",c:[["Tovább", 156]]},
-156:{t:"Egy apró kápolnában rég elhunyt bányászok nevei állnak a falon. Az utolsó sor még üres.",c:[["Fejet hajtasz", 157]]},
-157:{t:"Gyertyát találsz és tűzszerszámot. A láng furcsán, egyenesen lefelé hajlik.",c:[["Követed a lángot", 158]]},
-158:{t:"A járat falai lassan lüktetnek, mintha egy óriási élőlény gyomrában járnál.",c:[["Mész tovább", 159]]},
-159:{t:"Előtted a legalsó barlang sötét szája tátong.",c:[["Belépsz", 461]]},
-301:{t:"A régi bányászvasút végállomására érsz. Egy csille még ott áll a rozsdás sínen.",c:[["Beülsz", 302], ["Gyalog mész", 303]]},
-302:{t:"A csille vadul meglódul, a fék pedig csak díszítőelemnek tűnik.",luck:[304,305]},
-304:{t:"A kanyarban ügyesen bedőlsz, és simán megérkezel.",c:[["Kiszállsz", 306]]},
-305:{t:"Kirepülsz a kanyarban, és nagyot esel! (−2 életerő)",hp:-2,c:[["Feltápászkodsz", 306]]},
-303:{t:"A talpfák közt egy vakondszerű, kőbőrű lény túr elő, és sziszegve rád ront.",foe:["Kővakond",7,6],c:[["Elintézed", 306]]},
-306:{t:"Egy elhagyott bányászkantinba érsz, a táblán még ott a régi heti menü.",c:[["Körülnézel", 307]]},
-307:{t:"A pult alatt egy poros, de ép üveg gyógyital lapul.",pot:1,c:[["Elteszed", 308]]},
-308:{t:"A falon friss krétanyilakat látsz. Valaki nemrég járt erre.",c:[["Követed a nyilakat", 309], ["A saját orrod után mész", 310]]},
-309:{t:"A nyilak egy kis ikonfülkéhez visznek, ahol még ég egy gyertya.",c:[["Tovább", 6]]},
-310:{t:"Eltévedsz, és körbe-körbe jársz, mire végre megcsillan a víz. (−1 életerő)",hp:-1,c:[["Végre", 6]]},
-311:{t:"A obszervatórium előcsarnokában hatalmas bolygómodell forog, lassan és hangtalanul.",c:[["Átbújsz alatta", 312], ["Megállítod", 313]]},
-312:{t:"A Szaturnusz éles gyűrűje majdnem eltalál.",luck:[314,315]},
-314:{t:"Épp időben hajolsz le a fémgyűrű elől.",c:[["Tovább", 316]]},
-315:{t:"A gyűrű keményen eltalálja a fejedet! (−2 életerő)",hp:-2,c:[["Tovább", 316]]},
-313:{t:"A modell megáll, és egy mechanikus rézbagoly ébred fel a tetején.",foe:["Rézbagoly",7,7],c:[["Harcolsz", 316]]},
-316:{t:"Távcsőterem. A hatalmas lencse a föld mélyére néz, nem pedig az égre.",c:[["Belenézel", 317]]},
-317:{t:"A lencsén keresztül egy hatalmas, csukott szemet látsz. A szemhéj hirtelen megrebben.",c:[["Hátrahőkölsz", 318]]},
-318:{t:"Vendel inasa, egy remegő öregember, az utadat állja. „A gazdám nem rossz ember.”",c:[["Meghallgatod", 319], ["Félretolod", 320]]},
-319:{t:"A kislány három hete lázas, mondja halkan, és ad egy üveg orvosságot.",pot:1,c:[["Megköszönöd", 320]]},
-320:{t:"Az utolsó ajtó mögül halk, szomorú altatódúdolás hallatszik.",c:[["Benyitsz", 626]]},
-321:{t:"A padló megbillen alattad, és egy alsó csarnokba csúszol a tojással együtt.",c:[["Talpra ugrasz", 322]]},
-322:{t:"A csarnokot hatalmas, megkövült sárkánycsontok töltik meg.",c:[["A bordák közt mész", 323], ["A koponya felé", 324]]},
-323:{t:"A bordák árnyékából valami gyorsan feléd surran.",foe:["Csontgyík",8,7],c:[["Szembefordulsz", 325]]},
-324:{t:"A koponya szemüregében régi írás áll: „Ami meleg, azt ne vedd el.”",c:[["Tovább", 325]]},
-325:{t:"A tojás egyre melegebb a kezedben, és halk, élő kopogás hallatszik belőle.",c:[["Betakarod a köpenyeddel", 326], ["Sietni kezdesz", 327]]},
-326:{t:"A kopogás megnyugszik a meleg anyag alatt.",c:[["Tovább", 328]]},
-327:{t:"Megbotlasz, és a tojást védve a könyöködre zuhansz. (−2 életerő)",hp:-2,c:[["Tovább", 328]]},
-328:{t:"Egy vörösen izzó lávaerecske fölött keskeny kőhíd ível át.",c:[["Átmész", 329]]},
-329:{t:"A lenti hőség szédítő hullámokban csap feléd.",luck:[330,327]},
-330:{t:"A túloldalon az ősi fészek vár, és alatta mélyen mozdul a föld.",c:[["Megállsz a fészeknél", 21]]},
-331:{t:"A városból induló lejárat előtt a bányászcéh öregjei várnak rád.",c:[["Meghallgatod őket", 332], ["Nincs idő, mész", 334]]},
-332:{t:"„A Sófaló utálja az édesvizet” – mondják komolyan, és átadnak egy teli kulacsot.",c:[["Elindulsz", 333]]},
-333:{t:"A lejáratnál a céh egyik tagja még utánad szól: „Az omlásoknál mindig a bal fal tart.”",c:[["Bólintasz, és indulsz", 334]]},
-334:{t:"A lépcsőt vastag sókéreg borítja, minden lépésed recseg.",c:[["Lassan mész", 335], ["Lecsúszol rajta", 336]]},
-335:{t:"A lassúságnak ára van: a nedves só a bokádhoz tapad.",c:[["Lerúgod", 337]]},
-336:{t:"A csúszás gyors és bátor, bár kissé kockázatos.",luck:[337,338]},
-338:{t:"Egy éles sótüske felsérti a lábad. (−2 életerő)",hp:-2,c:[["Tovább", 337]]},
-337:{t:"Egy sóba fagyott, ősi őrszem hirtelen megmozdul.",foe:["Sóőrszem",8,7],c:[["Legyőzöd", 339]]},
-339:{t:"Az őrszem tarsolyában még ott lapul egy ép üveg gyógyital.",pot:1,c:[["Elteszed", 340]]},
-340:{t:"Lentről lassú, cuppogó, hatalmas lélegzés hallatszik.",c:[["Lemész", 726]]},
-341:{t:"A harc zajára a barlang mennyezete vészjóslóan hasadni kezd.",c:[["Fedezékbe ugrasz", 342], ["Előrerohansz", 343]]},
+120:{t:"Az öreg a kezedbe nyom egy laposüveget. Mire felnézel, a csille üres.",pot:1,c:[["Borzongva tovább", 121]]},
+121:{t:"Három alagút. Az egyikből meleg levegő jön, a másikból csöpögés.",c:[["A meleg felé", 122], ["A csöpögés felé", 123]]},
+122:{t:"A meleg egy kovácsműhelyből árad, ahol törpe fújtatók maguktól járnak.",c:[["Átsietsz", 124]]},
+123:{t:"A víz a bokádig ér, aztán a térdedig.",luck:[124,122]},
+124:{t:"Könyvlapok hevernek a földön. Vendel közel járhat.",c:[["Követed a lapokat", 10]]},
+125:{t:"A híd után ősi terem, falán a sárkány története képekben.",c:[["Megnézed a képeket", 126], ["Átvágsz a termen", 127]]},
+126:{t:"Az utolsó képen egy ember visszaadja a tojást, fegyver nélkül. Megjegyzed.",c:[["Tovább", 127]]},
+127:{t:"A padló kőlapjai közül néhány besüllyed.",c:[["Átugrálsz rajtuk", 128], ["Kampóval végigtapogatod", 129, "vaskampó"]]},
+128:{t:"Ugrás, ugrás, reccsenés.",luck:[129,130]},
+129:{t:"Átértél, a csapda mögötted csattan be.",c:[["Tovább", 131]]},
+130:{t:"Egy nyílvessző horzsolja a karodat. (−2 életerő)",hp:-2,c:[["Tovább", 131]]},
+131:{t:"A teremőr, egy mohos kőkutya, felemeli a fejét.",foe:["Kőkutya",7,8],c:[["Megküzdesz vele", 132]]},
+132:{t:"A kutya nyakörvén felirat: „Aki éhes szívvel jön, éhen marad.”",c:[["Tovább", 133]]},
+133:{t:"Vendel jegyzetfüzete a földön. „A láza nem múlik. Csak a tojás melege segíthet.”",c:[["Elteszed, és tovább", 134]]},
+134:{t:"Egy lépcsőfordulóban forrás bugyog, a vize langyos.",c:[["Iszol belőle", 135], ["Megtöltöd az üvegedet", 136]]},
+135:{t:"Jólesik, és kitisztul a fejed. Ennyi, de ez is valami.",c:[["Tovább", 136]]},
+136:{t:"Fentről réz csikorgása hallatszik. A csillagda közel van.",c:[["Felmész", 15]]},
+137:{t:"A felszínre vezető aknában a felvonó lánca lazán himbálózik.",c:[["Beszállsz a felvonóba", 138], ["Létrán mászol", 139]]},
+138:{t:"A lánc nyikorog, megáll, aztán zuhanni kezd.",luck:[140,141]},
+139:{t:"A létra hosszú. A karod ég, de felérsz.",c:[["Tovább", 140]]},
+140:{t:"Fent hajnalodik, de a fény fehér: minden sós.",c:[["Körülnézel", 142]]},
+141:{t:"A felvonó keményet koppan. (−3 életerő)",hp:-3,c:[["Kimászol", 140]]},
+142:{t:"A templom lépcsőjén az emberek összezsúfolódtak. A bíró a fejét fogja.",c:[["Átveszed az irányítást", 143], ["Továbbmész egyedül", 145]]},
+143:{t:"Vizet, takarót, fáklyát osztatsz. A pánik alábbhagy.",c:[["Tovább", 144]]},
+144:{t:"A patikárius hálából a kezedbe ad egy üveget.",pot:1,c:[["Indulás", 145]]},
+145:{t:"A piactéren egy sóból nőtt alak kóvályog az árusok között.",foe:["Sószolga",7,7],c:[["Szembeszállsz vele", 146]]},
+146:{t:"A széthullott alakban egy bányászlámpa van. Az elveszettek is a Sófaló szolgái lettek.",c:[["Tovább", 147]]},
+147:{t:"A kút mélyéről a nevedet suttogja valami.",c:[["Nem figyelsz rá", 148]]},
+148:{t:"Meglátod Vendel házát a sókéreg között.",c:[["Odaverekeded magad", 651]]},
+149:{t:"A mélyben egy elhagyott bányászfalu, az ablakokban sólepte bábok.",c:[["Átmész a főutcán", 150], ["A háztetőkön haladsz", 151]]},
+150:{t:"Az egyik báb megmozdul, aztán még kettő.",foe:["Sóbábok",8,8],c:[["Utat vágsz", 152]]},
+151:{t:"A tetők ropognak alattad.",luck:[152,153]},
+152:{t:"A falu végén egy harang lóg, sóval befonva.",c:[["Megkongatod", 154], ["Csendben elosonsz", 155]]},
+153:{t:"Beszakad egy tető. (−2 életerő)",hp:-2,c:[["Kimászol", 152]]},
+154:{t:"A kongásra a kristályok megrepednek, és utat nyitnak.",c:[["Tovább", 156]]},
+155:{t:"Lassú, de biztos. A hátad mögött valami szuszog.",c:[["Tovább", 156]]},
+156:{t:"Egy kápolnában bányászok nevei a falon. Az utolsó sor még üres.",c:[["Fejet hajtasz", 157]]},
+157:{t:"Gyertyát találsz és tűzszerszámot. A láng egyenesen lefelé hajlik.",c:[["Követed a lángot", 158]]},
+158:{t:"A járat falai lüktetnek, mintha egy gyomorban járnál.",c:[["Mész tovább", 159]]},
+159:{t:"Előtted a legalsó barlang szája.",c:[["Belépsz", 461]]},
+301:{t:"Régi bányászvasút végállomása. Egy csille még a sínen áll.",c:[["Beülsz", 302], ["Gyalog mész", 303]]},
+302:{t:"A csille meglódul, a fék pedig díszítőelem.",luck:[304,305]},
+304:{t:"A kanyarban bedőlsz, és simán megérkezel.",c:[["Kiszállsz", 306]]},
+305:{t:"Kirepülsz a kanyarban. (−2 életerő)",hp:-2,c:[["Feltápászkodsz", 306]]},
+303:{t:"A talpfák közt vakondszerű lény túr elő.",foe:["Kővakond",7,6],c:[["Elintézed", 306]]},
+306:{t:"Elhagyott bányászkantin, a táblán még a heti menü.",c:[["Körülnézel", 307]]},
+307:{t:"A pult alatt poros üveg gyógyital lapul.",pot:1,c:[["Elteszed", 308]]},
+308:{t:"Egy falon krétanyilak, frissek. Valaki járt erre.",c:[["Követed a nyilakat", 309], ["A saját orrod után mész", 310]]},
+309:{t:"A nyilak egy kis ikonfülkéhez visznek, ahol gyertya ég.",c:[["Tovább", 6]]},
+310:{t:"Eltévedsz, és körbe-körbe jársz, mire megcsillan a víz. (−1 életerő)",hp:-1,c:[["Végre", 6]]},
+311:{t:"A csillagda előcsarnokában bolygómodell forog, lassan és hangtalanul.",c:[["Átbújsz alatta", 312], ["Megállítod", 313]]},
+312:{t:"A Szaturnusz gyűrűje majdnem lefejez.",luck:[314,315]},
+314:{t:"Épp időben hajolsz le.",c:[["Tovább", 316]]},
+315:{t:"A gyűrű eltalál. (−2 életerő)",hp:-2,c:[["Tovább", 316]]},
+313:{t:"A modell megáll, és egy rézbagoly ébred fel a tetején.",foe:["Rézbagoly",7,7],c:[["Harcolsz", 316]]},
+316:{t:"Távcsőterem. A lencse a föld mélyére néz, nem az égre.",c:[["Belenézel", 317]]},
+317:{t:"Egy hatalmas, csukott szemet látsz. A szemhéj megrebben.",c:[["Hátrahőkölsz", 318]]},
+318:{t:"Vendel inasa, egy remegő öregember, az útadba áll. „A gazdám nem rossz ember.”",c:[["Meghallgatod", 319], ["Félretolod", 320]]},
+319:{t:"A kislány három hete lázas, mondja, és ad egy üveg orvosságot.",pot:1,c:[["Megköszönöd", 320]]},
+320:{t:"Az utolsó ajtó mögül halk altatódúdolás hallatszik.",c:[["Benyitsz", 626]]},
+321:{t:"A padló megbillen, és egy alsó csarnokba csúszol a tojással.",c:[["Talpra ugrasz", 322]]},
+322:{t:"A csarnokot megkövült sárkánycsontok töltik meg.",c:[["A bordák közt mész", 323], ["A koponya felé", 324]]},
+323:{t:"A bordák közt valami surran.",foe:["Csontgyík",8,7],c:[["Szembefordulsz", 325]]},
+324:{t:"A koponya szemüregében régi írás: „Ami meleg, azt ne vedd el.”",c:[["Tovább", 325]]},
+325:{t:"A tojás melegszik a kezedben, és halk kopogás jön belőle.",c:[["Betakarod a köpenyeddel", 326], ["Sietni kezdesz", 327]]},
+326:{t:"A kopogás megnyugszik.",c:[["Tovább", 328]]},
+327:{t:"Megbotlasz, a tojást védve a könyöködre esel. (−2 életerő)",hp:-2,c:[["Tovább", 328]]},
+328:{t:"Lávaerecske fölött keskeny kőhíd ível.",c:[["Átmész", 329]]},
+329:{t:"A hőség szédít.",luck:[330,327]},
+330:{t:"A túloldalon az ősi fészek vár, és alatta mozdul a föld.",c:[["Megállsz a fészeknél", 21]]},
+331:{t:"A városból induló lejárat előtt a bányászcéh öregjei várnak.",c:[["Meghallgatod őket", 332], ["Nincs idő, mész", 334]]},
+332:{t:"„A Sófaló utálja az édesvizet” – mondják, és átadnak egy kulacsot.",c:[["Elindulsz", 333]]},
+333:{t:"A lejáratnál a céh egyik tagja még utánad szól: „Az omlásoknál a bal fal tart.”",c:[["Bólintasz, és indulsz", 334]]},
+334:{t:"A lépcsőt sókéreg borítja, minden lépés recseg.",c:[["Lassan mész", 335], ["Lecsúszol rajta", 336]]},
+335:{t:"A lassúságnak ára van: a só a bokádhoz tapad.",c:[["Lerúgod", 337]]},
+336:{t:"A csúszás gyors és bátor.",luck:[337,338]},
+338:{t:"Egy sótüske felsérti a lábad. (−2 életerő)",hp:-2,c:[["Tovább", 337]]},
+337:{t:"Egy sóba fagyott őrszem megmozdul.",foe:["Sóőrszem",8,7],c:[["Legyőzöd", 339]]},
+339:{t:"Az őrszem tarsolyában még ép üveg gyógyital van.",pot:1,c:[["Elteszed", 340]]},
+340:{t:"Lentről lassú, cuppogó lélegzés hallatszik.",c:[["Lemész", 726]]},
+341:{t:"A harc zajára a mennyezet hasadni kezd.",c:[["Fedezékbe ugrasz", 342], ["Előrerohansz", 343]]},
 342:{t:"Egy kőfülkében sóba zárt bányászlámpások sorakoznak.",c:[["Kiszabadítod a fényt", 344]]},
-343:{t:"Hulló kövek között futsz a sötétben.",luck:[344,345]},
-345:{t:"Egy szikla nagy erővel a válladat éri. (−3 életerő)",hp:-3,c:[["Tovább", 344]]},
-344:{t:"A lámpások fényében emberek alakjai bontakoznak ki: az eltűnt bányászok.",c:[["Felrázod őket", 346]]},
-346:{t:"Zavartan pislognak. Egy öregasszony halkan megkérdezi, milyen évet írunk.",c:[["Kivezeted őket", 347], ["Az aknához küldöd őket", 348]]},
-347:{t:"Kétszer is visszafordulsz a lemaradókért, de végül mindenki biztonságban van.",c:[["Visszamész a barlangba", 349]]},
-348:{t:"Hálásan elindulnak, egyikük egy üveg gyógyitalt hagy neked.",pot:1,c:[["Visszamész", 349]]},
-349:{t:"A talaj alatt újra moccan valami, kisebb, de sokkal fürgébb, mint a nagy szörny.",foe:["Sóivadék",7,8],c:[["Lecsapsz rá", 350]]},
-350:{t:"Mély csend lesz. Már csak a füstölgő hasadék izzik előtted.",c:[["Odalépsz", 751]]},
-401:{t:"Az akna előtt egy felvonókezelő bódéja áll, benne pislákoló mécsessel.",c:[["Benyitsz", 402], ["Megnézed a köteleket", 403]]},
+343:{t:"Hulló kövek között futsz.",luck:[344,345]},
+345:{t:"Egy szikla a válladat éri. (−3 életerő)",hp:-3,c:[["Tovább", 344]]},
+344:{t:"A lámpások fényében alakok bontakoznak ki: az eltűnt bányászok.",c:[["Felrázod őket", 346]]},
+346:{t:"Zavartan pislognak. Egy öregasszony megkérdezi, hányat írunk.",c:[["Kivezeted őket", 347], ["Az aknához küldöd őket", 348]]},
+347:{t:"Kétszer is visszafordulsz a lemaradókért, de mind megvannak.",c:[["Visszamész a barlangba", 349]]},
+348:{t:"Hálásan elindulnak, egyikük egy üveget hagy neked.",pot:1,c:[["Visszamész", 349]]},
+349:{t:"A talaj alatt újra moccan valami, kisebb, de fürge.",foe:["Sóivadék",7,8],c:[["Lecsapsz rá", 350]]},
+350:{t:"Csend lesz. Már csak a hasadék füstölög előtted.",c:[["Odalépsz", 751]]},
+401:{t:"Az akna előtt egy felvonókezelő bódéja áll, benne pislákoló mécs.",c:[["Benyitsz", 402], ["Megnézed a köteleket", 403]]},
 402:{t:"A naplóban az utolsó bejegyzés: „Valami felfelé mászik.”",c:[["Tovább", 404]]},
-403:{t:"Az egyik kötél ép, a másik gyanúsan rágott.",c:[["Tovább", 404]]},
-404:{t:"Egy oldaljáratból halvány füstszag szivárog.",c:[["Utánajársz", 405], ["Elmész mellette", 406]]},
-405:{t:"Elhagyott tábortűz, a parazsa még él. Mellette egy üveg gyógyital hever.",pot:1,c:[["Elteszed", 406]]},
-406:{t:"A járat hirtelen szűkül, csak oldalazva fér át az ember.",c:[["Befúrod magad", 407]]},
-407:{t:"Félúton megszorulsz a hideg sziklák között.",luck:[408,409]},
-408:{t:"Kifújod a levegőt, és sikerül átcsusszannod.",c:[["Tovább", 410]]},
-409:{t:"Kirángatod magad, de a bőröd bánja. (−2 életerő)",hp:-2,c:[["Tovább", 410]]},
-410:{t:"Vastag denevérguanó a padlón, és ezernyi apró fül mocorog a plafonon.",c:[["Lábujjhegyen mész", 411], ["Átrohansz", 412]]},
-411:{t:"Egyetlen denevér ásít egyet, de mindenki más tovább alszik.",c:[["Tovább", 413]]},
-412:{t:"A raj felébred, és éles vijjogással rád zúdul!",foe:["Bőregérraj",6,7],c:[["Elhessegeted", 413]]},
+403:{t:"Az egyik kötél ép, a másik rágott.",c:[["Tovább", 404]]},
+404:{t:"Egy oldaljáratból füstszag jön.",c:[["Utánajársz", 405], ["Elmész mellette", 406]]},
+405:{t:"Elhagyott tábortűz, a parazsa még él. Mellette üveg gyógyital.",pot:1,c:[["Elteszed", 406]]},
+406:{t:"A járat szűkül, csak oldalazva fér át az ember.",c:[["Befúrod magad", 407]]},
+407:{t:"Félúton megszorulsz.",luck:[408,409]},
+408:{t:"Kifújod a levegőt, és átcsusszansz.",c:[["Tovább", 410]]},
+409:{t:"Kirángatod magad, a bőröd bánja. (−2 életerő)",hp:-2,c:[["Tovább", 410]]},
+410:{t:"Denevérguanó és ezernyi fül a plafonon.",c:[["Lábujjhegyen mész", 411], ["Átrohansz", 412]]},
+411:{t:"Egyetlen denevér ásít. Ennyi.",c:[["Tovább", 413]]},
+412:{t:"A raj felébred, és rád zúdul.",foe:["Bőregérraj",6,7],c:[["Elhessegeted", 413]]},
 413:{t:"Egy vak csikó áll a sötétben, a bányalovak utolsó leszármazottja.",c:[["Megeteted a kenyereddel", 414], ["Kikerülöd", 415]]},
-414:{t:"A csikó hálásan vezet egy darabon a sötétben.",c:[["Követed", 416]]},
-415:{t:"Egyedül tapogatózol tovább.",c:[["Tovább", 416]]},
-416:{t:"Öreg fatámok nyögnek a fejed fölött.",c:[["Megtámasztod az egyiket", 417], ["Elszaladsz alattuk", 418]]},
-417:{t:"A tám tart, a tenyered tele szálkával, de a járat ép marad.",c:[["Tovább", 419]]},
-418:{t:"Porfelhő és kisebb kavicsok zúdulnak a nyakadba. (−1 életerő)",hp:-1,c:[["Tovább", 419]]},
-419:{t:"A falon krétával készült gyerekrajz: sárkány és tojás, mellettük egy pálcikaember kisírt szemmel.",c:[["Elgondolkodsz", 420]]},
+414:{t:"A csikó hálásan vezet egy darabon.",c:[["Követed", 416]]},
+415:{t:"Egyedül tapogatózol.",c:[["Tovább", 416]]},
+416:{t:"Fatámok nyögnek a fejed fölött.",c:[["Megtámasztod az egyiket", 417], ["Elszaladsz alattuk", 418]]},
+417:{t:"A tám tart, a tenyered tele szálkával, de a járat ép.",c:[["Tovább", 419]]},
+418:{t:"Porfelhő és kavics zúdul a nyakadba. (−1 életerő)",hp:-1,c:[["Tovább", 419]]},
+419:{t:"A falon gyerekrajz: sárkány és tojás, mellettük egy pálcikaember kisírt szemmel.",c:[["Elgondolkodsz", 420]]},
 420:{t:"A létra felső vége itt kezdődik.",c:[["Elindulsz lefelé", 4]]},
-421:{t:"A könyvtár mögött egy titkos laboratórium ajtaja áll félig nyitva.",c:[["Belépsz", 422], ["Előbb hallgatózol", 423]]},
-422:{t:"Egy instabil lombik hirtelen felrobban, amint megmozdul a padló.",luck:[424,425]},
+421:{t:"A könyvtár mögött titkos laboratórium ajtaja áll félig nyitva.",c:[["Belépsz", 422], ["Előbb hallgatózol", 423]]},
+422:{t:"Egy lombik robban, amint megmozdul a padló.",luck:[424,425]},
 423:{t:"Csöpögés, sziszegés, majd csend. Óvatosan mész be.",c:[["Körülnézel", 426]]},
-424:{t:"Időben lebuksz a szilánkok elől.",c:[["Körülnézel", 426]]},
-425:{t:"Egy éles üvegszilánk csúnyán megkarcol. (−2 életerő)",hp:-2,c:[["Körülnézel", 426]]},
-426:{t:"Az asztalon egy félkész „sárkánymelegítő” szerkezet áll, Vendel kézírásával.",c:[["Elolvasod a jegyzetet", 427]]},
+424:{t:"Időben lebuksz.",c:[["Körülnézel", 426]]},
+425:{t:"Üvegszilánk karcol meg. (−2 életerő)",hp:-2,c:[["Körülnézel", 426]]},
+426:{t:"Az asztalon félkész „sárkánymelegítő” szerkezet, Vendel kézírásával.",c:[["Elolvasod a jegyzetet", 427]]},
 427:{t:"„Harminc kísérlet, mind kudarc. Csak az igazi tojás marad.”",c:[["Tovább", 428]]},
-428:{t:"Egy nehéz agyagember őrzi a hátsó ajtót, a homlokán rúnabetűk világítanak.",c:[["Letörlöd az első betűt", 429], ["Nekirontasz", 430]]},
-429:{t:"Az agyagember megdermed, és udvariasan eldől a porba.",c:[["Átlépsz rajta", 431]]},
-430:{t:"Lassú, de borzalmasan nehéz ellenfél.",foe:["Agyagőr",7,9],c:[["Ledöntöd", 431]]},
-431:{t:"Gyönyörű kristálytenyészet világít a falakon.",c:[["Letörsz egy darabot", 432], ["Nem nyúlsz hozzá", 433]]},
+428:{t:"Egy agyagember őrzi a hátsó ajtót, a homlokán betűk.",c:[["Letörlöd az első betűt", 429], ["Nekirontasz", 430]]},
+429:{t:"Az agyagember megdermed, és udvariasan eldől.",c:[["Átlépsz rajta", 431]]},
+430:{t:"Lassú, de nagyon nehéz.",foe:["Agyagőr",7,9],c:[["Ledöntöd", 431]]},
+431:{t:"Kristálytenyészet világít a falakon.",c:[["Letörsz egy darabot", 432], ["Nem nyúlsz hozzá", 433]]},
 432:{t:"A kristály meleg fényt ad, és a sebeid viszketve gyógyulnak. Elraksz egy kivonatot.",pot:1,c:[["Tovább", 433]]},
-433:{t:"Alagsori csatorna, sötét vizében valami nagy kering.",c:[["Átgázolsz", 434], ["Deszkán egyensúlyozol", 435]]},
-434:{t:"Egy síkos angolna tekeredik a bokádra.",foe:["Vakangolna",6,6],c:[["Lerázod", 436]]},
-435:{t:"A korhadt deszka veszélyesen meghajlik alattad.",luck:[436,437]},
-437:{t:"Derékig merülsz a jeges, piszkos vízben. (−2 életerő)",hp:-2,c:[["Kimászol", 436]]},
-436:{t:"A túloldalon Vendel kabátja lóg egy rozsdás szögön.",c:[["Átkutatod", 438]]},
-438:{t:"A zsebében egy kislány gyűrött rajza lapul: „Apa, gyere haza hamar.”",c:[["Visszateszed", 439]]},
-439:{t:"Huzat jön a mélyből, furcsán sós és meleg.",c:[["Követed", 440]]},
-440:{t:"Újra a kitaposott, ismerős úton vagy.",c:[["Tovább", 701]]},
-441:{t:"Lili háza előtt feldühödött tömeg kiabál, Vendelék vérét követelik.",c:[["Eléjük állsz", 442], ["Hátulról kerülsz", 443]]},
-442:{t:"„A lány nem tehet semmiről!” – kiáltod. A tömeg bizonytalanul morog.",luck:[444,445]},
-444:{t:"A szavaid végül hatnak, az emberek csendben hazamennek.",c:[["Tovább", 446]]},
-445:{t:"Egy elhajított kő a homlokodon koppan, de ettől rögtön elszégyellik magukat. (−2 életerő)",hp:-2,c:[["Tovább", 446]]},
+433:{t:"Alagsori csatorna, benne valami nagy kering.",c:[["Átgázolsz", 434], ["Deszkán egyensúlyozol", 435]]},
+434:{t:"Egy angolna a bokádra tekeredik.",foe:["Vakangolna",6,6],c:[["Lerázod", 436]]},
+435:{t:"A deszka hajlik.",luck:[436,437]},
+437:{t:"Derékig merülsz a jeges vízben. (−2 életerő)",hp:-2,c:[["Kimászol", 436]]},
+436:{t:"A túloldalon Vendel kabátja lóg egy szögön.",c:[["Átkutatod", 438]]},
+438:{t:"A zsebében egy kislány rajza: „Apa, gyere haza hamar.”",c:[["Visszateszed", 439]]},
+439:{t:"Huzat jön a mélyből, sós és meleg.",c:[["Követed", 440]]},
+440:{t:"Újra a kitaposott úton vagy.",c:[["Tovább", 701]]},
+441:{t:"Lili háza előtt feldühödött tömeg követeli Vendelék vérét.",c:[["Eléjük állsz", 442], ["Hátulról kerülsz", 443]]},
+442:{t:"„A lány nem tehet semmiről!” A tömeg morog.",luck:[444,445]},
+444:{t:"A szavaid hatnak, hazamennek.",c:[["Tovább", 446]]},
+445:{t:"Egy kő a homlokodon koppan, de ettől elszégyellik magukat. (−2 életerő)",hp:-2,c:[["Tovább", 446]]},
 443:{t:"A hátsó udvarban a sókéreg már térdig ér.",c:[["Átverekszed magad", 446]]},
 446:{t:"A szomszéd patikus segítséget kér: a pincéjébe befolyt a só.",c:[["Segítesz", 447], ["Nincs rá időd", 449]]},
-447:{t:"A pincében egy apró, de annál dühösebb sószörnyike rágja az üvegeket.",foe:["Pinceszörnyike",6,6],c:[["Agyoncsapod", 448]]},
-448:{t:"A patikus hálából a legjobb főzetét adja.",pot:1,c:[["Tovább", 449]]},
+447:{t:"A pincében egy sószörnyike rágja az üvegeket.",foe:["Pinceszörnyike",6,6],c:[["Agyoncsapod", 448]]},
+448:{t:"A patikus a legjobb főzetét adja.",pot:1,c:[["Tovább", 449]]},
 449:{t:"A templomtorony órája megállt. A harangozó szerint a só eszi a gépezetet.",c:[["Felmész megjavítani", 450], ["Továbbsietsz", 453]]},
-450:{t:"Fent a hatalmas fogaskerekek hangosan csikorognak.",luck:[451,452]},
-451:{t:"Az óra újraindul, lent az emberek megéljeneznek.",c:[["Lemész", 453]]},
-452:{t:"Az ujjad csúnyán becsípődik a kerekek közé. (−1 életerő)",hp:-1,c:[["Lemész", 453]]},
-453:{t:"A polgárőrség tanácstalan. Várják, hogy valaki végre parancsot adjon.",c:[["Barikádot építtetsz", 454], ["Fáklyákat gyújtatsz", 455]]},
+450:{t:"Fent a fogaskerekek csikorognak.",luck:[451,452]},
+451:{t:"Az óra újraindul, lent éljeneznek.",c:[["Lemész", 453]]},
+452:{t:"Az ujjad becsípődik. (−1 életerő)",hp:-1,c:[["Lemész", 453]]},
+453:{t:"A polgárőrség tanácstalan. Várják, hogy valaki parancsot adjon.",c:[["Barikádot építtetsz", 454], ["Fáklyákat gyújtatsz", 455]]},
 454:{t:"A barikád feltartja a sót egy utcányira.",c:[["Tovább", 456]]},
-455:{t:"A tűz körül a kéreg lassan olvadni kezd.",c:[["Tovább", 456]]},
+455:{t:"A tűz körül a kéreg olvadni kezd.",c:[["Tovább", 456]]},
 456:{t:"Egy vénasszony mesél: a Sófaló egyszer már járt itt, és édesvíz állította meg.",c:[["Megjegyzed", 457]]},
 457:{t:"Hordókat gördíttetsz a lejárathoz.",c:[["Ellenőrzöd őket", 458]]},
 458:{t:"Az egyikben nem víz van, hanem egy megbúvó sólény.",foe:["Hordólakó",7,7],c:[["Kiborítod és legyőzöd", 459]]},
-459:{t:"A többi hordó rendben van. A város most már rád számít.",c:[["Visszamész a házhoz", 460]]},
-460:{t:"A gyertya még mindig ég az ablakban.",c:[["Belépsz", 29]]},
-461:{t:"A nagy barlang előtt csillogó kristályhíd feszül, alatta feneketlen sötétség tátong.",c:[["Átmész a hídon", 462], ["Keresel másik utat", 463]]},
-462:{t:"A híd énekel a léptedtől, és halkan repedezni kezd.",luck:[464,465]},
-464:{t:"Átfutsz, mielőtt leszakadhatna.",c:[["Tovább", 466]]},
-465:{t:"Az utolsó métert ugrod át, keményen térdre érkezel. (−2 életerő)",hp:-2,c:[["Tovább", 466]]},
+459:{t:"A többi hordó rendben. A város rád számít.",c:[["Visszamész a házhoz", 460]]},
+460:{t:"A gyertya még ég az ablakban.",c:[["Belépsz", 29]]},
+461:{t:"A nagy barlang előtt kristályhíd feszül, alatta feneketlen sötét.",c:[["Átmész a hídon", 462], ["Keresel másik utat", 463]]},
+462:{t:"A híd énekel a léptedtől, és repedni kezd.",luck:[464,465]},
+464:{t:"Átfutsz, mielőtt leszakadna.",c:[["Tovább", 466]]},
+465:{t:"Az utolsó métert ugrod, térdre érkezel. (−2 életerő)",hp:-2,c:[["Tovább", 466]]},
 463:{t:"Szűk kürtő visz le, majd vissza fel.",c:[["Átpréseled magad", 466]]},
-466:{t:"Kristályerdőbe érsz, minden oszlopban a saját tükörképed néz vissza rád.",c:[["Behunyt szemmel mész", 467], ["A tükörképeket figyeled", 468]]},
-467:{t:"Beleütközöl egy oszlopba, de sikerül kijutnod. (−1 életerő)",hp:-1,c:[["Tovább", 469]]},
-468:{t:"Az egyik tükörkép hirtelen nem mozog veled. Kilép az oszlopból!",foe:["Sómásod",8,8],c:[["Szembenézel vele", 469]]},
-469:{t:"Egy régi bányászmester szelleme elállja az utat: „Mit hagysz itt, ha nem térsz vissza?”",c:[["„A nevemet.”", 470], ["„Semmit, mert visszatérek.”", 471]]},
-470:{t:"A szellem felírja a neved a falra, és szomorúan bólint.",c:[["Tovább", 472]]},
-471:{t:"A szellem felnevet, és egy üveg gyógyitalt hagy a kövön.",pot:1,c:[["Tovább", 472]]},
-472:{t:"A föld alatti patak vize friss és édes.",c:[["Megtöltöd a kulacsot", 473]]},
-473:{t:"A patakparton egy hatalmas, hatlábú rák csattogtatja ollóit.",foe:["Kristályrák",8,7],c:[["Elzavarod", 474]]},
-474:{t:"Régi robbantóraktárba érsz, egy hordó lőporral a sarokban.",c:[["Gurítod magaddal", 475], ["Otthagyod", 476]]},
+466:{t:"Kristályerdő, minden oszlopban a saját tükörképed.",c:[["Behunyt szemmel mész", 467], ["A tükörképeket figyeled", 468]]},
+467:{t:"Beleütközöl egy oszlopba, de kijutsz. (−1 életerő)",hp:-1,c:[["Tovább", 469]]},
+468:{t:"Az egyik tükörkép nem mozog veled. Kilép az oszlopból.",foe:["Sómásod",8,8],c:[["Szembenézel vele", 469]]},
+469:{t:"Egy bányászmester szelleme elállja az utat: „Mit hagysz itt, ha nem térsz vissza?”",c:[["„A nevemet.”", 470], ["„Semmit, mert visszatérek.”", 471]]},
+470:{t:"A szellem felírja a neved, és szomorúan bólint.",c:[["Tovább", 472]]},
+471:{t:"A szellem nevet, és egy üveget hagy a kövön.",pot:1,c:[["Tovább", 472]]},
+472:{t:"A föld alatti patak édes vizű.",c:[["Megtöltöd a kulacsot", 473]]},
+473:{t:"A patakparton hatlábú rák csattogtat.",foe:["Kristályrák",8,7],c:[["Elzavarod", 474]]},
+474:{t:"Régi robbantóraktár, egy hordó lőporral.",c:[["Gurítod magaddal", 475], ["Otthagyod", 476]]},
 475:{t:"A hordó nehéz, és többször a lábadra gurul. (−1 életerő)",hp:-1,c:[["Tovább", 477]]},
-476:{t:"Könnyebb a lépted, gyorsabban haladsz.",c:[["Tovább", 477]]},
-477:{t:"A falak újra lüktetni kezdenek: a Sófaló megérezte a jöttödet.",c:[["Lelapulsz", 478], ["Rohansz", 479]]},
-478:{t:"Hegyes sótüskék suhannak el közvetlenül fölötted.",c:[["Tovább", 480]]},
-479:{t:"Az egyik éles tüske mélyen megkarcol. (−2 életerő)",hp:-2,c:[["Tovább", 480]]},
-480:{t:"A lüktetés hirtelen elül. Már vár rád.",c:[["Előrelépsz", 35]]},
+476:{t:"Könnyebb a lépted, halad az út.",c:[["Tovább", 477]]},
+477:{t:"A falak lüktetni kezdenek: a Sófaló megérezte a jöttödet.",c:[["Lelapulsz", 478], ["Rohansz", 479]]},
+478:{t:"Sótüskék suhannak el fölötted.",c:[["Tovább", 480]]},
+479:{t:"Az egyik tüske megkarcol. (−2 életerő)",hp:-2,c:[["Tovább", 480]]},
+480:{t:"A lüktetés elül. Vár rád.",c:[["Előrelépsz", 35]]},
 481:{t:"A hasadék nem fogadja be elsőre a pikkelyt: forró gőz csap fel.",c:[["Hátrálsz", 482], ["Belehajolsz", 483]]},
-482:{t:"A gőz elül, és keskeny lépcső tűnik elő a hasadék falán.",c:[["Lemész", 484]]},
-483:{t:"A forró gőz megperzseli az arcod. (−2 életerő)",hp:-2,c:[["Lemész", 484]]},
-484:{t:"Lent egy ősi szentély terül el, közepén üres, kőből faragott tűzhely.",c:[["Körbejárod", 485]]},
-485:{t:"Négy kőszobor tart négy mély tálat a kezeiben.",c:[["Vizet töltesz beléjük", 486], ["Lángot gyújtasz bennük", 487]]},
-486:{t:"A víz felforr, a szobrok szeme lassan kinyílik.",c:[["Tovább", 488]]},
-487:{t:"A lángok kékre váltanak, a szobrok mélyen sóhajtanak.",c:[["Tovább", 488]]},
-488:{t:"Az egyik kőszobor lelép a talapzatról, hogy próbára tegyen.",foe:["Szentélyőr",8,9],c:[["Kiállod a próbát", 489]]},
-489:{t:"Az őr meghajol előtted, és átad egy ősi gyógyitalt.",pot:1,c:[["Tovább", 490]]},
-490:{t:"A tűzhely alatt megmozdul a Sófaló utolsó, haldokló nyúlványa.",foe:["Utolsó nyúlvány",7,8],c:[["Elvágod", 491]]},
-491:{t:"A nyúlvány porrá hull, de a mennyezet veszélyesen inog.",c:[["Maradsz, és befejezed", 492]]},
+482:{t:"A gőz elül, és lépcső tűnik elő a hasadék falán.",c:[["Lemész", 484]]},
+483:{t:"Megperzseli az arcod. (−2 életerő)",hp:-2,c:[["Lemész", 484]]},
+484:{t:"Lent egy ősi szentély, közepén üres tűzhely.",c:[["Körbejárod", 485]]},
+485:{t:"Négy kőszobor tart négy tálat.",c:[["Vizet töltesz beléjük", 486], ["Lángot gyújtasz bennük", 487]]},
+486:{t:"A víz felforr, a szobrok szeme kinyílik.",c:[["Tovább", 488]]},
+487:{t:"A lángok kékre váltanak, a szobrok sóhajtanak.",c:[["Tovább", 488]]},
+488:{t:"Az egyik szobor lelép a talapzatról, hogy próbára tegyen.",foe:["Szentélyőr",8,9],c:[["Kiállod a próbát", 489]]},
+489:{t:"Az őr meghajol, és átad egy ősi gyógyitalt.",pot:1,c:[["Tovább", 490]]},
+490:{t:"A tűzhely alatt megmozdul a Sófaló utolsó nyúlványa.",foe:["Utolsó nyúlvány",7,8],c:[["Elvágod", 491]]},
+491:{t:"A nyúlvány porrá hull, de a mennyezet inog.",c:[["Maradsz, és befejezed", 492]]},
 492:{t:"A falfestmény szerint a pikkelyhez dal is kell.",c:[["Elénekled Lili altatóját", 493], ["Csendben teszed le", 494]]},
-493:{t:"Hamisan énekelsz, de a kő nem válogat: kellemesen felmelegszik.",c:[["Tovább", 495]]},
+493:{t:"Hamisan énekelsz, de a kő nem válogat: felmelegszik.",c:[["Tovább", 495]]},
 494:{t:"A csendben hallod a saját szíved, és a kő válaszol rá.",c:[["Tovább", 495]]},
-495:{t:"A tűzhely vakítóan izzani kezd.",c:[["Hátralépsz", 496]]},
-496:{t:"A só recsegve, ropogva húzódik vissza a falakról.",c:[["Elindulsz felfelé", 497]]},
-497:{t:"A lépcső omlani kezd mögötted.",luck:[498,499]},
+495:{t:"A tűzhely izzani kezd.",c:[["Hátralépsz", 496]]},
+496:{t:"A só recsegve húzódik vissza a falakról.",c:[["Elindulsz felfelé", 497]]},
+497:{t:"A lépcső omlik mögötted.",luck:[498,499]},
 498:{t:"Egy lépéssel a törmelék előtt jársz.",c:[["Tovább", 500]]},
-499:{t:"Egy kő keményen hátba talál. (−2 életerő)",hp:-2,c:[["Tovább", 500]]},
-500:{t:"Fent újra a barlangban állsz, és érzed: a meleg elindult a város kutjai felé.",c:[["Befejezed, amit elkezdtél", 40]]},
-601:{t:"A vásártéren egy álmos jós ül egy rozoga sátorban.",c:[["Megjövendölteted magad", 602], ["Elsétálsz", 603]]},
-602:{t:"„Két út közül a hosszabbik ment meg” – mondja, és azonnal tovább horkol.",c:[["Tovább", 603]]},
-603:{t:"A fürdőház kéményéből különös, zöld füst száll.",c:[["Benézel", 604], ["A pékséghez mész", 605]]},
-604:{t:"A fürdős szerint a lefolyóból morgás hallatszik.",c:[["Lenyúlsz érte", 606], ["Inkább kenyeret veszel", 605]]},
-606:{t:"Valami gyorsan megharapja az ujjadat! (−1 életerő)",hp:-1,c:[["Tovább", 605]]},
-605:{t:"A pék meleg cipót ad útravalónak, és egy üveg gyógyitalt a „rossz napokra”.",pot:1,c:[["Elteszed", 607]]},
-607:{t:"A cipó illatára egy kóbor disznó vágtat feléd.",foe:["Megvadult disznó",6,6],c:[["Szembeszállsz", 608], ["Felkapaszkodsz egy szekérre", 609]]},
+499:{t:"Egy kő hátba talál. (−2 életerő)",hp:-2,c:[["Tovább", 500]]},
+500:{t:"Fent újra a barlangban állsz, és érzed: a meleg elindult a kutak felé.",c:[["Befejezed, amit elkezdtél", 40]]},
+601:{t:"A vásártéren jós ül egy rozoga sátorban.",c:[["Megjövendölteted magad", 602], ["Elsétálsz", 603]]},
+602:{t:"„Két út közül a hosszabbik ment meg” – mondja, és tovább horkol.",c:[["Tovább", 603]]},
+603:{t:"A fürdőház kéményéből zöld füst száll.",c:[["Benézel", 604], ["A pékséghez mész", 605]]},
+604:{t:"A fürdős szerint a lefolyóból morgás jön.",c:[["Lenyúlsz érte", 606], ["Inkább kenyeret veszel", 605]]},
+606:{t:"Valami megharapja az ujjad. (−1 életerő)",hp:-1,c:[["Tovább", 605]]},
+605:{t:"A pék cipót ad útravalónak, és egy üveget a „rossz napokra”.",pot:1,c:[["Elteszed", 607]]},
+607:{t:"A cipó illatára kóbor disznó vágtat feléd.",foe:["Megvadult disznó",6,6],c:[["Szembeszállsz", 608], ["Felkapaszkodsz egy szekérre", 609]]},
 608:{t:"A gazda hálás, és megmutatja a rövidebb utat.",c:[["Tovább", 610]]},
-609:{t:"A szekér vadul elindul veled a lejtőn.",luck:[610,611]},
-611:{t:"A szekér felborul a sarkon! (−2 életerő)",hp:-2,c:[["Tovább", 610]]},
-610:{t:"A temető szélén friss lábnyomok vezetnek egy elhagyott kriptához.",c:[["Követed", 612], ["Kikerülöd", 613]]},
-612:{t:"Vendel itt aludt: pokróc, gyertyacsonk és egy apró gyerekcipő.",c:[["Tovább", 613]]},
-613:{t:"A sírásó megállít: „A kripta alól járat indul, de őrzi valami.”",c:[["Lemész a kriptába", 614], ["Maradsz az úton", 617]]},
-614:{t:"A sötétben egy csontos, sovány kutya morog.",foe:["Kriptaeb",7,7],c:[["Legyőzöd", 615]]},
-615:{t:"Egy fülkében régi gyógyitalos üveg áll, még mindig lepecsételve.",pot:1,c:[["Elveszed", 616]]},
-616:{t:"A járat egy régi istállónál bukkan felszínre.",c:[["Tovább", 617]]},
-617:{t:"A kocsmában a bányászok hevesen vitatkoznak, ki menjen veled.",c:[["Meghallgatod őket", 618], ["Egyedül mész", 620]]},
-618:{t:"Végül senki sem jön, de kapsz három tanácsot, mind teljesen ellentmondó.",c:[["Megjegyzed az elsőt", 619]]},
+609:{t:"A szekér elindul veled a lejtőn.",luck:[610,611]},
+611:{t:"Felborul a sarkon. (−2 életerő)",hp:-2,c:[["Tovább", 610]]},
+610:{t:"A temető szélén friss lábnyomok vezetnek egy kriptához.",c:[["Követed", 612], ["Kikerülöd", 613]]},
+612:{t:"Vendel itt aludt: pokróc, gyertya, gyerekcipő.",c:[["Tovább", 613]]},
+613:{t:"A sírásó megállít. „A kripta alól járat indul, de őrzi valami.”",c:[["Lemész a kriptába", 614], ["Maradsz az úton", 617]]},
+614:{t:"A sötétben csontos kutya morog.",foe:["Kriptaeb",7,7],c:[["Legyőzöd", 615]]},
+615:{t:"Egy fülkében régi gyógyitalos üveg, pecsételve.",pot:1,c:[["Elveszed", 616]]},
+616:{t:"A járat egy istállónál bukkan felszínre.",c:[["Tovább", 617]]},
+617:{t:"A kocsmában a bányászok vitatkoznak, ki menjen veled.",c:[["Meghallgatod őket", 618], ["Egyedül mész", 620]]},
+618:{t:"Végül senki, de kapsz három tanácsot, mind ellentmondó.",c:[["Megjegyzed az elsőt", 619]]},
 619:{t:"„Sose fütyülj a föld alatt.”",c:[["Megfogadod", 620]]},
 620:{t:"A bányakapunál egy önjelölt őr vámot követel.",c:[["Vitatkozol", 621], ["Félretolod", 622]]},
-621:{t:"Negyedóra után inkább ő fizet neked, csak hagyd abba.",c:[["Tovább", 623]]},
-622:{t:"Az őr haragosan botot ragad.",foe:["Kapuőr",7,6],c:[["Elintézed", 623]]},
-623:{t:"A kapu rozsdás zárja teljesen beragadt.",c:[["Berúgod", 624], ["Átmászol", 625]]},
-624:{t:"A lábad sajog, de a kapu végre nyitva van. (−1 életerő)",hp:-1,c:[["Tovább", 625]]},
-625:{t:"Bent végre csend van. A kaland most kezdődik igazán.",c:[["Tovább", 3]]},
-626:{t:"A obszervatórium alagsorában egy titkos órásműhely ketyeg.",c:[["Körülnézel", 627]]},
-627:{t:"Száz óra, mind más időt mutat. Egy különös példány visszafelé jár.",c:[["Megállítod", 628], ["Hagyod", 629]]},
-628:{t:"A falban rejtett rekesz nyílik, benne kivonat Vendel készletéből.",pot:1,c:[["Elteszed", 629]]},
-629:{t:"Tükörfolyosóra érsz, a végén három ajtó vár.",c:[["A kék ajtó", 630], ["A vörös ajtó", 631], ["A fehér ajtó", 632]]},
-630:{t:"Vízzel teli terem, a mennyezeten csillagok ragyognak.",c:[["Átúszod", 633], ["A peremen mész", 634]]},
-631:{t:"Kemence ontja a hőt, a kijárat pontosan mögötte van.",luck:[634,635]},
-632:{t:"Üres szoba egyetlen székkel. Ha leülsz, halk hang kérdez: „Miért jöttél?”",c:[["„A városért.”", 634]]},
-633:{t:"Hideg a víz, de nagyon frissítő.",c:[["Kimászol", 634]]},
-635:{t:"A forróság megperzseli a karodat. (−2 életerő)",hp:-2,c:[["Tovább", 634]]},
-634:{t:"Rézlépcső következik, minden foka más hangot ad.",c:[["A dallamot követed", 636], ["Átugrod a fokokat", 637]]},
-636:{t:"A dallam ismerős altató, és egy rejtett ajtó nyílik.",c:[["Belépsz", 638]]},
-637:{t:"Az egyik fok keményen becsapódik a bokádra. (−1 életerő)",hp:-1,c:[["Tovább", 638]]},
-638:{t:"Madárház: mechanikus rézmadarak őrzik a kulcsokat.",c:[["Elveszed a kulcsot", 639], ["Megetetsz egyet olajjal", 640]]},
-639:{t:"A raj csörögve felrebben!",foe:["Rézmadarak",7,8],c:[["Lecsapod őket", 640]]},
-640:{t:"A kulcs egy csillagtérképes ládát nyit, benne csak levelek vannak.",c:[["Elolvasol egyet", 641]]},
-641:{t:"„Bocsáss meg, barátom. Másképp nem tehettem.” A címzett a város bírója.",c:[["Elteszed", 642]]},
-642:{t:"A kupola alatt egy óriási távcső fordul feléd magától.",c:[["Lebuksz", 643], ["Megragadod", 644]]},
-643:{t:"A nehéz cső épphogy elsuhan fölötted.",c:[["Tovább", 645]]},
-644:{t:"A szerkezet körbeforgat, mint egy ringlispíl.",luck:[645,646]},
-646:{t:"Leesel róla, és keményen a padlóra csapódsz. (−2 életerő)",hp:-2,c:[["Tovább", 645]]},
-645:{t:"A kupola őre, egy rozsdás rézlovag, hangosan felnyikorog.",foe:["Rézlovag",8,8],c:[["Megküzdesz vele", 647]]},
-647:{t:"A lovag mellkasában fogaskerék helyett egy kis gyerekjáték lapul.",c:[["Magadhoz veszed", 648]]},
+621:{t:"Negyedóra után ő fizet neked, csak hagyd abba.",c:[["Tovább", 623]]},
+622:{t:"Az őr botot ragad.",foe:["Kapuőr",7,6],c:[["Elintézed", 623]]},
+623:{t:"A kapu rozsdás zárja beragadt.",c:[["Berúgod", 624], ["Átmászol", 625]]},
+624:{t:"A lábad sajog, a kapu nyitva. (−1 életerő)",hp:-1,c:[["Tovább", 625]]},
+625:{t:"Bent végre csend. A kaland most kezdődik igazán.",c:[["Tovább", 3]]},
+626:{t:"A csillagda alagsorában órásműhely ketyeg.",c:[["Körülnézel", 627]]},
+627:{t:"Száz óra, mind más időt mutat. Egy visszafelé jár.",c:[["Megállítod", 628], ["Hagyod", 629]]},
+628:{t:"A falban rekesz nyílik, benne kivonat Vendel készletéből.",pot:1,c:[["Elteszed", 629]]},
+629:{t:"Tükörfolyosó, a végén három ajtó.",c:[["A kék ajtó", 630], ["A vörös ajtó", 631], ["A fehér ajtó", 632]]},
+630:{t:"Vízzel teli terem, a mennyezeten csillagok.",c:[["Átúszod", 633], ["A peremen mész", 634]]},
+631:{t:"Kemence ontja a hőt, a kijárat mögötte van.",luck:[634,635]},
+632:{t:"Üres szoba egy székkel. Ha leülsz, halk hang kérdez: „Miért jöttél?”",c:[["„A városért.”", 634]]},
+633:{t:"Hideg, de frissítő.",c:[["Kimászol", 634]]},
+635:{t:"Megperzselődsz. (−2 életerő)",hp:-2,c:[["Tovább", 634]]},
+634:{t:"Rézlépcső, minden foka más hangot ad.",c:[["A dallamot követed", 636], ["Átugrod a fokokat", 637]]},
+636:{t:"A dallam altató, és egy rejtett ajtó nyílik.",c:[["Belépsz", 638]]},
+637:{t:"Az egyik fok becsapódik a bokádra. (−1 életerő)",hp:-1,c:[["Tovább", 638]]},
+638:{t:"Madárház: rézmadarak őrzik a kulcsokat.",c:[["Elveszed a kulcsot", 639], ["Megetetsz egyet olajjal", 640]]},
+639:{t:"A raj felrebben.",foe:["Rézmadarak",7,8],c:[["Lecsapod őket", 640]]},
+640:{t:"A kulcs egy csillagtérképes ládát nyit, benne csak levelek.",c:[["Elolvasol egyet", 641]]},
+641:{t:"„Bocsáss meg, barátom. Másképp nem tehettem.” A címzett a bíró.",c:[["Elteszed", 642]]},
+642:{t:"A kupola alatt óriási távcső fordul feléd magától.",c:[["Lebuksz", 643], ["Megragadod", 644]]},
+643:{t:"A cső elsuhan fölötted.",c:[["Tovább", 645]]},
+644:{t:"Körbeforgat, mint egy ringlispíl.",luck:[645,646]},
+646:{t:"Leesel róla. (−2 életerő)",hp:-2,c:[["Tovább", 645]]},
+645:{t:"A kupola őre, egy rézlovag, felnyikorog.",foe:["Rézlovag",8,8],c:[["Megküzdesz vele", 647]]},
+647:{t:"A lovag mellkasában fogaskerék helyett gyerekjáték lapul.",c:[["Magadhoz veszed", 648]]},
 648:{t:"Lentről köhögés hallatszik, kicsi és száraz.",c:[["Sietsz", 649]]},
-649:{t:"Egy függöny mögött Vendel rögtönzött ágya áll, orvosságos üvegekkel.",c:[["Átkutatod", 650]]},
+649:{t:"Egy függöny mögött Vendel rögtönzött ágya, orvosságos üvegekkel.",c:[["Átkutatod", 650]]},
 650:{t:"Az utolsó ajtó előtt veszel egy mély levegőt.",c:[["Tovább", 18]]},
-651:{t:"A felszínen a só fehér szobrokká merevítette a libákat.",c:[["Kikerülöd", 652]]},
+651:{t:"A felszínen a só szobrokká merevítette a libákat.",c:[["Kikerülöd", 652]]},
 652:{t:"A bíró a városházáról kiabál: a pecsét és a harmóniumkulcs odabent rekedt.",c:[["Bemész", 653], ["Nincs idő", 657]]},
-653:{t:"A lépcsőházat vastag kéreg zárja el.",c:[["Áttöröd", 654], ["Az ablakon mászol", 655]]},
-654:{t:"A vállad bánja az erőfeszítést. (−1 életerő)",hp:-1,c:[["Tovább", 656]]},
-655:{t:"A párkány csúszik a sótól.",luck:[656,654]},
+653:{t:"A lépcsőházat kéreg zárja el.",c:[["Áttöröd", 654], ["Az ablakon mászol", 655]]},
+654:{t:"A vállad bánja. (−1 életerő)",hp:-1,c:[["Tovább", 656]]},
+655:{t:"A párkány csúszik.",luck:[656,654]},
 656:{t:"Az irattárban édesvizes hordókról szóló régi rendelet hever.",c:[["Elolvasod", 657]]},
 657:{t:"A kovácsműhely még meleg, a fújtató működik.",c:[["Felhevíted a kardod", 658], ["Tovább mész", 659]]},
-658:{t:"A forró penge hangosan sistereg a sóban. Jó érzés.",c:[["Tovább", 659]]},
+658:{t:"A forró penge sistereg a sóban. Jó érzés.",c:[["Tovább", 659]]},
 659:{t:"Az iskola ablakából gyerekek integetnek: bennrekedtek.",c:[["Kimented őket", 660]]},
-660:{t:"A tanítónő egy üveg gyógyitalt nyom a kezedbe hálából.",pot:1,c:[["Tovább", 661]]},
-661:{t:"A főutcán egy sóból gyúrt, óriási ökör tipor.",foe:["Sóökör",8,9],c:[["Megállítod", 662]]},
-662:{t:"Az ökör szétomlik, alatta egy épen maradt szekér hever.",c:[["A szekeret tolod barikádnak", 663], ["Ráülteted a sebesülteket", 664]]},
-663:{t:"A barikád tartja magát.",c:[["Tovább", 665]]},
+660:{t:"A tanítónő egy üveget nyom a kezedbe hálából.",pot:1,c:[["Tovább", 661]]},
+661:{t:"A főutcán sóból gyúrt ökör tipor.",foe:["Sóökör",8,9],c:[["Megállítod", 662]]},
+662:{t:"Az ökör szétomlik, alatta épen maradt szekér.",c:[["A szekeret tolod barikádnak", 663], ["Ráülteted a sebesülteket", 664]]},
+663:{t:"A barikád tart.",c:[["Tovább", 665]]},
 664:{t:"A sebesültek biztonságba jutnak.",c:[["Tovább", 665]]},
 665:{t:"A kútfúró mester szerint van egy tiszta forrás a domb alatt.",c:[["Megkeresed", 666], ["Nem vesztegeted az időt", 670]]},
-666:{t:"A dombon sűrű ködben bolyongsz.",luck:[667,668]},
+666:{t:"A dombon ködben bolyongsz.",luck:[667,668]},
 668:{t:"Elcsúszol a nedves füvön. (−1 életerő)",hp:-1,c:[["Tovább", 667]]},
-667:{t:"A forrás vize édes és jéghideg.",c:[["Megtöltesz két tömlőt", 669]]},
-669:{t:"Lefelé jövet egy sóvarjú csap le rád.",foe:["Sóvarjú",7,6],c:[["Elkergeted", 670]]},
+667:{t:"A forrás vize édes és hideg.",c:[["Megtöltesz két tömlőt", 669]]},
+669:{t:"Lefelé egy sóvarjú csap le rád.",foe:["Sóvarjú",7,6],c:[["Elkergeted", 670]]},
 670:{t:"Vendel utcájában a só már az ereszig ér.",c:[["A tetőkön mész", 671], ["Alagutat vágsz", 672]]},
-671:{t:"A cserepek recsegnek, de szerencsére tartanak.",c:[["Tovább", 673]]},
-672:{t:"Az alagút ásása fárasztó, a karod remeg.",c:[["Tovább", 673]]},
-673:{t:"Egy ablakból a szomszédasszony meleg teát és tanácsot ad.",c:[["Megiszod", 674]]},
+671:{t:"A cserepek recsegnek, de tartanak.",c:[["Tovább", 673]]},
+672:{t:"Az alagút fárasztó, a karod remeg.",c:[["Tovább", 673]]},
+673:{t:"Egy ablakból a szomszédasszony teát és tanácsot ad.",c:[["Megiszod", 674]]},
 674:{t:"„Lili mindig az altatóra nyugszik meg” – súgja.",c:[["Megjegyzed", 675]]},
-675:{t:"A ház ajtaja már tisztán látszik.",c:[["Odalépsz", 27]]},
+675:{t:"A ház ajtaja már látszik.",c:[["Odalépsz", 27]]},
 701:{t:"A könyvtár mögött térképszoba nyílik, a padlón az egész bánya makettje.",c:[["Tanulmányozod", 702], ["Átléped", 703]]},
 702:{t:"Egy piros gombostű a legmélyebb pontot jelöli, mellette: „ne ébreszd fel”.",c:[["Tovább", 703]]},
-703:{t:"Csigalépcső visz le egy sötét víztározóhoz.",c:[["Lemész", 704]]},
-704:{t:"A víz tükörsima. Egy kis ladik vár a parton.",c:[["Beszállsz", 705], ["Körbejárod", 706]]},
-705:{t:"Valami nagy megböki a ladik alját.",luck:[707,708]},
-707:{t:"Csak egy uszadékfa volt. Simán átérsz.",c:[["Tovább", 709]]},
-708:{t:"Felborulsz a jeges vízben! (−2 életerő)",hp:-2,c:[["Kiúszol", 709]]},
-706:{t:"A parton síkos kövek, rajtuk egy hatalmas, kőhátú béka ül.",foe:["Kőhátú béka",7,6],c:[["Elzavarod", 709]]},
-709:{t:"Bányászok titkos raktára: sonka, lámpaolaj és egy lezárt üveg.",pot:1,c:[["Elteszed az üveget", 710]]},
-710:{t:"A falon régi rézcső, a másik végén valaki halkan szuszog.",c:[["Beleszólsz", 711], ["Otthagyod", 712]]},
-711:{t:"„Siess” – suttogja egy gyerekhang, majd csend lesz.",c:[["Tovább", 712]]},
-712:{t:"Fogaskerekes kapu, három nehéz karral.",c:[["A bal kart húzod", 713], ["A középsőt", 714], ["A jobbat", 715]]},
-713:{t:"A kapu nyílik, de jéghideg víz zúdul rád. (−1 életerő)",hp:-1,c:[["Tovább", 716]]},
+703:{t:"Csigalépcső visz le egy víztározóhoz.",c:[["Lemész", 704]]},
+704:{t:"A víz tükörsima. Egy kis ladik vár.",c:[["Beszállsz", 705], ["Körbejárod", 706]]},
+705:{t:"Valami megböki a ladik alját.",luck:[707,708]},
+707:{t:"Csak egy uszadékfa. Átérsz.",c:[["Tovább", 709]]},
+708:{t:"Felborulsz. (−2 életerő)",hp:-2,c:[["Kiúszol", 709]]},
+706:{t:"A parton síkos kövek, rajtuk hatalmas béka ül.",foe:["Kőhátú béka",7,6],c:[["Elzavarod", 709]]},
+709:{t:"Bányászok titkos raktára: sonka, lámpaolaj, egy lezárt üveg.",pot:1,c:[["Elteszed az üveget", 710]]},
+710:{t:"A falon telefoncső, a másik végén valaki szuszog.",c:[["Beleszólsz", 711], ["Otthagyod", 712]]},
+711:{t:"„Siess” – suttogja egy gyerekhang, majd csend.",c:[["Tovább", 712]]},
+712:{t:"Fogaskerekes kapu, három karral.",c:[["A bal kart húzod", 713], ["A középsőt", 714], ["A jobbat", 715]]},
+713:{t:"A kapu nyílik, de hideg víz zúdul rád. (−1 életerő)",hp:-1,c:[["Tovább", 716]]},
 714:{t:"A kapu engedelmesen félrecsúszik.",c:[["Tovább", 716]]},
-715:{t:"A kar leszakad, a kapun át kell másznod.",c:[["Mászol", 716]]},
+715:{t:"A kar leszakad, a kapun át kell mászni.",c:[["Mászol", 716]]},
 716:{t:"Fáklyás folyosó. Valaki nemrég gyújtotta meg őket.",c:[["Óvatosan haladsz", 717]]},
-717:{t:"Vékony botlódrót csillan meg a bokád magasságában.",c:[["Átléped", 718], ["Elvágod", 719]]},
-718:{t:"Ügyes mozdulat, semmi baj.",c:[["Tovább", 720]]},
-719:{t:"A drót megpendül, egy nehéz homokzsák zuhan rád. (−1 életerő)",hp:-1,c:[["Tovább", 720]]},
-720:{t:"Vendel madárijesztőnek öltöztetett gépbábja mozdulni kezd.",foe:["Gépbáb",8,7],c:[["Ledöntöd", 721]]},
-721:{t:"A báb zsebében egy kulcs és egy gyerek hajszalagja lapul.",c:[["Elteszed", 722]]},
+717:{t:"Botlódrót csillan a bokád magasságában.",c:[["Átléped", 718], ["Elvágod", 719]]},
+718:{t:"Ügyes mozdulat.",c:[["Tovább", 720]]},
+719:{t:"A drót megpendül, egy zsák homok zuhan. (−1 életerő)",hp:-1,c:[["Tovább", 720]]},
+720:{t:"Vendel madárijesztőnek öltöztetett őrbábja mozdulni kezd.",foe:["Gépbáb",8,7],c:[["Ledöntöd", 721]]},
+721:{t:"A báb zsebében kulcs és egy gyerek hajszalagja.",c:[["Elteszed", 722]]},
 722:{t:"A kulcs egy szekrényt nyit, benne Vendel köpenye és főzetei.",pot:1,c:[["Magadhoz veszel egyet", 723]]},
-723:{t:"A folyosó végén meleg fény szűrődik át.",c:[["Arra mész", 724]]},
+723:{t:"A folyosó végén meleg fény szűrődik.",c:[["Arra mész", 724]]},
 724:{t:"A fény csak egy repedésben izzó érc.",c:[["Visszafordulsz a jó útra", 725]]},
 725:{t:"Ismerős boltív. Jó irányban vagy.",c:[["Tovább", 13]]},
 726:{t:"A város kapujánál a polgármester zászlót nyom a kezedbe.",c:[["Elfogadod", 727], ["Visszaadod", 728]]},
-727:{t:"Nehéz, de az emberek lelkesen megéljeneznek.",c:[["Tovább", 729]]},
+727:{t:"Nehéz, de az emberek megéljeneznek.",c:[["Tovább", 729]]},
 728:{t:"A polgármester megsértődik, de utat enged.",c:[["Tovább", 729]]},
 729:{t:"A bányamester lányai felajánlják a csörlőjüket.",c:[["Csörlővel ereszkedsz", 730], ["Lépcsőn mész", 731]]},
-730:{t:"A kötél vészjóslóan recseg.",luck:[732,733]},
-732:{t:"Puhán és biztonságban érkezel.",c:[["Tovább", 734]]},
-733:{t:"Az utolsó métereken lezuhansz! (−3 életerő)",hp:-3,c:[["Tovább", 734]]},
-731:{t:"Hosszú, unalmas, de biztonságos lépcső.",c:[["Tovább", 734]]},
-734:{t:"Lent egy sóba zárt étkező áll, terített asztallal.",c:[["Leülsz pihenni", 735], ["Nem érsz rá", 736]]},
+730:{t:"A kötél recseg.",luck:[732,733]},
+732:{t:"Puhán érkezel.",c:[["Tovább", 734]]},
+733:{t:"Az utolsó métereken zuhansz. (−3 életerő)",hp:-3,c:[["Tovább", 734]]},
+731:{t:"Hosszú, unalmas, biztonságos lépcső.",c:[["Tovább", 734]]},
+734:{t:"Lent egy sóba zárt étkező, terített asztallal.",c:[["Leülsz pihenni", 735], ["Nem érsz rá", 736]]},
 735:{t:"A kenyér kőkemény, de a kancsóban még van gyógyital.",pot:1,c:[["Elteszed", 736]]},
-736:{t:"Egy sólepte énekesmadár kalickája halkan zörög.",c:[["Kiszabadítod", 737], ["Otthagyod", 738]]},
+736:{t:"Egy sólepte énekesmadár kalickája zörög.",c:[["Kiszabadítod", 737], ["Otthagyod", 738]]},
 737:{t:"A madár előrerepül, és mutatja a jó irányt.",c:[["Követed", 739]]},
 738:{t:"Lelkiismeret-furdalással mész tovább.",c:[["Tovább", 739]]},
 739:{t:"Három tárna, mindegyikben más a visszhang.",c:[["A mély hangú", 740], ["A magas hangú", 741]]},
-740:{t:"Dübörgés: omlás indul!",luck:[742,743]},
-742:{t:"Időben átjutsz a törmelék előtt.",c:[["Tovább", 744]]},
-743:{t:"A hulló törmelék eltalál. (−2 életerő)",hp:-2,c:[["Tovább", 744]]},
-741:{t:"Cincogás: sóegerek hada rohan meg!",foe:["Sóegerek",6,7],c:[["Szétkergeted", 744]]},
-744:{t:"Kristálytó közepén kis sziget emelkedik ki.",c:[["Átgázolsz a szigetre", 745]]},
-745:{t:"A szigeten egy régi hős sisakja és naplója fekszik.",c:[["Elolvasod", 746]]},
+740:{t:"Dübörgés: omlás indul.",luck:[742,743]},
+742:{t:"Időben átjutsz.",c:[["Tovább", 744]]},
+743:{t:"A törmelék eltalál. (−2 életerő)",hp:-2,c:[["Tovább", 744]]},
+741:{t:"Cincogás: sóegerek hada rohan meg.",foe:["Sóegerek",6,7],c:[["Szétkergeted", 744]]},
+744:{t:"Kristálytó közepén kis sziget.",c:[["Átgázolsz a szigetre", 745]]},
+745:{t:"A szigeten egy régi hős sisakja és naplója.",c:[["Elolvasod", 746]]},
 746:{t:"„A fény és a meleg együtt győzi le.” Az aláírás elmosódott.",c:[["Megjegyzed", 747]]},
-747:{t:"A sziget hirtelen megmozdul: egy óriási teknős háta.",c:[["Kapaszkodsz", 748]]},
+747:{t:"A sziget megmozdul: egy teknős háta.",c:[["Kapaszkodsz", 748]]},
 748:{t:"A teknős komótosan átvisz a túlpartra.",c:[["Megköszönöd", 749]]},
-749:{t:"A túlparton egy sóból faragott kapu hatalmas őrzője vár.",foe:["Sókapu őre",9,8],c:[["Megküzdesz", 750]]},
-750:{t:"A kapu csörögve szétomlik.",c:[["Belépsz", 32]]},
+749:{t:"A túlparton sóból faragott kapu őrzője vár.",foe:["Sókapu őre",9,8],c:[["Megküzdesz", 750]]},
+750:{t:"A kapu szétomlik.",c:[["Belépsz", 32]]},
 751:{t:"A rázkódás feltár egy sosem látott oldaltermet.",c:[["Bemész", 752]]},
 752:{t:"Itt nyugszik Sóvár első csillagásza, kőkoporsóban.",c:[["Fejet hajtasz", 753], ["Kinyitod a koporsót", 754]]},
 753:{t:"A sírfelirat felragyog: „A békés kéz messzire ér.”",c:[["Tovább", 755]]},
 754:{t:"Kísértethideg csap ki belőle. (−2 életerő)",hp:-2,c:[["Visszacsukod", 755]]},
 755:{t:"A terem falán vízvezeték fut, elzárva egy kerékkel.",c:[["Megtekered", 756]]},
-756:{t:"A rozsdás kerék alig akar megmozdulni.",luck:[757,758]},
+756:{t:"A kerék alig mozdul.",luck:[757,758]},
 757:{t:"A víz meglódul, a só sisteregve olvad.",c:[["Tovább", 759]]},
 758:{t:"A kerék kicsúszik a kezedből, és megüt. (−2 életerő)",hp:-2,c:[["Újra nekifeszülsz", 757]]},
 759:{t:"A víz utat mos egy eltemetett kamrához.",c:[["Belépsz", 760]]},
-760:{t:"Bent az utolsó ép gyógyitalos láda áll.",pot:1,c:[["Elveszed", 761]]},
+760:{t:"Bent az utolsó ép gyógyitalos láda.",pot:1,c:[["Elveszed", 761]]},
 761:{t:"A kamrából rézcső vezet fel a városig.",c:[["Belekiáltasz", 762], ["Megkocogtatod", 763]]},
-762:{t:"Fentről a bíró hangja visszhangzik: „Tarts ki!”",c:[["Tovább", 764]]},
+762:{t:"Fentről a bíró hangja: „Tarts ki!”",c:[["Tovább", 764]]},
 763:{t:"Fentről ritmusos kopogás felel. Várnak rád.",c:[["Tovább", 764]]},
 764:{t:"A talajból ujjszerű sónyúlványok törnek elő.",c:[["Átugrálsz köztük", 765], ["Lekaszabolod őket", 766]]},
-765:{t:"Az egyik elkapja a bokádat! (−1 életerő)",hp:-1,c:[["Tovább", 767]]},
+765:{t:"Az egyik elkapja a bokádat. (−1 életerő)",hp:-1,c:[["Tovább", 767]]},
 766:{t:"Az indák visszacsapnak.",foe:["Sóinda",8,8],c:[["Kivágod magad", 767]]},
 767:{t:"A mennyezetről függő óriáskristály inog.",c:[["Alatta átfutsz", 768], ["Megvárod, míg leesik", 769]]},
 768:{t:"Mögötted csapódik be, a szele előrelök.",c:[["Tovább", 770]]},
 769:{t:"Leesik, és lépcsőt formál a törmelékből.",c:[["Felmászol rajta", 770]]},
-770:{t:"A repedésekből meleg, rózsaszín fény árad.",c:[["Közelebb mész", 771]]},
+770:{t:"A repedésekből rózsaszín fény árad.",c:[["Közelebb mész", 771]]},
 771:{t:"A lámpás fénye és a pikkely melege mintha hívná egymást.",c:[["Figyelsz rá", 772]]},
 772:{t:"Messziről Lili altatója visszhangzik a csövön át.",c:[["Dúdolod", 773]]},
 773:{t:"A dal erőt ad, a lábad nem remeg tovább.",c:[["Előrelépsz", 774]]},
 774:{t:"Négyszáz lépés, négyszáz döntés. Már csak a vége van hátra.",c:[["Megmarkolod a kardot", 775]]},
-775:{t:"A hasadék vakítóan felizzik előtted.",c:[["Odamész", 39]]}
+775:{t:"A hasadék felizzik előtted.",c:[["Odamész", 39]]}
 };
+// ÚJ KALAND: elég a jeleneteit megírni, és egy bejegyzést felvenni ide.
 const Z={
-1:{t:"A Z!enemi ma ünnepli tizedik születésnapját! A nagy jubileumi koncert pontosan kilenckor kezdődik, most este hat óra van, a próbateremben pedig káosz uralkodik, és valaki kétségbeesetten keresi az utolsó üveg Unicumot.",c:[["Bepakoltok a buszba", 2], ["Előbb felhívod a klubot", 3]]},
-2:{t:"A sokat látott zenekari busz indításkor köhög egy nagyot, megrázkódik, aztán gyanúsan, vészjóslóan elhallgat.",luck:[4,5]},
-3:{t:"A szervező izgatottan suttog a vonal túlsó végén: „Minden jegy elfogyott! De állítólag A Király is eljön ma este.” Hogy ki az a Király, már nem mondja meg, mert lemerül a telefonja.",c:[["Indulás a busszal", 2]]},
-4:{t:"A busz hatalmas füstfelhő kíséretében elindul! Senki nem meri megkérdezni, mi az a fémes csörömpölés hátulról.",c:[["Irány a benzinkút", 101]]},
-5:{t:"Nincs mit tenni: ki kell szállnotok, és be kell tolnotok. Kétszáz méteren át. Emelkedőn. (−2 életerő)",hp:-2,c:[["Irány a benzinkút", 101]]},
-6:{t:"A benzinkút büféjének kétes hírű specialitása a Szar-Szappan-Szalámi. A név sajnos fájdalmasan pontos.",c:[["Veszel egyet, hozzá kapsz egy kupica Unicumot", 7], ["Inkább éhen halsz", 8]]},
-7:{t:"A szalámi furcsán habzik a szádban, de az ajándék kupica Unicum mindenért kárpótol. Megéri!",pot:1,c:[["Tovább", 8]]},
-8:{t:"Egy mély szakadék szélén álltok, szó szerint: a vihar elvitte a hidat előttetek.",c:[["Szvob hídnak használja, amije van", 9, "földig érő p*nisz"], ["Kerülő az erdőn át", 10]]},
-9:{t:"Szvob rezzenéstelen, komoly arccal letekeri, átveti a szakadékon, és a busz simán átgurul rajta. Erről soha többé nem beszéltek. Kivéve minden egyes interjúban.",c:[["Tovább a klubhoz", 201]]},
-10:{t:"Az erdei úton egy hatalmas, megtermett vaddisznó áll. A lesújtó tekintete alapján rosszabb zenekarokat is látott már.",foe:["Kritikus vaddisznó", 7, 7],c:[["Tovább a klubhoz", 201]]},
-11:{t:"A sűrű bozótban térdig süllyedtek a hideg sárba. (−2 életerő)",hp:-2,c:[["Kimásztok, és irány a klub", 201]]},
-12:{t:"A klub ajtajánál egy ijesztő, négykarú kidobóember áll keresztbe tett kezekkel. „Nincs a listán. Zenekar? Azt mindenki mondja.”",c:[["Juró kiénekli, ki vagytok", 13, "fémtorok"], ["Atis megpendít egy mély hangot", 13, "gyomorrengető basszus"], ["Kihívod Mortal Kombatra", 14]]},
-13:{t:"Végre bent vagytok! A színfalak mögött viszont üres a hangszerállvány. Csak egy gúnyos cetli maradt: „Gratulálok a tíz évhez. Playback Pisti.”",c:[["Átkutatod az öltözőt", 15], ["Megkeresed Pistit", 123]]},
-14:{t:"„FIGHT!” – kiáltja valaki teljes átéléssel a ruhatárból.",foe:["Goro, a kidobó", 8, 9],c:[["FINISH HIM, aztán befelé", 13]]},
-15:{t:"A szakadt kanapé alatt egy teli üveg Unicumot és Pisti belépőjét találod. A pincében bujkál!",pot:1,c:[["Lemész a pincébe", 123]]},
-16:{t:"Playback Pisti egy villogó játékgép előtt vár. „A cuccotokért Mortal Kombat. Vagy dobpárbaj, ha mertek.”",c:[["Kombózol", 18, "Mortal Kombat-kombó"], ["Geris dobpárbajt vállal", 18, "törhetetlen dobverő"], ["Leülsz a géphez, lesz, ami lesz", 17]]},
-17:{t:"Véletlenszerűen és vadul nyomkodod a gombokat. Ez egy elismert stratégia.",luck:[18,19]},
-19:{t:"FLAWLESS VICTORY – sajnos neki. Pisti gúnyosan feláll, és a dobverővel hadonászva nem akarja betartani a szavát.",foe:["Playback Pisti", 8, 9],c:[["Visszaveszed a hangszereket", 18]]},
+1:{t:"A Z!enemi ma ünnepli tizedik születésnapját. A koncert kilenckor kezdődik, most este hat van, a próbateremben pedig valaki az utolsó Unicumot keresi.",c:[["Bepakoltok a buszba", 2], ["Előbb felhívod a klubot", 3]]},
+2:{t:"A zenekari busz köhög egyet, és gyanúsan elhallgat.",luck:[4,5]},
+3:{t:"A szervező suttog: „Jegy elfogyott. De A Király is jön.” Hogy ki az a Király, már nem mondja meg, mert lemerül.",c:[["Indulás a busszal", 2]]},
+4:{t:"A busz elindul! Senki nem meri megkérdezni, mi az a csörömpölés.",c:[["Irány a benzinkút", 101]]},
+5:{t:"Betoljátok. Kétszáz méteren át. Emelkedőn. (−2 életerő)",hp:-2,c:[["Irány a benzinkút", 101]]},
+6:{t:"A benzinkút büféjének specialitása a Szar-Szappan-Szalámi. A név sajnos pontos.",c:[["Veszel egyet, hozzá kapsz egy kupica Unicumot", 7], ["Inkább éhen halsz", 8]]},
+7:{t:"A szalámi habzik, az Unicum viszont ajándék volt. Megéri.",pot:1,c:[["Tovább", 8]]},
+8:{t:"Szakadék szélén álltok, szó szerint: a híd leszakadt.",c:[["Szvob hídnak használja, amije van", 9, "földig érő p*nisz"], ["Kerülő az erdőn át", 10]]},
+9:{t:"Szvob komoly arccal letekeri, átveti a szakadékon, és a busz átgurul rajta. Erről soha többé nem beszéltek. Kivéve minden interjúban.",c:[["Tovább a klubhoz", 201]]},
+10:{t:"Az erdei úton egy vaddisznó áll. A tekintete alapján rosszabb zenekarokat is látott.",foe:["Kritikus vaddisznó", 7, 7],c:[["Tovább a klubhoz", 201]]},
+11:{t:"A bozótban térdig süllyedtek a sárba. (−2 életerő)",hp:-2,c:[["Kimásztok, és irány a klub", 201]]},
+12:{t:"A klub ajtaján négykarú kidobóember áll. „Nincs a listán. Zenekar? Azt mindenki mondja.”",c:[["Juró kiénekli, ki vagytok", 13, "fémtorok"], ["Atis megpendít egy mély hangot", 13, "gyomorrengető basszus"], ["Kihívod Mortal Kombatra", 14]]},
+13:{t:"Bent vagytok! A színfalak mögött viszont üres a hangszerállvány. Egy cetli: „Gratulálok a tíz évhez. Playback Pisti.”",c:[["Átkutatod az öltözőt", 15], ["Megkeresed Pistit", 123]]},
+14:{t:"„FIGHT!” – kiáltja valaki a ruhatárból.",foe:["Goro, a kidobó", 8, 9],c:[["FINISH HIM, aztán befelé", 13]]},
+15:{t:"A kanapé alatt egy üveg Unicumot és Pisti belépőjét találod. A pincében van.",pot:1,c:[["Lemész a pincébe", 123]]},
+16:{t:"Playback Pisti egy játékgép előtt vár. „A cuccotokért Mortal Kombat. Vagy dobpárbaj, ha mertek.”",c:[["Kombózol", 18, "Mortal Kombat-kombó"], ["Geris dobpárbajt vállal", 18, "törhetetlen dobverő"], ["Leülsz a géphez, lesz, ami lesz", 17]]},
+17:{t:"Véletlenszerűen nyomkodod a gombokat. Ez egy elismert technika.",luck:[18,19]},
+19:{t:"FLAWLESS VICTORY, sajnos neki. Pisti feláll, és a dobverővel hadonászva nem akarja betartani a szavát.",foe:["Playback Pisti", 8, 9],c:[["Visszaveszed a hangszereket", 18]]},
 18:{t:"Megvannak a hangszerek! Irány a beállás. Mi baj történhet még?",c:[["Megkeresed a hangtechnikust",218]]},
-21:{t:"Két kilógó drót, egy rágógumi és nulla villamossági szakértelem.",luck:[20,22]},
-22:{t:"A biztosítéktábla füstöl, a tűzoltók udvariasak, a koncert viszont elmarad. A tizedik évfordulót a parkolóban, egy üveg Unicummal ünneplitek. LEMONDVA – de legalább együtt.",end:1},
-20:{t:"Vakító fények! Ötszáz őrjöngő ember üvölti a neveteket. Mivel nyitotok?",c:[["Főnix", 23], ["Szar-Szappan-Szalámi", 24], ["Előbb egy bátorító kör Unicum", 25]]},
-23:{t:"A Főnix olyan erővel szól, hogy még a füstgép is meghatódik. A harmadik percben azonban valaki kihúzza a fő kábelt.",c:[["Megnézed, ki volt", 235]]},
-24:{t:"A közönség lelkesen valódi szalámit dobál a színpadra. Geris szerint ez a siker jele. A következő pillanatban viszont elhallgat a hangfal.",c:[["Megnézed, ki volt", 235]]},
+21:{t:"Két drót, egy rágó, nulla szakértelem.",luck:[20,22]},
+22:{t:"A biztosítéktábla füstöl, a tűzoltók udvariasak, a koncert elmarad. A tizedik évfordulót a parkolóban, egy üveg Unicummal ünneplitek. LEMONDVA – de együtt.",end:1},
+20:{t:"Fény! Ötszáz ember üvölt. Mivel nyitotok?",c:[["Főnix", 23], ["Szar-Szappan-Szalámi", 24], ["Előbb egy bátorító kör Unicum", 25]]},
+23:{t:"A Főnix úgy szól, hogy a füstgép is meghatódik. A harmadik percben valaki kihúzza a kábelt.",c:[["Megnézed, ki volt", 235]]},
+24:{t:"A közönség valódi szalámit dobál a színpadra. Geris szerint ez siker. A következő pillanatban elhallgat a hangfal.",c:[["Megnézed, ki volt", 235]]},
 25:{t:"Egy kör lett. Aztán még egy „a tíz évre”.",luck:[23,28]},
-28:{t:"Juró a lábdobban alszik, Szvob a ruhatárossal vitatkozik. A koncert elmarad, a videó viszont milliós nézettségű lesz a neten. LEMONDVA, DE VIRÁLISAN.",end:1},
+28:{t:"Juró a lábdobban alszik, Szvob a ruhatárossal vitatkozik. A koncert elmarad, a videó viszont milliós nézettségű lesz. LEMONDVA, VIRÁLISAN.",end:1},
 26:{t:"A keverőpultnál egy köntösös öregúr áll: A Király. A szomszéd. Tíz éve hallgatja a próbáitokat a fal túloldaláról.",c:[["Felhívod a színpadra", 29], ["Kombat! Most!", 30]]},
-29:{t:"Kiderül, hogy minden egyes számot kívülről tud! Ő énekli a ráadást, a klub felrobban, és megkapjátok a következő tíz évre a próbatermet. LEGENDÁS KONCERT!",end:1},
-30:{t:"A Király látványos mozdulattal leveti a köntöst.",foe:["A Király", 9, 10],c:[["Mikrofon a kézben, győztesen", 31]]},
-31:{t:"Legyőztétek, de sajnos ő a klub tulajdonosa is. Lekapcsol minden áramot. A közönség a sötétben, erősítés nélkül, veletek énekli végig az egész műsort. Nem így terveztétek, de sokkal jobb lett.",end:1},
-40:{t:"Kék villogó a tükörben! A rendőr lehajol az ablakhoz: „Tudják, miért állítottam meg magukat?” Ekkor a busz hátuljából lassan kigurul egy lábdob.",c:[["Juró elénekli a magyarázatot", 41, "fémtorok"], ["Meghívod a koncertre", 41], ["Padlógáz (amennyi egy ilyen buszban van)", 42]]},
-42:{t:"A busz eléri a félelmetes végsebességét: negyvenet.",luck:[41,43]},
-43:{t:"A rendőr gyalog is könnyedén utolér. Büntetésből le kell tolnotok a buszt az útról. (−2 életerő)",hp:-2,c:[["Bocsánatot kérsz", 41]]},
-41:{t:"Kiderül, hogy a rendőr 2017 óta nagy rajongó, és a csomagtartójában hordja az összes pólótokat. Szirénával kísér tovább. Ekkor tűnik fel: Béci, a roadie nincs sehol.",c:[["Visszamentek érte", 45], ["Felhívod", 46]]},
-45:{t:"Béci egy falusi lagziban ragadt, ahol ő lett a tanú. A dühös örömapa nem engedi el a torta előtt.",foe:["Dühös örömapa", 7, 8],c:[["Elrabolod Bécit", 47]]},
-46:{t:"Béci lihegve suttog: „Itt vagyok a busz tetején. A benzinkút óta. Kérlek, ne lassítsatok hirtelen.”",c:[["Leszeded", 47]]},
+29:{t:"Kiderül, hogy minden számot kívülről tud. Ő énekli a ráadást, a klub felrobban, és megkapjátok a következő tíz évre a próbatermet. LEGENDÁS KONCERT!",end:1},
+30:{t:"A Király leveti a köntöst.",foe:["A Király", 9, 10],c:[["Mikrofon a kézben, győztesen", 31]]},
+31:{t:"Legyőztétek, de ő a klub tulajdonosa is. Lekapcsol mindent. A közönség a sötétben, erősítés nélkül, veletek énekli végig az egész műsort. Nem így terveztétek, de jobb lett.",end:1},
+40:{t:"Kék villogó. A rendőr lehajol az ablakhoz: „Tudják, miért állítottam meg magukat?” A busz hátuljából lassan kigurul egy lábdob.",c:[["Juró elénekli a magyarázatot", 41, "fémtorok"], ["Meghívod a koncertre", 41], ["Padlógáz (amennyi egy ilyen buszban van)", 42]]},
+42:{t:"A busz eléri a végsebességét: negyvenet.",luck:[41,43]},
+43:{t:"A rendőr gyalog is utolér. Büntetésből le kell tolnotok a buszt az útról. (−2 életerő)",hp:-2,c:[["Bocsánatot kérsz", 41]]},
+41:{t:"Kiderül, hogy a rendőr 2017 óta rajongó, és a csomagtartójában hordja az összes pólótokat. Szirénával kísér tovább. Ekkor tűnik fel: Béci, a roadie nincs sehol.",c:[["Visszamentek érte", 45], ["Felhívod", 46]]},
+45:{t:"Béci egy falusi lagziban ragadt, ahol ő lett a tanú. Az örömapa nem engedi el torta előtt.",foe:["Dühös örömapa", 7, 8],c:[["Elrabolod Bécit", 47]]},
+46:{t:"Béci suttog: „Itt vagyok a busz tetején. A benzinkút óta. Ne lassítsatok hirtelen.”",c:[["Leszeded", 47]]},
 47:{t:"Béci hálából előhúz a zoknijából egy lapos üveg Unicumot. Senki nem kérdez semmit.",pot:1,c:[["Irány a klub", 112]]},
-50:{t:"Süket Feri, a hangtechnikus, harminc éve ugyanazt mondja: „Nálam minden jól szól.” A kontrollládából eközben csak éles sípolás jön.",c:[["Atis megmutatja, mi a mély", 51, "gyomorrengető basszus"], ["Geris addig üti a pergőt, míg meghallja", 51, "törhetetlen dobverő"], ["Üvöltve magyarázol", 52]]},
-52:{t:"Feri értően bólogat, és érdeklődve tekergeti a teljesen rossz gombot.",luck:[51,53]},
-53:{t:"A hangfal az arcodba gerjed! Három percig minden szót kétszer hallasz. (−3 életerő)",hp:-3,c:[["Feladod, jó lesz így", 51]]},
-51:{t:"A beállás kész. A setlista viszont egy kecske szájában van. Miért van egy kecske a backstage-ben? A szervező szerint „hangulatelem”.",c:[["Visszaszerzed a lapot", 54], ["Megírod újra fejből", 55]]},
-54:{t:"A kecske makacsul leszegi a fejét. Ő ezt a setlistát már a magáénak érzi.",foe:["Setlista-kecske", 7, 6],c:[["Kiveszed a nyálas lapot", 56]]},
+50:{t:"Süket Feri, a hangtechnikus, harminc éve ugyanazt mondja: „Nálam minden jól szól.” A kontrollládából csak sípolás jön.",c:[["Atis megmutatja, mi a mély", 51, "gyomorrengető basszus"], ["Geris addig üti a pergőt, míg meghallja", 51, "törhetetlen dobverő"], ["Üvöltve magyarázol", 52]]},
+52:{t:"Feri bólogat, és érdeklődve tekergeti a rossz gombot.",luck:[51,53]},
+53:{t:"A hangfal az arcodba gerjed. Három percig minden szót kétszer hallasz. (−3 életerő)",hp:-3,c:[["Feladod, jó lesz így", 51]]},
+51:{t:"A beállás kész. A setlista viszont egy kecske szájában van. Miért van kecske a backstage-ben? A szervező szerint „hangulatelem”.",c:[["Visszaszerzed a lapot", 54], ["Megírod újra fejből", 55]]},
+54:{t:"A kecske leszegi a fejét. Ő ezt a setlistát már a magáénak érzi.",foe:["Setlista-kecske", 7, 6],c:[["Kiveszed a nyálas lapot", 56]]},
 55:{t:"Öt ember, öt különböző sorrend. Abban egyeztek meg, hogy a Szar-Szappan-Szalámi legyen valahol, a Főnix pedig máshol.",c:[["Elég jó lesz", 56]]},
 56:{t:"Playback Pisti visszajön, sírós szemmel: „Lehetnénk az előzenekar? Anyám is itt van.”",c:[["Jó, de élőben játsszatok", 57], ["Ajtót mutatsz neki", 58]]},
 57:{t:"Pisti először játszik élőben. Borzalmas. A közönség utána bármit imádni fog, ami nem ő. Hálából hoz egy kör Unicumot.",pot:1,c:[["Jöttök ti", 59]]},
-58:{t:"A Mágnesek nagydarab basszusosa szerint ezt még megbeszélitek odakint.",foe:["Mágnes Béla", 8, 8],c:[["Megbeszélve", 59]]},
-59:{t:"Már indulnátok a színpadra, amikor teljes sötétség lesz. Áramszünet! Valaki sikít, valaki nevet, a kecske elégedett.",c:[["Szvob hosszabbítónak ajánlja magát", 20, "földig érő p*nisz"], ["Atis basszusa visszarázza a biztosítékot", 20, "gyomorrengető basszus"], ["Megbütykölöd a biztosítéktáblát", 21]]},
-61:{t:"A második versszaknál a közönség kettéválik, és halálfalat készít elő. A biztonsági őr már hazament.",c:[["Szvob lasszóval terel", 62, "földig érő p*nisz"], ["Elkiáltod: FINISH HIM, és mindenki megáll", 62, "Mortal Kombat-kombó"], ["Beugrasz a tömegbe", 63]]},
-63:{t:"Bátran elrugaszkodsz. A tömeg elgondolkodik, hogy elkapjon-e.",luck:[62,64]},
+58:{t:"A Mágnesek nagydarab basszusosa szerint ezt még megbeszélitek.",foe:["Mágnes Béla", 8, 8],c:[["Megbeszélve", 59]]},
+59:{t:"Már indulnátok a színpadra, amikor sötét lesz. Teljes áramszünet. Valaki sikít, valaki nevet, a kecske elégedett.",c:[["Szvob hosszabbítónak ajánlja magát", 20, "földig érő p*nisz"], ["Atis basszusa visszarázza a biztosítékot", 20, "gyomorrengető basszus"], ["Megbütykölöd a biztosítéktáblát", 21]]},
+61:{t:"A második versszaknál a közönség kettéválik, és halálfalat készít elő. A biztonsági őr hazament.",c:[["Szvob lasszóval terel", 62, "földig érő p*nisz"], ["Elkiáltod: FINISH HIM, és mindenki megáll", 62, "Mortal Kombat-kombó"], ["Beugrasz a tömegbe", 63]]},
+63:{t:"Elrugaszkodsz. A tömeg elgondolkodik, hogy elkapjon-e.",luck:[62,64]},
 64:{t:"Nem kaptak el. (−3 életerő)",hp:-3,c:[["Visszamászol", 62]]},
-62:{t:"Egy srác felmászik, és megkéri a barátnője kezét. A lány nevetve azt mondja: „Csak ha a zenekar énekel hozzá.”",c:[["Juró lírába kezd", 65, "fémtorok"], ["Közös vokál, lesz, ami lesz", 65]]},
+62:{t:"Egy srác felmászik, és megkéri a barátnője kezét. A lány azt mondja: „Csak ha a zenekar énekel hozzá.”",c:[["Juró lírába kezd", 65, "fémtorok"], ["Közös vokál, lesz, ami lesz", 65]]},
 65:{t:"Igent mond! Jöhet a Szakadék szélén. A refrénnél a színpad eleje megroppan, és szó szerint a szélén álltok.",c:[["Geris dobverővel kiékeli a deszkát", 66, "törhetetlen dobverő"], ["Atis egy mély hanggal visszarázza", 66, "gyomorrengető basszus"], ["Hátrébb léptek, és játszotok tovább", 67]]},
 66:{t:"A színpad tart. Valaki a tömegből felnyújt egy egész üveg Unicumot elismerésül.",pot:1,c:[["A nagy pillanatban elhallgat minden", 134]]},
 67:{t:"Fél dobszerkó eltűnik a lyukban. Geris nélküle is folytatja, de a zúzódások fájnak. (−2 életerő)",hp:-2,c:[["Ekkor elhallgat minden", 134]]},
 101:{t:"A busz rádiója beragadt: egyetlen mulatós szám szól, végtelenítve.",c:[["Kitéped a rádiót", 102], ["Megtanuljátok a refrént", 103]]},
 102:{t:"A rádió kijött, vele a műszerfal fele is.",c:[["Tovább", 104]]},
-103:{t:"Húsz perc múlva már mindenki ezt énekli. Erről egymás között sem beszéltek.",c:[["Tovább", 104]]},
+103:{t:"Húsz perc múlva mindenki énekli. Erről egymás között sem beszéltek.",c:[["Tovább", 104]]},
 104:{t:"A GPS magabiztosan egy libafarmra vezet.",c:[["Útbaigazítást kérsz", 105], ["Megbízol a GPS-ben", 106]]},
-105:{t:"A gazdasszony csak akkor segít, ha legyőzöd a falka dühös vezérét.",foe:["Dühös gúnár",6,6],c:[["Mehet tovább", 107]]},
+105:{t:"A gazdasszony csak akkor segít, ha legyőzöd a falka vezérét.",foe:["Dühös gúnár",7,6],c:[["Mehet tovább", 107]]},
 106:{t:"A GPS a trágyadombig magabiztos marad. A busz elakad.",luck:[108,109]},
 108:{t:"Kicsúsztok, mint a profik.",c:[["Tovább", 107]]},
 109:{t:"Mindenki tol, egy valaki elesik. Te. (−2 életerő)",hp:-2,c:[["Tovább", 107]]},
@@ -532,7 +529,7 @@ const Z={
 113:{t:"A nyugdíjasklub az első sorban pogózik.",c:[["Ráadás gyanánt ballada", 115, "fémtorok"], ["Gyorsan lelépsz", 116]]},
 115:{t:"Rozi néni sír, és ad egy üveg házi Unicum-utánzatot.",pot:1,c:[["Tovább", 117]]},
 116:{t:"A polgármester megsértődik, és utánatok küldi a tűzoltózenekart.",c:[["Megállsz szembenézni", 118]]},
-118:{t:"A tubás kihívóan fúj egyet.",foe:["Harcias tubás",7,7],c:[["Hangpárbaj után tovább", 117]]},
+118:{t:"A tubás kihívóan fúj egyet.",foe:["Harcias tubás",8,7],c:[["Hangpárbaj után tovább", 117]]},
 114:{t:"A temető mellett a motor leáll, a köd leszáll, valaki pedig a ritmust kopogja.",c:[["Utánanézel", 119], ["Behunyt szemmel tolsz", 120]]},
 119:{t:"A sírásó az. Régi dobos, és tanácsot ad: „Sose bízz a playbackben.”",c:[["Köszönöd", 117]]},
 120:{t:"Vakon egyenesen az árokba toljátok. (−2 életerő)",hp:-2,c:[["Kimásztok", 117]]},
@@ -540,9 +537,9 @@ const Z={
 121:{t:"A verseny döntetlen: mindkét jármű lerobban. Átszálltok hozzájuk.",c:[["Tovább", 122]]},
 122:{t:"A rajongók elárulják: valaki a klubnál a ti nevetekben ingyenjegyet osztogat.",c:[["Nosza, a klubhoz", 12]]},
 123:{t:"A folyosón a rider listát találod. Unicum helyett kamillateát készítettek be.",c:[["Reklamálsz", 124], ["Megkóstolod", 125]]},
-124:{t:"A catering-főnök kakaskodik: „Nálam a művész teát iszik.”",foe:["Catering Kálmán",7,6],c:[["Intézve", 126]]},
+124:{t:"A catering-főnök kakaskodik: „Nálam a művész teát iszik.”",foe:["Catering Kálmán",8,6],c:[["Intézve", 126]]},
 125:{t:"Megnyugszol. Ez annyira szokatlan, hogy a többiek megijednek.",c:[["Összeszeded magad", 126]]},
-126:{t:"A merch-pultnál hamis pólók sorakoznak: „Z!enema – 10 év”.",c:[["Lefoglalod az árust", 127], ["Kidoboltatod a figyelmeztetést", 128, "törhetetlen dobverő"]]},
+126:{t:"A merch-pultnál hamis pólók: „Z!enema – 10 év”.",c:[["Lefoglalod az árust", 127], ["Kidoboltatod a figyelmeztetést", 128, "törhetetlen dobverő"]]},
 127:{t:"Az árus elfut a kasszával.",luck:[129,130]},
 128:{t:"Akkora pergést kap, hogy magától átadja a bevételt.",c:[["Tovább", 129]]},
 129:{t:"Megvan a pénz, a csaló pedig bevallja: Pisti a főnöke.",c:[["Tovább", 131]]},
@@ -580,7 +577,7 @@ const Z={
 216:{t:"A bika megöklel. (−2 életerő)",hp:-2,c:[["Menekülés", 215]]},
 215:{t:"Szvob észreveszi, hogy a gitárja a kocsmában maradt.",c:[["Visszamentek", 217], ["Kölcsönkértek egyet útközben", 40]]},
 217:{t:"A papagáj őrzi. Cserébe megtanítjátok neki a refrént.",c:[["Irány tovább", 40]]},
-218:{t:"A hangtechnikus előtt még a világosító is jelentkezik: Vak Vili.",c:[["Megbeszéled a fényeket", 219], ["Rábízod", 220]]},
+218:{t:"A hangtechnikus előtt még a fénytechnikus is jelentkezik: Vak Vili.",c:[["Megbeszéled a fényeket", 219], ["Rábízod", 220]]},
 219:{t:"Vili mindent felír egy sörös alátétre, majd ráteszi a sörét.",c:[["Tovább", 221]]},
 220:{t:"Az első próbánál a stroboszkóp telibe talál. (−1 életerő)",hp:-1,c:[["Tovább", 221]]},
 221:{t:"Az öltözőben egy újságíró vár: „Igaz, hogy feloszlotok?”",c:[["Komolyan válaszolsz", 222], ["Kitalálsz valami vadat", 223]]},
@@ -619,15 +616,75 @@ krisz:["🎸 Krisz (gitár)","Mortal Kombat-kombó. +2 ügyesség",2,0,0,"Mortal
 szvob:["🎸 Szvob (gitár)","Földig érő p*nisz: híd, kábel, bármi. +4 életerő",0,4,0,"földig érő p*nisz"],
 atis:["🎸 Atis (basszusgitár)","Gyomorrengető basszus. +2 életerő, +1 Unicum",0,2,0,"gyomorrengető basszus"],
 geris:["🥁 Geris (dob)","Törhetetlen dobverő. +1 ügyesség, +2 életerő",1,2,0,"törhetetlen dobverő"]};
+const FBN={
+1:{t:"Oscar-éjszaka. A Filmbarátok Podcast eddig minden tippversenyt elbukott a TuneUP ellen. Idén nem lehet. Csakhogy a kitöltött tippszelvény eltűnt a stúdióból.",c:[["Átkutatod a stúdiót", 2], ["Rögtön a TuneUP-ra gyanakszol", 3]]},
+2:{t:"A keverőpult alatt egy DVD lapul: Végső harcosok. Ilyen film nincs.",c:[["Beteszed a lejátszóba", 4], ["Zsebre vágod, és indulsz", 5]]},
+3:{t:"Telefonon a TuneUP ártatlanul kuncog, és leteszi.",c:[["Elindulsz hozzájuk", 5]]},
+4:{t:"A képernyőn csak ennyi: „Tony Jay-jel a főszerepben”. Aztán elmegy a kép.",c:[["Ezt még kinyomozzuk", 5]]},
+5:{t:"A lépcsőházban valaki popcornt szórt el nyomnak.",c:[["Követed a nyomot", 6], ["Lifttel mész", 7]]},
+6:{t:"A nyom egy mozi hátsó ajtajához visz.",c:[["Belépsz", 10]]},
+7:{t:"A lift két emelet között megáll. Kocka alakú, és ez senkit nem nyugtat meg.",c:[["Felismered a csapdát", 8, "Kocka-radar"], ["Nyomkodod a gombokat", 9]]},
+8:{t:"FreddyD szerint ilyen rossz ötletet már látott filmen. A vészkijárat tényleg ott van.",c:[["Kimászol", 10]]},
+9:{t:"Egy gomb sem jó.",luck:[8,11]},
+11:{t:"A lift zöttyen egyet, és beütöd a fejed. (−2 popcornnyi életerő)",hp:-2,c:[["Kimászol", 10]]},
+10:{t:"A mozi büféjében egy öreg jegyszedő ül. „Károly vagyok” – mondaná, de elalszik.",c:[["Betakarod", 12], ["Elveszel egy vödör popcornt", 13]]},
+12:{t:"Álmában motyogja: „A harmadik sor, a hetes szék.”",c:[["Megjegyzed", 14]]},
+13:{t:"A popcorn tegnapi, de táplál.",pot:1,c:[["Tovább", 14]]},
+14:{t:"Az egyes teremben maraton fut: Szeress ha mersz. Mindenki szenved.",c:[["Végigülöd fél szemmel", 15], ["Kitalálsz egy szóviccet, és kimenekülsz", 16, "szóvicc-arzenál"], ["A másik folyosón mész", 17]]},
+15:{t:"Negyven perc múlva már te is mersz. Mármint elmenni. (−2 életerő)",hp:-2,c:[["Tovább", 18]]},
+16:{t:"A szóvicc annyira fáj, hogy a vetítő is leáll. Mindenki hálás.",c:[["Tovább", 18]]},
+17:{t:"A folyosón egy óriási bonbonosdobozt kínál valaki: „Mersz?”",foe:["Kihívó Kálmán",7,7],c:[["Elintézed", 18]]},
+18:{t:"A kettes terem ajtaja mögül erdei hörgés és nagyon olcsó jelmez zizegése hallatszik.",c:[["Benyitsz", 19], ["Megkerülöd a vetítőfülkén át", 20]]},
+19:{t:"Suburban Sasquatch lép le a vászonról, látható cipzárral.",foe:["Kertvárosi Sasquatch",7,8],c:[["Legyőzöd", 21]]},
+20:{t:"A vetítőfülkében a tekercsek dominóként dőlnek.",luck:[21,22]},
+22:{t:"Egy filmtekercs a lábadra esik. (−1 életerő)",hp:-1,c:[["Sántítva tovább", 21]]},
+21:{t:"A parkolóban holland kisbusz bőg, körülötte New Kids Turbo-rajongók tréningben.",c:[["Elmondod, mit gondolsz a filmről", 23], ["Átlopakodsz mögöttük", 24]]},
+23:{t:"Rosszul fogadják.",foe:["Tréninges fővezér",8,7],c:[["Megvéded magad", 25]]},
+24:{t:"Halkan, lehajolva. Majdnem sikerül.",luck:[25,26]},
+26:{t:"Észrevesznek, és megdobálnak sörösdobozzal. (−2 életerő)",hp:-2,c:[["Futás", 25]]},
+25:{t:"Egy antikváriumban az eladó csak filmkvízért ad útbaigazítást: „Hány Marvel-filmet láttál?”",c:[["Az összeset", 27, "Marvel-lexikon"], ["Blöffölsz", 28], ["Sorter a Space Jamről kezd beszélni", 29, "Space Jam-mez"]]},
+27:{t:"Gergő időrendben is felsorolja. Az eladó sír, és ad egy térképet.",c:[["Tovább", 30]]},
+28:{t:"Rákérdez a stáblista utáni jelenetre. Lebuktál. (−1 életerő)",hp:-1,c:[["Tovább", 30]]},
+29:{t:"Húsz perc múlva az eladó könyörög, hogy menjetek, és ad egy zsák popcornt.",pot:1,c:[["Tovább", 30]]},
+30:{t:"A TuneUP főhadiszállása előtt két út: a főbejárat, vagy a szellőző.",c:[["Csengetsz", 31], ["Bemászol a szellőzőn", 32]]},
+31:{t:"A portás szerint csak meghívóval.",c:[["Meglengeted a Végső harcosok DVD-t", 33], ["Átverekszed magad", 34]]},
+34:{t:"A portás régi karatefilmeken nőtt fel.",foe:["Portás Pityu",8,8],c:[["Legyűröd", 33]]},
+32:{t:"A szellőző szűk és poros.",luck:[33,35]},
+35:{t:"Beszakad alattad, egyenesen a büféasztalra. (−2 életerő)",hp:-2,c:[["Lekapod magadról a szendvicset", 33]]},
+33:{t:"Bent a TuneUP az „Oscarjós 3000”-rel tippel. A szelvényetek a gép alatt hever.",c:[["Kihúzod a gépet", 36], ["Kikapod a szelvényt", 37]]},
+36:{t:"A gép sértődötten felbúg, és karokat növeszt.",foe:["Oscarjós 3000",9,9],c:[["Szétszereled", 38]]},
+37:{t:"A gép ránt egyet a szelvényen.",luck:[38,36]},
+38:{t:"Megvan a szelvény! De az utolsó kategória üres, és két perc múlva kezdődik a díjátadó.",c:[["A kedvenceteket írjátok be", 39], ["A papírformát írjátok be", 40], ["Megkeresed Károlyt a hetes széknél", 41]]},
+39:{t:"Szívvel tippeltetek. A közvetítés elindul, a pontok fej fej mellett.",c:[["Izgulsz", 42]]},
+40:{t:"Ésszel tippeltetek. A közvetítés elindul, fej fej mellett.",c:[["Izgulsz", 43]]},
+41:{t:"A harmadik sor hetes széke alatt egy boríték: Károly harminc éve egyszer sem tévedett.",c:[["Beírod, amit talál", 44]]},
+42:{t:"Az utolsó boríték nyílik.",luck:[45,46]},
+43:{t:"Az utolsó boríték nyílik.",luck:[46,47]},
+44:{t:"Károly tippje: valami, amire senki sem gondolt.",c:[["Visszatartod a levegőt", 48]]},
+45:{t:"BEJÖTT! Először a történelemben megveritek a TuneUP-ot. Az adás öt órás lesz, és egy percet sem vágtok ki.",end:1},
+46:{t:"Egyetlen ponttal kikaptok. Mint mindig. A hallgatók megnyugszanak: a világ rendje helyreállt.",end:1},
+47:{t:"Az áramszünet elviszi a közvetítést, az adás elmarad. Gyertyafénynél a Kockáról vitatkoztok hajnalig.",end:1},
+48:{t:"Károlynak igaza lett. Győzelem! Ekkor csörög a telefon: a TuneUP visszavágót kér, mozifilm formájában.",c:[["Meghallgatod a címet", 49]]},
+49:{t:"„Végső harcosok 2.” Az első rész még mindig nem létezik.",c:[["Elvállalod", 50], ["Lecsapod a telefont", 45]]},
+50:{t:"Megnyílik a díszbemutató, a vásznon Tony Jay neve, és senki nem érti, hogyan. Ti lettetek a legenda. TITKOS BEFEJEZÉS.",end:1}
+};
+const FBH={freddy:["🎬 FreddyD","Kocka-radar: utálja a Kockát, messziről kiszagolja. +1 ügyesség, +2 életerő",1,2,0,"Kocka-radar"],
+sheep:["🐑 BlackSheep","Szóvicc-arzenál: fegyverként is bevethető. +2 szerencse",0,0,2,"szóvicc-arzenál"],
+sorter:["🏀 Sorter","Space Jam-mez: feltölti erővel. +4 életerő",0,4,0,"Space Jam-mez"],
+gergo:["🦸 Gergő","Marvel-lexikon: az összeset látta. +2 ügyesség",2,0,0,"Marvel-lexikon"]};
+const KAROLY=["🗝️ Károly","A titkos karakter. +2 ügyesség, +2 szerencse, minden tudás nála van",2,2,2,"Marvel-lexikon"];
 const STORIES={
+ f:{flee:{19:20,23:24},title:"Filmbarátok: Az Oscar-éj",nodes:FBN,cat:"vicces",art:"cinema",hard:2,thief:"",text:"Rajongói paródia: eltűnt tippszelvény, TuneUP és egy nem létező film.",
+  get heroes(){return troph().some(t=>t.startsWith("f:end"))?{...FBH,karoly:KAROLY}:FBH},scene:n=>n>=21&&n<=26?"tower":"cinema"},
  z:{flee:{10:11,54:55,105:104,124:125},title:"Z!enemi: 10 év, egy este",nodes:Z,cat:"vicces",art:"stage",hard:2,thief:"",heroes:BAND,text:"Jubileumi koncert, eltűnt hangszerek és egy titokzatos Király.",
-    intro:"Tíz év. Számtalan próbatermi este, elszakadt húrok, kétes minőségű benzinkúti szendvicsek és legendás koncertek. Ma este elérkezett a nagy jubileum: a Z!enemi tizedik születésnapi bulija! De ahogy az már lenni szokott, semmi sem megy simán. Három óra van a kezdésig, a busz gyanúsan köhög, a hangszerek veszélyben vannak, és egy titokzatos Király figyeli minden lépéseteket. Szedjétek össze a bandát, és csináljátok meg életetek koncertjét!",
     scene:n=>n>=101&&n<112?"tower":n>=112&&n<123?"forest":n>=2&&n<8?"tower":(n>=8&&n<12)||(n>=40&&n<48)||(n>=201&&n<=217)?"forest":"stage"},
  b:{flee:{5:4,8:9,34:33,115:113,145:142},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
-    intro:"Sóvár békés bányavárosa évszázadok óta él a mélyben szunnyadó Hamusárkány árnyékában. A lény forrósága eddig távol tartotta a fagyos sóátkot – ám három napja minden megváltozott. Vendel, a város csillagásza ellopta a sárkány egyetlen tojását, és eltűnt vele a bánya legsötétebb tárnáiban. A kutak vize forr, a föld remeg. Te vagy az egyetlen, aki elég bátor ahhoz, hogy leereszkedjen a mélybe, visszaszerezze a tojást, és megmentse Sóvárt a pusztulástól.",
     scene:n=>n<3||(n>=27&&n<=32)||(n>=101&&n<113)||(n>=137&&n<149)||(n>=441&&n<=460)||(n>=601&&n<=625)||(n>=651&&n<=675)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
+const INTRO={"b": "Vándor vagy, aki csak egy éjszakára akart megpihenni Sóvárban. Hajnalban azonban kongani kezdtek a harangok: a kutakból forró gőz tört fel, a föld pedig úgy remegett, mintha valami óriás forgolódna álmában. A bíró kihirdette, hogy segítséget keres. A sóváriak egymásra néztek, aztán mind rád.", "z": "Tíz év. Ennyi telt el azóta, hogy a Z!enemi először lépett színpadra, és ma este mindezt meg kellene ünnepelni. A közönség már gyülekezik, a sör hideg, a hangulat forró lenne – csakhogy a hangszerek eltűntek, és egyre többen emlegetnek egy titokzatos Királyt. A kezdésig alig maradt idő.", "f": "Az Oscar-gála éjszakája a Filmbarátok Podcast legszentebb és legfájdalmasabb ünnepe. Évről évre reménykedve ülnek a mikrofonok elé, és évről évre a TuneUP nevet a végén. Idén minden tipp a helyén volt, a győzelem karnyújtásnyira látszott. Aztán valaki a stúdió asztalára nézett, és megfagyott benne a vér."};
+const TIER={1:["gyenge",-2,-2],2:["átlagos",0,0],3:["erős",1,2],4:["főellenfél",1,5]};
+function mkFoe([name,sk,hp]){const d=/sárkány|^sófaló|vendel|király|goro/i.test(name)?4:/őr|gólem|lovag|rák|ökör|másod|ivadék/i.test(name)?3:/kölyök|disznó|szörnyike|egerek|denevér|bőregér|mosómedve|béka|angolna|macska|kesztyű/i.test(name)?1:2,[,a,b]=TIER[d];return{name,sk:sk+a,hp:hp+b,d}}
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=B;
 const KEY="harang1",$=i=>document.getElementById(i),d=()=>1+Math.floor(Math.random()*6);
 let S,pending=null,busy=false,talk=false,said={};
@@ -641,60 +698,31 @@ let shaken=null,wanted=false;
 function cube(n,r){const P=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]],A=["","rotateY(90deg)","rotateX(90deg)","rotateX(-90deg)","rotateY(-90deg)","rotateY(180deg)"],T=["","rotateY(-90deg)","rotateX(-90deg)","rotateX(90deg)","rotateY(90deg)","rotateY(180deg)"];
 const faces=P.map((p,k)=>`<span class="face" style="transform:${A[k]} translateZ(40px)">${p.map(c=>`<i style="grid-area:${(c/3|0)+1}/${c%3+1}"></i>`).join("")}</span>`).join("");
 return `<span class="tilt"><span class="cube${r?" spin":""}" style="display:block;transform:${r?"":T[n-1]}">${faces}</span></span>`}
-function showDiceResult(msg, onReroll, onClose){
-  const e=$("dice");
-  e.hidden=false;
-  const old=e.querySelector(".res-box"); if(old) old.remove();
-  const box=document.createElement("div");
-  box.className="res-box";
-  box.innerHTML=`<div>${msg}</div>`;
-  if(onReroll){
-    const rb=document.createElement("button");
-    rb.textContent="🎲 Újradobás";
-    rb.onclick=()=>{e.hidden=true;busy=false;onReroll()};
-    box.append(rb);
-  }
-  const cb=document.createElement("button");
-  cb.textContent="Tovább";
-  cb.onclick=()=>{e.hidden=true;busy=false;if(onClose)onClose()};
-  box.append(cb);
-  e.append(box);
-}
-function anim(rows,done,keepOpen){busy=true;const e=$("dice");e.hidden=false;let spin=0,stop=0,over=false;
+function anim(rows,done){busy=true;const e=$("dice");e.hidden=false;let spin=0,stop=0,over=false;
 const show=(r,msg)=>e.innerHTML=rows.map(([name,v])=>`<small>${name}</small><div>${v.map(n=>cube(n,r)).join("")}</div>`).join("")+`<small>${msg||""}</small>`;
 const roll=()=>{if(!spin){spin=1;show(true)}};
-const finish=()=>{if(over)return;over=true;shaken=null;e.onclick=null;clearInterval(spin);clearTimeout(stop);rows.forEach(([,v])=>v.forEach((_,i)=>v[i]=d()));show(false);navigator.vibrate&&navigator.vibrate(60);setTimeout(()=>{if(!keepOpen){e.hidden=true;busy=false}done()},800)};
-if(wanted){show(false,got?"Rázd a telefont! A kockák akkor állnak meg, amikor abbahagyod. (Koppintással is dobhatsz.)":"Rázd a telefont! Ha nem történik semmi, az oldal nem kap mozgásadatot: koppints a dobáshoz.");e.querySelectorAll(".cube").forEach(c=>c.classList.add("idle"));shaken=()=>{roll();clearTimeout(stop);stop=setTimeout(finish,600)};e.onclick=()=>{e.onclick=null;roll();stop=setTimeout(finish,900)}}else{roll();stop=setTimeout(finish,800)}}
+const finish=()=>{if(over)return;over=true;shaken=null;e.onclick=null;clearInterval(spin);clearTimeout(stop);rows.forEach(([,v])=>v.forEach((_,i)=>v[i]=d()));show(false);navigator.vibrate&&navigator.vibrate(60);setTimeout(()=>{e.hidden=true;busy=false;done()},1300)};
+if(wanted){show(false,got?"Rázd a telefont! A kockák akkor állnak meg, amikor abbahagyod. (Koppintással is dobhatsz.)":"Rázd a telefont! Ha nem történik semmi, az oldal nem kap mozgásadatot: koppints a dobáshoz.");e.querySelectorAll(".cube").forEach(c=>c.classList.add("idle"));shaken=()=>{roll();clearTimeout(stop);stop=setTimeout(finish,600)};e.onclick=()=>{e.onclick=null;roll();stop=setTimeout(finish,900)}}else{roll();stop=setTimeout(finish,900)}}
 function fresh(){const sk=d()+6,hp=d()+d()+12,lk=d()+6;return{at:0,sk,hp,max:hp,lk,pot:1,inv:[],foe:null,log:""}}
-function go(n,msg){const x=N[n];S.at=n;S.log=msg||"";S.hp+=x.hp||0;S.sk+=x.sk||0;S.pot+=x.pot||0;if(x.item)S.inv.push(x.item);S.foe=x.foe?{name:x.foe[0],sk:x.foe[1],hp:x.foe[2]}:null;draw();scrollTo(0,0)}
+function go(n,msg){const x=N[n];S.at=n;S.log=msg||"";S.hp+=x.hp||0;S.sk+=x.sk||0;S.pot+=x.pot||0;if(x.item)S.inv.push(x.item);S.foe=x.foe?mkFoe(x.foe):null;draw();scrollTo(0,0)}
 function btn(label,fn){const b=document.createElement("button");b.textContent=label;b.onclick=fn;$("page").append(b);return b}
 function restart(){said={};const st=S.story;S=fresh();S.story=st;draw()}
-function fight(){if(busy)return;const r=[d(),d()],q=[d(),d()];const prevHp=S.hp,prevFoeHp=S.foe.hp;
-anim([["Te",r],[S.foe.name,q]],()=>{
-  const resMsg = hit(r[0]+r[1],q[0]+q[1]);
-  showDiceResult(resMsg, ()=>{S.hp=prevHp;if(S.foe)S.foe.hp=prevFoeHp;else S.foe={name:N[S.at].foe[0],sk:N[S.at].foe[1],hp:prevFoeHp};fight()}, ()=>draw());
-},true)}
+function fight(){if(busy)return;const r=[d(),d()],q=[d(),d()];anim([["Te",r],[S.foe.name,q]],()=>hit(r[0]+r[1],q[0]+q[1]))}
 function hit(x,y){const f=S.foe,a=x+S.sk,b=y+f.sk;
-let r=`Te: <b>${a}</b>, ${f.name}: <b>${b}</b>.<br>`;
-if(a>b){f.hp-=2;r+=`Eltaláltad! (−2 életerő az ellenfélnek)`}else if(b>a){S.hp-=2;r+=`Megsebzett! (−2 életerő neked)`}else r+=`Döntetlen! Kivédtétek egymás csapását.`;
-if(f.hp<=0){r+=`<br><b>Legyőzted: ${f.name}!</b>`;S.foe=null}
-S.log=r.replace(/<[^>]+>/g," ");return r}
-function luck(){if(busy)return;const v=[d(),d()];const prevLk=S.lk;
-anim([["Szerencsepróba",v]],()=>{
-  const r=v[0]+v[1],ok=r<=S.lk;S.lk--;
-  const msg=`Szerencsepróba: <b>${r}</b> (szerencséd: ${prevLk}).<br>`+(ok?"<b>Szerencséd volt!</b>":"<b>Nincs szerencséd!</b>");
-  showDiceResult(msg, ()=>{S.lk=prevLk;luck()}, ()=>go(N[S.at].luck[ok?0:1],`Szerencsepróba: ${r}. `+(ok?"Szerencséd volt!":"Nincs szerencséd.")));
-},true)}
+let r=`Te: ${a}, ellenfél: ${b}. `;
+if(a>b){f.hp-=2;r+="Eltaláltad! (−2)"}else if(b>a){const k=Math.min(f.d||2,3);S.hp-=k;r+=`Megsebzett! (−${k} életerő)`}else r+="Kivédtétek egymást.";
+if(f.hp<=0){r+=` Legyőzted: ${f.name}.`;S.foe=null}S.log=r;draw()}
+function luck(){if(busy)return;const v=[d(),d()];anim([["Szerencsepróba",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;go(N[S.at].luck[ok?0:1],`Szerencsepróba: ${r}. `+(ok?"Szerencséd volt!":"Nincs szerencséd."))})}
 function draw(){
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 N=BOOKS[S.story||"b"][1];const p=$("page"),s=$("sheet");p.innerHTML="";s.innerHTML="";pending=null;s.hidden=!S.at;
-if(!S.at){const st=STORIES[S.story||"b"];p.innerHTML=`<h1>${st.title}</h1><div class="intro-box">${st.intro||""}</div><p>A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p,.intro-box")].map(x=>x.textContent).join(" "));return}
+if(!S.at){p.innerHTML=`<h1>${BOOKS[S.story||"b"][0]}</h1><p><i>${INTRO[S.story||"b"]}</i></p><p>Kaland, játék, kockázat: te vagy a hős. A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p")].map(x=>x.textContent).join(" "));return}
 s.innerHTML=`<span>Ügyesség <b>${S.sk}</b></span><span>Életerő <b>${Math.max(0,S.hp)}/${S.max}</b></span><span>Szerencse <b>${S.lk}</b></span><span>Tárgyak: ${S.inv.join(", ")||"nincs"}</span>`;
 if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end){const b=document.createElement("button");b.textContent=`Gyógyital (${S.pot})`;b.onclick=()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw()};s.append(b)}
 const x=N[S.at],dead=S.hp<=0;
 p.innerHTML=`<h2>${S.at}</h2><p>${x.t}</p><p id="log">${S.log}</p>`;
 if(dead){p.insertAdjacentHTML("beforeend","<p><b>Elfogyott az életerőd. A kalandod itt véget ért.</b></p>");btn("Új kalandot kezdek",restart)}
-else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name}: ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
+else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name} (${TIER[S.foe.d||2][0]}): ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
 else if(x.luck){btn("Próbára teszem a szerencsémet",luck);pending=luck}
 else if(x.end)btn("Új kalandot kezdek",restart);
 else x.c.forEach(([l,to,need])=>{const b=btn(l,()=>go(to));if(need&&!S.inv.includes(need)){b.disabled=true;b.textContent+=` (nincs: ${need})`;b.style.opacity=.5}})
@@ -704,14 +732,14 @@ $("voice").onclick=()=>{if(!window.speechSynthesis){$("note").textContent="Ez a 
 let last=null,got=false,cool=0;
 function motion(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;got=true;if(last&&Math.abs(a.x-last.x)+Math.abs(a.y-last.y)+Math.abs(a.z-last.z)>18){if(!busy&&pending&&Date.now()>cool)pending();if(shaken){shaken();cool=Date.now()+2500}}last={x:a.x,y:a.y,z:a.z}}
 $("shake").onclick=async()=>{wanted=true;const n=$("note"),no="A rázás itt nem elérhető, dobj a gombbal.";try{const M=window.DeviceMotionEvent;if(!M)throw 0;if(M.requestPermission&&await M.requestPermission()!=="granted")throw 0;addEventListener("devicemotion",motion);n.textContent="Rázd meg a telefont, amikor dobnod kell.";setTimeout(()=>{if(!got)n.textContent=no},1500)}catch(e){n.textContent=no}};
-function menu(){pending=null;said={};window.speechSynthesis&&speechSynthesis.cancel();turn++;const s=$("sheet");s.innerHTML="";s.hidden=true;$("page").innerHTML="<h1>Kaland, játék, kockázat <small style="font-size:.55em;opacity:.75">(v2 – átdolgozott)</small></h1><p>Válassz történetet!</p>";
+function menu(){pending=null;said={};window.speechSynthesis&&speechSynthesis.cancel();turn++;const s=$("sheet");s.innerHTML="";s.hidden=true;$("page").innerHTML="<h1>Kaland, játék, kockázat</h1><p>Válassz történetet!</p>";
 if(S.at)btn(`Folytatás: ${BOOKS[S.story||"b"][0]}`,()=>draw());
 for(const k in BOOKS)btn(`Új játék: ${BOOKS[k][0]}`,()=>{S=fresh();S.story=k;draw()})}
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!BOOKS[S.story])S=fresh();menu();
 </script>
 <script>
-function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"],stage:["#12052b","#c2308a"]}[k];
+function art(k,foe){const C={forest:["#14324a","#5f8f6e"],swamp:["#1d2b3a","#7a8f45"],tower:["#1b1740","#a0567a"],cave:["#0b0d18","#2f6f7a"],dragon:["#2a0b0b","#e0662a"],stage:["#12052b","#c2308a"],cinema:["#14060a","#6b1f2a"]}[k];
 let g=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${C[0]}"/><stop offset="1" stop-color="${C[1]}"/></linearGradient></defs><rect width="400" height="180" fill="url(#sky)"/>`;
 if(k!=="cave")g+=`<circle cx="320" cy="45" r="24" fill="#ffeec2"/><circle cx="320" cy="45" r="36" fill="#ffeec2" opacity=".2"/>`;
 const path=(d,f)=>g+=`<path d="${d}" fill="${f}"/>`;
@@ -719,6 +747,7 @@ if(k==="forest")for(let i=0;i<12;i++){const x=i*36,h=60+i*37%55;path(`M${x-26} 1
 if(k==="swamp"){path("M0 130Q100 110 200 135T400 125V180H0Z","#16251c");for(let i=0;i<30;i++)path(`M${i*14} 180q${i%3*4-4} -30 ${i%5*3-6} -${30+i*23%35}l3 0q0 30 3 ${30+i*23%35}Z`,"#0b140e")}
 if(k==="tower"){path("M0 150Q90 120 170 140T400 135V180H0Z","#17102b");path("M150 180V60h-8V40h12v10h10V40h14v10h10V40h12v20h-8v120Z","#0d0918");path("M169 90a7 7 0 0 1 14 0v14h-14Z","#ffc14d")}
 if(k==="cave"){let d="M0 0H400V50";for(let x=400;x>0;x-=40)d+=`L${x-20} ${30+x*7%60}L${x-40} 25`;path(d+"Z","#05060c");path("M0 180V120L60 150L120 135L200 165L280 140L340 160L400 115V180Z","#05060c");path("M190 150l10-28 10 28-10 8Z","#7ff3e0")}
+if(k==="cinema"){path("M70 25H330V115H70Z","#e8e4d6");path("M70 115L20 180H380L330 115Z","#ffffff18");for(let r=0;r<2;r++)for(let i=0;i<9;i++)path(`M${i*46+r*20-10} 180v-${30-r*8}q15-16 30 0v${30-r*8}Z`,r?"#3d0d14":"#220609")}
 if(k==="stage"){for(const x of [60,200,340])path(`M${x} 0L${x-55} 180H${x+55}Z`,"#ffffff22");path("M0 180V145H400V180Z","#0d0618");for(const x of [90,200,300])path(`M${x-9} 145V105h18v40ZM${x-8} 97a8 8 0 1 0 16 0a8 8 0 1 0-16 0M${x+5} 120l32-18 4 6-32 18Z`,"#0d0618")}
 if(k==="dragon"){path("M0 180V130L70 70L130 130L210 50L300 140L350 100L400 140V180Z","#170606");path("M140 180Q150 100 210 105Q270 100 280 180Z","#0a0202");path("M165 120L150 82L190 108ZM255 120L270 82L230 108Z","#0a0202");foe=1}
 if(foe)for(const x of [188,232])g+=`<ellipse cx="${x}" cy="138" rx="10" ry="5" fill="#ffd23f"><animate attributeName="ry" values="5;5;.5;5" dur="3s" repeatCount="indefinite"/></ellipse><rect x="${x-1}" y="134" width="2" height="8"/>`;
@@ -882,7 +911,7 @@ menu();
 <script>
 const draw5=draw,go5=go;
 go=(n,msg)=>{S.noflee=null;go5(n,msg)};
-draw=()=>{draw5();const to=STORIES[S.story||"b"].flee[S.at];if(S.foe&&S.hp>0&&to&&S.noflee!==S.at){const flee=()=>{if(busy)return;const v=[d(),d()];const prevLk=S.lk;anim([["Szerencsepróba a meneküléshez",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;const msg=`Szerencsepróba: <b>${r}</b> (szerencséd: ${prevLk}).<br>`+(ok?"<b>Sikerült megszöknöd!</b>":"<b>Nem sikerült elfutnod! (−2 életerő)</b>");showDiceResult(msg,()=>{S.lk=prevLk;flee()},()=>{if(ok)return go(to,`Szerencsepróba: ${r}. Sikerült megszöknöd!`);S.noflee=S.at;S.hp-=2;S.log=`Szerencsepróba: ${r}. Nem sikerült elfutnod, így harcolnod kell! (−2 életerő)`;draw()})},true)};btn("↩️ Visszafordulok (szerencsepróba)",flee)}};
+draw=()=>{draw5();const to=STORIES[S.story||"b"].flee[S.at];if(S.foe&&S.hp>0&&to&&S.noflee!==S.at){const flee=()=>{if(busy)return;const v=[d(),d()];anim([["Szerencsepróba a meneküléshez",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;if(ok)return go(to,`Szerencsepróba: ${r}. Sikerült elmenekülnie!`);S.noflee=S.at;S.hp-=2;S.log=`Szerencsepróba: ${r}. Nem sikerült elfutnod, így harcolnod kell! (−2 életerő)`;draw()})};btn("↩️ Visszafordulok (szerencsepróba)",flee)}};
 </script>
 <script>
 const unicum=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/gyógyital|Az ital/i.test(t.data))t.data=t.data.replace(/Gyógyital/g,"Unicum").replace(/gyógyital/g,"Unicum").replace("Az ital","Az Unicum")};
@@ -892,6 +921,7 @@ sheet=()=>{sheet0();if(S.story==="z")unicum(win)};
 </script>
 <style>.crit{position:fixed;inset:0;z-index:4;pointer-events:none;animation:crit .8s forwards}@keyframes crit{from{background:var(--c)}to{background:transparent}}.pad{touch-action:none;user-select:none;height:200px;display:grid;place-items:center;font-size:5rem;border:3px dashed #c9a24a;border-radius:12px;cursor:pointer}.beat{width:110px;height:110px;border-radius:50%;background:#c9a24a;animation:beat .7s infinite}@keyframes beat{0%{transform:scale(1.35)}40%,100%{transform:scale(.8)}}</style>
 <script>
+// Élő főmenü és kategóriánkénti zene
 const MOOD={fantasy:[1,550],horror:[.5,800],lany:[1.5,500],vicces:[1.33,330]};let mood=[1,550];
 const tone0=tone;tone=(f,l,t,v)=>tone0(f*mood[0],l,t,v);
 const retune=m=>{mood=m;if(timer){clearInterval(timer);timer=setInterval(beat,m[1])}};
@@ -905,6 +935,7 @@ const LIVE=[
 const menu8=menu,openCat0=openCat;
 menu=()=>{retune([1,550]);menu8();$("page").querySelectorAll(".card svg").forEach((s,i)=>s.insertAdjacentHTML("beforeend",LIVE[i]||""))};
 openCat=(k,n)=>{openCat0(k,n);retune(MOOD[k])};
+// Kalandtérkép
 const seenKey=()=>KEY+"_seen_"+(S.story||"b");
 const seen=()=>{try{return JSON.parse(localStorage.getItem(seenKey()))||[]}catch(e){return[]}};
 function map(){const nodes=BOOKS[S.story||"b"][1],links=x=>[...(x.c||[]).map(c=>c[1]),...(x.luck||[])],depth={1:0},q=[1];
@@ -918,6 +949,7 @@ open_(`<h2>🗺️ Kalandtérkép</h2><p>Arany: mostani utad. Szürke: korábban
 const go7=go,draw8=draw;
 const advance=(n,msg)=>{(S.path=S.path||[]).push(n);const s=seen();if(!s.includes(n))try{localStorage.setItem(seenKey(),JSON.stringify([...s,n]))}catch(e){}go7(n,msg)};
 draw=()=>{draw8();if(S.at&&(S.hp<=0||N[S.at].end))btn("🗺️ Kalandtérkép",map)};
+// Minijátékok
 function game(title,play,done){busy=true;win.innerHTML=`<div><h2>${title}</h2><div></div></div>`;win.hidden=false;
 play(win.firstChild.lastChild,ok=>{win.firstChild.lastChild.innerHTML=`<h3>${ok?"Sikerült! 🎉":"Nem jött össze… 😬"}</h3>`;setTimeout(()=>{win.hidden=true;busy=false;done(ok)},1200)})}
 function drums(el,end){el.innerHTML=`<p>Koppints a körre, amikor a legnagyobb! 8 ütemből 5 kell.</p><div class="pad"><div class="beat"></div></div><h3></h3>`;
@@ -935,10 +967,11 @@ go=(n,msg)=>{const z=S.story==="z";
 if(z&&S.at===12&&n===14)return game("Mortal Kombat a kapuban",combo,ok=>advance(ok?13:14,ok?"FLAWLESS VICTORY! Goro félreáll.":"Goro nem hatódott meg."));
 if(z&&S.at===16&&n===18){const d=S.hero==="geris";return game(d?"Dobpárbaj":"Mortal Kombat",d?drums:combo,ok=>advance(ok?18:19,ok?"Pisti leesett állal bámul.":"Pisti vigyorog."))}
 advance(n,msg)};
+// Kritikus dobás
 const hit0=hit;
-hit=(x,y)=>{let m="",c="";if(x===12){S.foe.hp-=2;m="💥 DUPLA HATOS! Extra sebzés (−2).<br>";c="#ffd23faa"}
-if(x===2){S.hp--;m=S.story==="z"?"🙈 Dupla egyes! Elpattant egy húr, és arcon vágott. (−1)<br>":"🙈 Dupla egyes! Elestél a saját lábadban. (−1)<br>";c="#c0262699"}
-const r=hit0(x,y);if(m){S.log=m.replace(/<[^>]+>/g," ")+S.log;const f=document.createElement("div");f.className="crit";f.style.setProperty("--c",c);document.body.append(f);setTimeout(()=>f.remove(),900);navigator.vibrate&&navigator.vibrate([80,60,160]);return m+r}return r};
+hit=(x,y)=>{let m="",c="";if(x===12){S.foe.hp-=2;m="💥 DUPLA HATOS! Extra sebzés (−2). ";c="#ffd23faa"}
+if(x===2){S.hp--;m=S.story==="z"?"🙈 Dupla egyes! Elpattant egy húr, és arcon vágott. (−1) ":"🙈 Dupla egyes! Elestél a saját lábadban. (−1) ";c="#c0262699"}
+hit0(x,y);if(m){S.log=m+S.log;draw();const f=document.createElement("div");f.className="crit";f.style.setProperty("--c",c);document.body.append(f);setTimeout(()=>f.remove(),900);navigator.vibrate&&navigator.vibrate([80,60,160])}};
 menu();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
@@ -953,8 +986,8 @@ article{animation:none;transform-origin:left center}article.turn{animation:turn2
 <script>
 const art0=art;art=(k,foe)=>{const stars=k==="cave"||k==="forest"||k==="swamp"?"":Array.from({length:18},(_,i)=>`<circle cx="${i*83%400}" cy="${i*37%80}" r="1.2" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="${2+i%3}s" repeatCount="indefinite"/></circle>`).join("");
 return art0(k,foe).replace("</svg>",`${stars}<ellipse class="fog" cx="120" cy="158" rx="190" ry="14" fill="#fff" opacity=".1"/><ellipse class="fog" style="animation-delay:-7s" cx="300" cy="140" rx="160" ry="10" fill="#fff" opacity=".08"/></svg>`)};
-const FACE={harcos:"🧝",tolvaj:"🥷",varazslo:"🧙",juro:"🎤",krisz:"🎸",szvob:"🎸",atis:"🎸",geris:"🥁"};
-const foeFace=n=>[[/farkas/i,"🐺"],[/csontőr/i,"💀"],[/boszorkány/i,"🧙‍♀️"],[/rém/i,"👹"],[/csuka/i,"🐟"],[/őr|gólem/i,"🗿"],[/sárkány/i,"🐉"],[/sófaló/i,"👾"],[/vaddisznó/i,"🐗"],[/kecske/i,"🐐"],[/muki/i,"🏍️"],[/mosómedve/i,"🦝"],[/karcsi/i,"🔌"],[/béka/i,"🐸"],[/egerek/i,"🐭"],[/báb$/i,"🎃"],[/sókapu|sóinda/i,"🧂"],[/disznó/i,"🐖"],[/madarak|sóvarjú/i,"🐦"],[/ökör/i,"🐂"],[/lovag/i,"⚔️"],[/bőregér/i,"🦇"],[/angolna/i,"🐍"],[/rák/i,"🦀"],[/agyag/i,"🗿"],[/nyúlvány|hordólakó|másod/i,"🧂"],[/vakond/i,"🐀"],[/bagoly/i,"🦉"],[/gyík/i,"🦎"],[/őrszem|ivadék/i,"🧂"],[/lidérc/i,"🏮"],[/varjú/i,"🐦‍⬛"],[/patkány/i,"🐀"],[/kesztyű/i,"🧤"],[/denevér/i,"🦇"],[/macska/i,"🐈‍⬛"],[/inda/i,"🌿"],[/lovag/i,"⚔️"],[/eb$|kutya/i,"🐕"],[/kölyök/i,"🧒"],[/csápos/i,"🐙"],[/sószolga|sóbábok/i,"🧂"],[/gúnár/i,"🪿"],[/tubás/i,"🎺"],[/kálmán/i,"👨‍🍳"],[/rajongó/i,"🤕"],[/örömapa/i,"🤵"],[/béla/i,"🧲"],[/goro/i,"💪"],[/pisti/i,"😎"],[/király/i,"👑"],[/vendel/i,"🧔"]].find(([r])=>r.test(n))?.[1]||"👹";
+const FACE={freddy:"🎬",sheep:"🐑",sorter:"🏀",gergo:"🦸",karoly:"🗝️",harcos:"🧝",tolvaj:"🥷",varazslo:"🧙",juro:"🎤",krisz:"🎸",szvob:"🎸",atis:"🎸",geris:"🥁"};
+const foeFace=n=>[[/farkas/i,"🐺"],[/csontőr/i,"💀"],[/boszorkány/i,"🧙‍♀️"],[/rém/i,"👹"],[/csuka/i,"🐟"],[/őr|gólem/i,"🗿"],[/sárkány/i,"🐉"],[/sófaló/i,"👾"],[/vaddisznó/i,"🐗"],[/kecske/i,"🐐"],[/kálmán$/i,"🍫"],[/sasquatch/i,"🦍"],[/tréninges/i,"🚐"],[/oscarjós/i,"🤖"],[/pityu/i,"🥋"],[/muki/i,"🏍️"],[/mosómedve/i,"🦝"],[/karcsi/i,"🔌"],[/béka/i,"🐸"],[/egerek/i,"🐭"],[/báb$/i,"🎃"],[/sókapu|sóinda/i,"🧂"],[/disznó/i,"🐖"],[/madarak|sóvarjú/i,"🐦"],[/ökör/i,"🐂"],[/lovag/i,"⚔️"],[/bőregér/i,"🦇"],[/angolna/i,"🐍"],[/rák/i,"🦀"],[/agyag/i,"🗿"],[/nyúlvány|hordólakó|másod/i,"🧂"],[/vakond/i,"🐀"],[/bagoly/i,"🦉"],[/gyík/i,"🦎"],[/őrszem|ivadék/i,"🧂"],[/lidérc/i,"🏮"],[/varjú/i,"🐦‍⬛"],[/patkány/i,"🐀"],[/kesztyű/i,"🧤"],[/denevér/i,"🦇"],[/macska/i,"🐈‍⬛"],[/inda/i,"🌿"],[/lovag/i,"⚔️"],[/eb$|kutya/i,"🐕"],[/kölyök/i,"🧒"],[/csápos/i,"🐙"],[/sószolga|sóbábok/i,"🧂"],[/gúnár/i,"🪿"],[/tubás/i,"🎺"],[/kálmán/i,"👨‍🍳"],[/rajongó/i,"🤕"],[/örömapa/i,"🤵"],[/béla/i,"🧲"],[/goro/i,"💪"],[/pisti/i,"😎"],[/király/i,"👑"],[/vendel/i,"🧔"]].find(([r])=>r.test(n))?.[1]||"👹";
 let last_={};
 const cat_=c=>{document.body.dataset.cat=c||"";document.body.dataset.story=""};
 const draw9=draw,menu9=menu,openCat9=openCat;
@@ -963,11 +996,25 @@ openCat=(k,n)=>{cat_(k);openCat9(k,n)};
 draw=()=>{draw9();const p=$("page"),k=S.story||"b",id=k+S.at;cat_(STORIES[k].cat);document.body.dataset.story=k;
 p.classList.remove("turn");if(last_.id!==id){p.classList.remove("hurt");p.offsetWidth;p.classList.add("turn")}
 const f=S.foe,max=f&&N[S.at].foe[2],prevF=last_.id===id?last_.foe:null;
-if(S.at&&(f||prevF!=null)&&N[S.at].foe){const name=N[S.at].foe[0],hp=f?f.hp:0,full=N[S.at].foe[2];
+if(S.at&&(f||prevF!=null)&&N[S.at].foe){const name=N[S.at].foe[0],hp=f?f.hp:0,full=mkFoe(N[S.at].foe).hp;
 const box=(face,label,v,m,hit)=>`<div class="f"><div class="p">${face}</div><div>${label}</div><div class="b"><i style="width:${Math.max(0,v/m*100)}%"></i></div><small>${Math.max(0,v)} / ${m}</small>${hit>0?`<div class="dmg">−${hit}</div>`:""}</div>`;
 $("art").insertAdjacentHTML("afterend",`<div class="vs">${box(FACE[S.hero]||"🧝","Te",S.hp,S.max,last_.id===id?last_.hp-S.hp:0)}<b>VS</b>${box(foeFace(name),name,hp,full,prevF!=null?prevF-hp:0)}</div>`)}
 last_={id,hp:S.hp,foe:f?f.hp:null}};
 menu();
+</script>
+<script>
+const pop=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/gyógyital|Az ital/i.test(t.data))t.data=t.data.replace(/gyógyital/gi,"Popcorn").replace("Az ital","A popcorn")};
+const draw10=draw,sheet10=sheet;
+draw=()=>{draw10();if(S.story==="f"){pop($("page"));pop($("sheet"))}};
+sheet=()=>{sheet10();if(S.story==="f")pop(win)};
+</script>
+<style>#res{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:1rem;background:#000b}#res>div{max-width:24rem;width:100%;max-height:90vh;overflow:auto;text-align:center;background:var(--page);border:2px solid #c9a24a;border-radius:8px;padding:1.25rem}#res p{font-size:1.4rem;font-weight:800;color:var(--red)}#res button{text-align:center}</style>
+<script>
+function result(msg,again){document.getElementById("res")?.remove();const o=document.createElement("div");o.id="res";o.setAttribute("role","dialog");o.innerHTML="<div><p></p></div>";o.querySelector("p").textContent=msg;
+const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{o.remove();f&&f()};o.firstChild.append(b)};
+if(again)add("🎲 Újradobás",fight);add(again?"Vissza a történethez":"Tovább");document.body.append(o)}
+const hit1=hit;hit=(x,y)=>{hit1(x,y);result(S.log,S.foe&&S.hp>0)};
+const go1=go;go=(n,msg)=>{go1(n,msg);if(msg&&msg.startsWith("Szerencsepróba")){const h=N[n].hp;result(msg+(h<0?` Sebződtél: ${-h} életerő.`:""))}};
 </script>
 </body>
 </html>
