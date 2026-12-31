@@ -240,7 +240,7 @@ menu();
 
 const draw5=draw,go5=go;
 go=(n,msg)=>{S.noflee=null;go5(n,msg)};
-draw=()=>{draw5();const to=STORIES[S.story||"b"].flee[S.at];if(S.foe&&S.hp>0&&to&&S.noflee!==S.at){const flee=()=>{if(busy)return;const v=[d(),d()];anim([["Szerencsepróba a meneküléshez",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;if(ok)return go(to,`Szerencsepróba: ${r}. Sikerült elmenekülnie!`);S.noflee=S.at;S.hp-=2;S.log=`Szerencsepróba: ${r}. Nem sikerült elfutnod, így harcolnod kell! (−2 életerő)`;draw()})};btn("↩️ Visszafordulok (szerencsepróba)",flee)}};
+draw=()=>{draw5();const to=STORIES[S.story||"b"].flee[S.at];if(S.foe&&S.hp>0&&to&&S.noflee!==S.at){const flee=()=>{if(busy)return;const v=[d(),d()];const k=S.lk;anim([[`Menekülés: legfeljebb ${k} kell`,v]],()=>{const r=v[0]+v[1],ok=r<=k;S.lk--;if(ok){go(to,`Szerencsepróba: ${r}. Sikerült elmenekülni!`);return luckPanel(true,r,k,"Sikerült elmenekülnöd.")}S.noflee=S.at;S.hp-=2;S.log=`Szerencsepróba: ${r}. Nem sikerült elfutnod, így harcolnod kell! (−2 életerő)`;draw();luckPanel(false,r,k,"Nem sikerült elfutnod: −2 életerő, és harcolnod kell.")})};btn("↩️ Visszafordulok (szerencsepróba)",flee)}};
 ;
 
 const unicum=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/gyógyital|Az ital/i.test(t.data))t.data=t.data.replace(/Gyógyital/g,"Unicum").replace(/gyógyital/g,"Unicum").replace("Az ital","Az Unicum")};
@@ -326,3 +326,23 @@ const pop=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;
 const draw10=draw,sheet10=sheet;
 draw=()=>{draw10();if(S.story==="m"){pop($("page"));pop($("sheet"))}};
 sheet=()=>{sheet10();if(S.story==="m")pop(win)};
+;
+/* Harc- és szerencse-eredmény középen */
+const CHANCE=[0,0,3,8,17,28,42,58,72,83,92,97,100];
+const need=k=>k<2?`A szerencséd ${Math.max(0,k)}, ezért ez most nem sikerülhet.`:`A két kocka összege legfeljebb ${Math.min(12,k)} lehet (a szerencséd ${k}). Esély: ${CHANCE[Math.min(12,k)]}%.`;
+function result(title,html,again){win.innerHTML=`<div style="text-align:center;margin-top:12vh"><h2>${title}</h2>${html}</div>`;
+const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{win.hidden=true;f&&f()};win.firstChild.append(b)};
+if(again)add("🎲 Újra dobok",again);add(again?"Vissza a történethez":"Tovább");win.hidden=false;win.scrollTop=0}
+const hit1=hit;
+hit=(x,y)=>{const f=S.foe,hp=S.hp,fhp=f.hp,sk=S.sk;win.hidden=true;hit1(x,y);
+const dealt=fhp-f.hp,got_=hp-S.hp,dead=S.hp<=0,won=!S.foe;
+result(dead?"💀 Elestél":won?"🏆 Győztél!":dealt>0&&!got_?"⚔️ Eltaláltad!":got_?"🩸 Megsebzett!":"🛡️ Kivédtétek",
+`<p>Te: ${x} (kocka) + ${sk} (ügyesség) = <b>${x+sk}</b><br>${f.name}: ${y} (kocka) + ${f.sk} (ügyesség) = <b>${y+f.sk}</b></p><p style="font-size:1.4rem">Te sebeztél: <b>${dealt}</b><br>Ő sebzett rajtad: <b>${got_}</b></p><p>Életerőd: ${Math.max(0,S.hp)}/${S.max} · ${f.name}: ${Math.max(0,f.hp)}</p>${x===12||x===2?`<p>${S.log.split("Te:")[0]}</p>`:""}`,
+dead||won?null:fight)};
+function luckPanel(ok,r,k,text){result(ok?"🍀 Szerencséd volt!":"🌧️ Nincs szerencséd",`<p style="font-size:1.4rem">Dobásod: <b>${r}</b><br>Ennyi vagy kevesebb kellett: <b>${k}</b></p><p>${text}</p><p>A szerencséd most ${S.lk} (minden próba 1 pontot elhasznál).</p>`)}
+luck=()=>{if(busy)return;win.hidden=true;const v=[d(),d()],k=S.lk;anim([[`Szerencsepróba: legfeljebb ${k} kell`,v]],()=>{const r=v[0]+v[1],ok=r<=k;S.lk--;go(N[S.at].luck[ok?0:1],`Szerencsepróba: ${r} (legfeljebb ${k} kellett). `+(ok?"Szerencséd volt!":"Nincs szerencséd."));luckPanel(ok,r,k,"")})};
+const draw11=draw;
+draw=()=>{draw11();const x=N[S.at],p=$("page");if(!S.at||S.hp<=0)return;
+const flee=[...p.querySelectorAll("button")].find(b=>b.textContent.includes("Visszafordulok"));
+const at=x.luck&&!S.foe?[...p.querySelectorAll("button")].find(b=>b.textContent.includes("Próbára")):flee;
+if(at)at.insertAdjacentHTML("beforebegin",`<p><small>🍀 ${need(S.lk)}</small></p>`)};

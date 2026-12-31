@@ -352,3 +352,17 @@ n(538,"Ferdén sikerült, az ujjaitok összeragadtak. Másodszorra, kisebb szőr
 n(539,"A ragasztás tart. Egy pillanatig büszkén nézitek, mintha ti rendeztétek volna az egész filmet.",[["Befűzitek",540]],{pot:1});
 n(540,"Minden a helyén. A kar a kezetekben, az éjszaka utolsó akadálya elhárult.",[["Jöhet a gépház",423]]);
 }
+{ // logikai javítások
+const T=(i,t)=>FBN[i].t=t,C=(i,to,label)=>FBN[i].c.forEach(c=>{if(c[1]===to)c[0]=label});
+T(160,"Ott álltok végre együtt a mozi előtt. Gergő Szegedről, FreddyD a város túlfeléről, Sorter és BlackSheep Kecskemétről, mindenki a maga kalandjával a háta mögött. A neonfelirat fele nem ég, a kirakatban egyetlen plakát lóg: éjféli titkos vetítés, a cím helyén kérdőjel. A megkönnyebbülés nagy, csakhogy az ajtó még zárva van, és a gyomrotok hangosan jelzi, hogy egész úton alig ettetek.");
+C(160,201,"Elütitek az időt a környéken");
+T(513,"A mozi toronyórája tizenegyet üt. A piac árusai pakolni kezdenek, és mire hátranéztek, a tér üres, mintha soha ott sem lett volna senki. A mozi ajtaja mögött végre fény gyullad.");
+T(214,"Az ajtó kinyílik, egy ősz jegyszedő int, hogy siessetek. Megtörlitek a cipőtöket, rendbe szeditek magatokat, amennyire lehet, és átléptek a küszöbön. Az éjszaka java még csak most kezdődik.");
+T(314,"A pult nyikorog, a bajnok keze lecsapódik. A TuneUP duzzogva félreáll. Az ősz jegyszedő, aki az egészet a függöny mögül figyelte, elégedetten bólint, és magához int benneteket.");
+T(162,"A jegyszedő, aki beengedett titeket, most közelebb hajol. Halkan elmondja, hogy a titkos teremhez három vetítésen keresztül vezet az út, és eddig még senki nem ért a végére épp ésszel. Választhattok: az egyes teremben romantikus szenvedés fut, a kettesben erdei rém, a vetítőfülke pedig sötét és csendes.");
+T(514,"A vágószoba egyik ócska polca elfordul, és mögötte egy óriási díszletraktár tárul elétek. Papírmasé sziklák, egy űrhajó fele, egy teljes vadnyugati kocsma homlokzata. A túlsó végén halvány zöld fény jelzi a továbbvezető utat.");
+T(526,"A zöld fény egy szűk ajtót világít meg. Kiléptek rajta, és a vágószoba túlsó végén találjátok magatokat, a díszletek mögöttetek maradtak.");
+C(178,180,"Irány a terem");C(179,180,"Irány a terem");
+for(const i of [178,179])FBN[i].c.forEach(c=>{if(c[0]==="Bementek"||c[0]==="Irány a terem")c[0]="Irány a terem ajtaja"});
+T(406,"A kabátsor mögött ajtó nyílik a személyzeti folyosóra. A falon megsárgult beosztás lóg: éjféli műszak, egyetlen név, ceruzával: Károly. A dátum több mint harminc éves, a ceruzanyom mégis frissnek látszik.");
+}
