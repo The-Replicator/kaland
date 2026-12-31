@@ -11,7 +11,9 @@ const STORIES={
  z:{flee:{10:11,54:55,105:104,124:125},title:"Z!enemi: 10 év, egy este",nodes:Z,cat:"vicces",art:"stage",hard:2,thief:"",heroes:BAND,text:"Jubileumi koncert, eltűnt hangszerek és egy titokzatos Király.",
     scene:n=>n>=101&&n<112?"tower":n>=112&&n<123?"forest":n>=2&&n<8?"tower":(n>=8&&n<12)||(n>=40&&n<48)||(n>=201&&n<=217)?"forest":"stage"},
  b:{flee:{5:4,8:9,34:33,115:113,145:142},title:"A Hamusárkány",nodes:B,cat:"fantasy",art:"dragon",hard:2,thief:"vaskampó",text:"Egy ellopott sárkánytojás, forró kutak és egy ébredő szörny.",
-    scene:n=>n<3||(n>=27&&n<=32)||(n>=101&&n<113)||(n>=137&&n<149)||(n>=441&&n<=460)||(n>=601&&n<=625)||(n>=651&&n<=675)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"}
+    scene:n=>n<3||(n>=27&&n<=32)||(n>=101&&n<113)||(n>=137&&n<149)||(n>=441&&n<=460)||(n>=601&&n<=625)||(n>=651&&n<=675)?"tower":[6,8,9,11].includes(n)?"swamp":n===15||(n>17&&n<26)?"dragon":"cave"},
+ e:{flee:{82:192,317:152},title:"Éjféli tolvaj – A Baziliszkusz Szeme",nodes:EJFELI,cat:"fantasy",art:"tower",hard:2,thief:"tőr",intro:EJFELI_INTRO,text:"A Feketehomok kikötői Tolvajok klánjának próbája: találd meg és lopd el a Baziliszkusz Szemét pirkadat előtt.",
+    scene:n=>n<100?"forest":n<200?"tower":n<300?"cave":"swamp"}
 };
 const fromStories=fn=>Object.fromEntries(Object.entries(STORIES).map(([k,v])=>[k,fn(v)]));
 const BOOKS=fromStories(v=>[v.title,v.nodes]);let N=B;
@@ -45,11 +47,11 @@ function luck(){if(busy)return;const v=[d(),d()];anim([["Szerencsepróba",v]],()
 function draw(){
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 N=BOOKS[S.story||"b"][1];const p=$("page"),s=$("sheet");p.innerHTML="";s.innerHTML="";pending=null;s.hidden=!S.at;
-if(!S.at){p.innerHTML=`<h1>${BOOKS[S.story||"b"][0]}</h1><p>Kaland, játék, kockázat: te vagy a hős. A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p")].map(x=>x.textContent).join(" "));return}
+if(!S.at){const intro=STORIES[S.story||"b"].intro||"";p.innerHTML=`<h1>${BOOKS[S.story||"b"][0]}</h1>${intro?`<p style="white-space:pre-line">${intro}</p>`:""}<p>Kaland, játék, kockázat: te vagy a hős. A kockák eldöntötték a képességeidet:</p><p><b>Ügyesség ${S.sk}, életerő ${S.hp}, szerencse ${S.lk}</b></p><p>Harcban mindketten két kockát dobtok, és hozzáadjátok az ügyességet. A kisebb eredmény 2 életerőt veszít. Szerencsepróbánál a két kocka összege legfeljebb a szerencséd lehet, és minden próba 1 pontot elhasznál.</p>`;btn("Elindulok",()=>go(1));btn("Új dobás",restart);pending=()=>anim([["Új hős",[d(),d()]]],restart);say([...p.querySelectorAll("p")].map(x=>x.textContent).join(" "));return}
 s.innerHTML=`<span>Ügyesség <b>${S.sk}</b></span><span>Életerő <b>${Math.max(0,S.hp)}/${S.max}</b></span><span>Szerencse <b>${S.lk}</b></span><span>Tárgyak: ${S.inv.join(", ")||"nincs"}</span>`;
 if(S.pot&&S.hp>0&&S.hp<S.max&&!N[S.at].end){const b=document.createElement("button");b.textContent=`Gyógyital (${S.pot})`;b.onclick=()=>{S.pot--;S.hp=Math.min(S.max,S.hp+6);S.log="Az ital felmelegít. (+6 életerő)";draw()};s.append(b)}
 const x=N[S.at],dead=S.hp<=0;
-p.innerHTML=`<h2>${S.at}</h2><p>${x.t}</p><p id="log">${S.log}</p>`;
+p.innerHTML=`<h2>${S.at}</h2><p style="white-space:pre-line">${x.t}</p><p id="log">${S.log}</p>`;
 if(dead){p.insertAdjacentHTML("beforeend","<p><b>Elfogyott az életerőd. A kalandod itt véget ért.</b></p>");btn("Új kalandot kezdek",restart)}
 else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name}: ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
 else if(x.luck){btn("Próbára teszem a szerencsémet",luck);pending=luck}
@@ -220,7 +222,7 @@ const win=document.createElement("div");win.id="win";win.hidden=true;document.bo
 function open_(html,extra){win.innerHTML=`<div>${html}</div>`;const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;win.firstChild.append(b)};extra&&extra(add);add("← Vissza",()=>win.hidden=true);win.hidden=false}
 const HEROES={harcos:["⚔️ Harcos","+1 ügyesség, +4 életerő"],tolvaj:["🗝️ Tolvaj","+2 szerencse, és nála van egy hasznos eszköz"],varazslo:["🔮 Varázsló","+2 gyógyital, +1 szerencse"]};
 function pickHero(k){const b=S.base||(S.base={sk:S.sk,hp:S.hp,lk:S.lk,pot:S.pot});Object.assign(S,b,{max:b.hp,inv:[],hero:k});const m=STORIES[S.story||"b"].heroes;if(m){const [,,sk,hp,lk,item]=m[k];S.sk+=sk;S.hp+=hp;S.max+=hp;S.lk+=lk;S.pot+=k==="atis"?1:0;S.inv=[item];said={};return draw()}
-if(k==="harcos"){S.sk++;S.hp+=4;S.max+=4}if(k==="tolvaj"){S.lk+=2;S.inv=[STORIES[S.story||"b"].thief]}if(k==="varazslo"){S.pot+=2;S.lk++}said={};draw()}
+if(k==="harcos"){S.sk++;S.hp+=4;S.max+=4}if(k==="tolvaj"){S.lk+=2;S.inv=[STORIES[S.story||"b"].thief]}if(k==="varazslo"){S.pot+=2;S.lk++}if(S.story==="e"){S.inv=["kard","Aranytallérok","kézilámpa","fáklya","tűzszerszám","élelem","hátizsák"];S.pot=1}said={};draw()}
 const KEYT=KEY+"_tro";
 const troph=()=>{try{return JSON.parse(localStorage.getItem(KEYT))||[]}catch(e){return[]}};
 const award=id=>{const t=troph();if(!t.includes(id)){t.push(id);try{localStorage.setItem(KEYT,JSON.stringify(t))}catch(e){}}};
