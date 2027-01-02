@@ -202,9 +202,58 @@ n(428,"A koli lépcsőházában Zsófi jön szembe pizsamában, két bögrével.
 n(429,"A konyhában odaégetitek a bundás kenyeret, ablakot nyittok, és a füstjelző így is megszólal. Az egész emelet kijön megnézni.",[["Megeszitek, ahogy van",430]]);
 n(430,"Fekete, ropogós és borzalmas. Mindketten hősies arccal rágjátok, aztán egyszerre tör ki belőletek a nevetés.",[["Beszélgettek a jövőről",431]]);
 n(431,"„Bárki jön vagy megy” – mondja Zsófi tele szájjal –, „a kövi koncertre együtt megyünk.” Kisujjal pecsételitek meg.",[["Megígéred",45]]);
+// bővítés 5: a visszatérő koncert
+for(const x of Object.values(N)){const map={41:501,42:521,43:541,45:561};if(x.c)x.c=x.c.map(([a,b,...r])=>[a,map[b]||b,...r])}
+// Bence: tavaszi koncert
+n(501,"Tavasz van, a hirdetőoszlopokon ott a Vaskapu új plakátja. Bence két jegyet lobogtat, pontosan úgy, ahogy egykor Zsófi. „Ott kezdődött” – mondja. – „Menjünk vissza, most már úgy, hogy tudom a neved.”",[["Igent mondasz",502],["Megkéred, hogy Zsófi is jöhessen",503]]);
+n(502,"Csak ti ketten. A klub előtt Bence megigazítja a sáladat, aztán zavartan közli, hogy készült valamivel, de még nem árulja el.",[["Bementek",504]]);
+n(503,"Zsófi tiltakozik, hogy ő nem lesz harmadik kerék, miközben már a cipőjét húzza. Bence szó nélkül elővesz egy harmadik jegyet. Előre gondolt rá.",[["Bementek",504]],{pot:1});
+n(504,"A pultnál vörös haj villan. Vivi az, egyedül, egy pohár limonádéval. Észrevett benneteket, és látszik rajta, hogy azon gondolkodik, elmeneküljön-e.",[["Odaköszönsz neki",505],["Úgy teszel, mintha nem látnád",506]]);
+n(505,"Vivi meglepődik, aztán halkan azt mondja, hogy sajnálja a hívásokat. Nehezen engedte el, de már jobban van. Koccintotok: ő limonádéval, te azzal, ami a kezedben maradt.",[["A színpad felé indultok",507]],{pot:1});
+n(506,"Egész este a hátadban érzed a jelenlétét, pedig amikor hátranézel, már sehol sincs. Bosszant, hogy még mindig bosszant.",[["A színpad felé indultok",507]],{hp:-1});
+n(507,"A zenekar belekezd abba a balladába. Bence a füledhez hajol: azt mondja, küldött egy üzenetet az énekesnek, hogy olvassa be a neveteket. Hogy eljutott-e hozzá, azt senki nem tudja.",[["Visszafojtott lélegzettel vársz",508]]);
+L(508,"Az énekes előhúz a zsebéből egy gyűrött cetlit, és hunyorogni kezd.",[509,510]);
+n(509,"„Ez a dal a debreceni lányé és a miskolci vonaté!” A tömeg ujjong, te pedig egyszerre sírsz és nevetsz.",[["Megcsókolod Bencét",41]],{pot:1});
+n(510,"„Boldog névnapot, Benedek!” – kiáltja az énekes. Bence arca megnyúlik. A dal attól még ugyanolyan szép, és te elénekled neki az egészet, hamisan, egyenesen a fülébe.",[["Nevetve hazaindultok",41]]);
+// Dani: az első igazi koncert
+n(521,"Tavasszal a Vaskapu újra Debrecenbe jön. Dani bevallja, hogy még soha életében nem volt rockkoncerten. Füldugót, esőkabátot és két szendvicset hozott.",[["Elkobzod a szendvicseket",522],["Hagyod, hadd készüljön",523]]);
+n(522,"A biztonsági őr amúgy is elvette volna. Dani gyászosan néz a kuka felé, aztán megeszi mind a kettőt a bejárat előtt, gyorsított felvételben.",[["Bementek",524]]);
+n(523,"A szendvics az esőkabát zsebében lapul, és a második számnál már inkább szendvicskrém. Dani szerint így is finom.",[["Bementek",524]],{pot:1});
+n(524,"A tömeg megindul, és Dani arcára kiül a rémület. Egy lelkes, kétméteres rajongó pörögve közeledik felétek.",[["Dani elé állsz",525],["Arrébb rántod Danit",526]]);
+n(525,"A fickó szerint a koncert küzdősport. Te úgy döntesz, ma nem vitatkozol vele szavakkal.",[["Helyreáll a rend",527]],{foe:["Pörgő rajongó",6,6]});
+L(526,"Megragadod a kabátujját, és oldalra ugrotok.",[527,528]);
+n(528,"Megcsúszol egy sörfolton, és mindketten a földön kötöttök ki. Az óriás bocsánatot kér, és egy mozdulattal talpra állít benneteket.",[["Feljebb mentek a karzatra",527]],{hp:-2});
+n(527,"A ráadásnál Dani már ugrál, a szöveget nem tudja, de rendíthetetlenül üvölti a saját változatát. Aztán egyszer csak megáll, és téged néz, ahogy énekelsz. „Most először látom” – mondja. – „És tényleg olyan.”",[["Énekelsz tovább, neki",529],["Bevonod a közös éneklésbe",530]]);
+n(529,"Becsukod a szemed. Amikor kinyitod, még mindig néz, és nem veszi elő a telefonját. Ezt csak magának akarja megtartani.",[["Hazafelé indultok",42]],{pot:1});
+n(530,"A refrént harmadszorra sikerül eltalálnia. Olyan büszke magára, hogy a villamoson is énekli, amíg a vezető meg nem kéri, hogy hagyja abba.",[["Hazafelé indultok",42]]);
+// Marci: a búcsúkoncert
+n(541,"Az elutazás előtti estén a Vaskapu évzáró koncertet ad. Marci egy technikusi karszalagot csatol a csuklódra. „Ma nem a tömegből nézed” – mondja.",[["Segítesz neki a színpad mögött",542],["Inkább az első sorba állsz",543]]);
+n(542,"Kábelt tekersz, vizet hordasz, és rájössz, hogy a varázslat mögött rengeteg ragasztószalag van. Marci menet közben megmutatja, hogyan kell nyolcas alakban feltekerni a kábelt.",[["Kezdődik a koncert",544]],{pot:1});
+n(543,"A korlátnak nyomódsz, a basszus a bordáidban dobog. Néha látod Marci göndör fejét a függöny mögött: téged keres.",[["Kezdődik a koncert",544]]);
+n(544,"A harmadik szám közepén elnémul az énekes gitárja. Marci a másik oldalon ragadt, a tartalék zsinór pedig pont a te közeledben hever.",[["Megpróbálod bedugni",545],["Integetsz Marcinak",546]]);
+L(545,"Sötétben tapogatózol a sok egyforma dugó között.",[547,548]);
+n(547,"Jó helyre dugtad. A gitár felharsan, az énekes hátrafordul, és meghajol előtted. Marci úgy néz rád, mintha épp megmentetted volna a világot.",[["Jön a ráadás",549]],{pot:1});
+n(548,"Rossz helyre dugtad, és a dobos mikrofonja visít egy hatalmasat. Marci két ugrással ott terem, és megoldja. Csak a füled cseng még sokáig.",[["Jön a ráadás",549]],{hp:-2});
+n(546,"Marci azonnal érti a jelet, átvetődik két erősítőn, és tíz másodperc alatt helyreáll a rend.",[["Jön a ráadás",549]]);
+n(549,"Ráadásnak az énekes bejelenti, hogy a technikusuk írt egy dalt. Marci sápadtan, gitárral a kezében áll a fénybe. A második versszaknál megint elakad, ugyanott, mint a próbateremben.",[["Bedúdolod neki a folytatást",550],["Biztatóan ránézel",551]]);
+n(550,"Először csak ő hallja, aztán az első sor, aztán az egész terem. Marci rád mosolyog, és végigviszi a dalt.",[["Eljön a búcsú",43]],{pot:1});
+n(551,"Rád néz, vesz egy levegőt, és magától megtalálja a folytatást. Ezt egyedül kellett befejeznie.",[["Eljön a búcsú",43]]);
+// Zsófi: barátnők a színpadon
+n(561,"Tavaszra kiderül, hogy a Vaskapu vokálversenyt hirdet: a győztes pár felléphet velük egy dal erejéig. Zsófi már be is nevezett benneteket, természetesen kérdezés nélkül.",[["Belemész, és gyakoroltok",562],["Emlékezteted a fogadalmatokra",563]]);
+n(563,"„Azt fogadtuk meg, hogy fiú miatt nem hazudunk” – vágja rá. – „Ez nem fiú, és nem hazudtam. Csak elfelejtettem szólni.” Ezzel nehéz vitatkozni.",[["Sóhajtasz, és gyakoroltok",562]]);
+n(562,"Egy hétig zeng a koli zuhanyzója. A szomszéd szoba először dörömböl, aztán süteményt hoz, végül kottát.",[["Eljön a verseny napja",564]],{pot:1});
+n(564,"Az öltözőben egy flitteres duó méreget benneteket. „Ti is énekelni fogtok? Milyen bátrak.” Zsófi magabiztossága egy pillanat alatt elpárolog.",[["Visszavágsz",565,V],["Zsófi kezét fogod",566],["A megérzésedre hallgatva más dalt választasz",567,M]]);
+n(565,"„Bátrak bizony: mi flitter nélkül is látszunk.” Zsófi felprüszköl, és a félelme azonnal elszáll.",[["Színpadra léptek",568]],{pot:1});
+n(566,"A tenyere jéghideg. Addig szorítod, amíg vissza nem szorít. „Ha elrontjuk, együtt rontjuk el” – mondod.",[["Színpadra léptek",568]]);
+n(567,"A lassú balladát választjátok, azt, amit hajnalban szoktatok dúdolni. Ezt álmotokból felébredve is tudjátok.",[["Színpadra léptek",569]]);
+L(568,"A reflektor vakít, az első hang a torkodban várakozik.",[569,570]);
+n(569,"A két hang úgy simul össze, ahogy csak azoké tud, akik évek óta egy szobában alszanak. A végén egy pillanatig néma csend, aztán robban a terem.",[["Meghajoltok",571]],{pot:1});
+n(570,"Zsófi elfelejti a szöveget, te pedig olyan magasról indítasz, hogy nincs visszaút. A második refrénnél feladjátok a méltóságot, és csak élvezitek. A közönség veletek nevet.",[["Meghajoltok",572]],{hp:-2});
+n(571,"Megnyertétek. A Vaskapu mellett állva énekeltek, Zsófi pedig végig a te kezedet fogja. GYŐZTES VÉGE: Két hang, egy szoba.");
+n(572,"Nem ti nyertetek, de az énekes a végén odajön: ennyire jókedvű produkciót rég látott. Kaptok két aláírt pólót és egy életre szóló történetet.",[["Hazaindultok",45]]);
 STORIES.l={flee:{29:121},title:"Három üzenet",nodes:N,cat:"lany",art:"stage",hard:1,thief:"",text:"Egy debreceni koncert, három fiú és rengeteg félreértés.",
 heroes:{alom:["💖 Az álmodozó","Női megérzés. +2 szerencse",0,0,2,M],vagany:["🔥 A vagány","Éles nyelv. +2 ügyesség",2,0,0,V],talp:["🌿 A kitartó","Zsófi barátsága. +4 lelkierő",0,4,0,Z]},
-scene:n=>(n>=5&&n<12)||(n>=101&&n<105)?"stage":(n>=16&&n<28)||(n>=125&&n<128)?"forest":n>=41&&n<46?"cinema":n>=224&&n<233?"forest":"tower"};
+scene:n=>n>=501?"stage":(n>=5&&n<12)||(n>=101&&n<105)?"stage":(n>=16&&n<28)||(n>=125&&n<128)?"forest":n>=41&&n<46?"cinema":n>=224&&n<233?"forest":"tower"};
 BOOKS.l=[STORIES.l.title,N];CAT_OF.l="lany";INFO.l=["stage",1,STORIES.l.text];
 if(typeof FACE!=="undefined")Object.assign(FACE,{alom:"💖",vagany:"🔥",talp:"🌿"});
 const words=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())if(/leterő|gyógyital/i.test(t.data))t.data=t.data.replace(/Életerő/g,"Lelkierő").replace(/életerő/g,"lelkierő").replace(/gyógyital/gi,"Kakaó")};
