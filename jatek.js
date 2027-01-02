@@ -44,6 +44,22 @@ let r=`Te: ${a}, ellenfél: ${b}. `;
 if(a>b){f.hp-=2;r+="Eltaláltad! (−2)"}else if(b>a){S.hp-=2;r+="Megsebzett! (−2 életerő)"}else r+="Kivédtétek egymást.";
 if(f.hp<=0){r+=` Legyőzted: ${f.name}.`;S.foe=null}S.log=r;draw()}
 function luck(){if(busy)return;const v=[d(),d()];anim([["Szerencsepróba",v]],()=>{const r=v[0]+v[1],ok=r<=S.lk;S.lk--;go(N[S.at].luck[ok?0:1],`Szerencsepróba: ${r}. `+(ok?"Szerencséd volt!":"Nincs szerencséd."))})}
+function skillCheck(){
+if(busy)return;
+const x=N[S.at],c=x.check;
+let limit=c.stat==="sk"?S.sk:c.stat==="hp"?S.hp:0;
+if(c.stat==="wager"){
+const answer=prompt("Hány Aranytallért ajánlasz fel?");
+if(answer===null)return;
+limit=Math.max(0,Math.floor(Number(answer)||0));
+}
+const v=Array.from({length:c.dice||2},()=>d());
+anim([[c.stat==="wager"?"Ajánlati próba":c.stat==="hp"?"Életerőpróba":"Ügyességpróba",v]],()=>{
+const total=v.reduce((a,b)=>a+b,0),ok=total<=limit+(c.mod||0);
+if(!ok&&c.damageFail)S.hp-=c.damageFail;
+go(ok?c.success:c.fail,`${c.stat==="wager"?"Ajánlat":c.stat==="hp"?"Életerő":"Ügyesség"}próba: ${total}. Határérték: ${limit}. `+(ok?"Sikerült!":"Nem sikerült.")+(c.damageFail&&!ok?` (−${c.damageFail} életerő)`:""));
+});
+}
 function draw(){
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
 N=BOOKS[S.story||"b"][1];const p=$("page"),s=$("sheet");p.innerHTML="";s.innerHTML="";pending=null;s.hidden=!S.at;
@@ -55,6 +71,10 @@ p.innerHTML=`<h2>${S.at}</h2><p style="white-space:pre-line">${x.t}</p><p id="lo
 if(dead){p.insertAdjacentHTML("beforeend","<p><b>Elfogyott az életerőd. A kalandod itt véget ért.</b></p>");btn("Új kalandot kezdek",restart)}
 else if(S.foe){p.insertAdjacentHTML("beforeend",`<p>${S.foe.name}: ügyesség ${S.foe.sk}, életerő ${S.foe.hp}</p>`);btn("Dobok a harchoz",fight);pending=fight}
 else if(x.luck){btn("Próbára teszem a szerencsémet",luck);pending=luck}
+else if(x.check){btn("🎲 Dobok a kockákkal",skillCheck);pending=skillCheck;
+const hidden=x.check.hide||[];
+x.c.forEach(([l,to,need],i)=>{if(hidden.includes(i))return;const b=btn(l,()=>go(to));if(need&&!S.inv.includes(need)){b.disabled=true;b.textContent+=` (nincs: ${need})`;b.style.opacity=.5}})
+}
 else if(x.end)btn("Új kalandot kezdek",restart);
 else x.c.forEach(([l,to,need])=>{const b=btn(l,()=>go(to));if(need&&!S.inv.includes(need)){b.disabled=true;b.textContent+=` (nincs: ${need})`;b.style.opacity=.5}})
 if(said.at!==S.at)say(S.log+" "+x.t+(dead?" A kalandod véget ért.":""));else if(said.log!==S.log)say(S.log+(dead?" A kalandod véget ért.":""));said={at:S.at,log:S.log}
@@ -110,7 +130,7 @@ aiBox.onchange=async()=>{ticket++;tape.pause();if(!aiBox.value){note("");return}
 tape.src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";tape.play().catch(()=>{});
 talk=true;$("voice").textContent="Mesélő kikapcsolása";note("MI-hang betöltése…");
 try{ai=ai||await makeAI();const p=$("page").querySelector("p");say(p.textContent)}catch(e){note("Az MI-hang itt nem tölthető be.")}};
-say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];tape.onended=null;const o=x&&!S.foe&&!x.luck&&!x.end&&S.hp>0?x.c.filter(c=>!c[2]||S.inv.includes(c[2])).map(c=>c[0]):[],q=S.foe&&S.hp>0&&STORIES[S.story||"b"].flee[S.at]&&S.noflee!==S.at?" Mit választasz: megküzdesz, vagy visszafordulsz?":o.length?` Mit választasz: ${o.join(", vagy ")}?`:"";if(x&&t.includes(x.t)){tape.onended=()=>{tape.onended=null;if(q)say0(q)};tape.src=`hang/${S.story||"b"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError"){tape.onended=null;say0(t+q)}})}else say0(t+q)};
+say=t=>{ticket++;tape.pause();if(!talk)return;window.speechSynthesis&&speechSynthesis.cancel();turn++;const x=S.at&&N[S.at];tape.onended=null;const o=x&&!S.foe&&!x.luck&&!x.check&&!x.end&&S.hp>0?x.c.filter(c=>!c[2]||S.inv.includes(c[2])).map(c=>c[0]):[],q=S.foe&&S.hp>0&&STORIES[S.story||"b"].flee[S.at]&&S.noflee!==S.at?" Mit választasz: megküzdesz, vagy visszafordulsz?":o.length?` Mit választasz: ${o.join(", vagy ")}?`:"";if(x&&t.includes(x.t)){tape.onended=()=>{tape.onended=null;if(q)say0(q)};tape.src=`hang/${S.story||"b"}-${S.at}.mp3`;tape.play().catch(e=>{if(e.name!=="AbortError"){tape.onended=null;say0(t+q)}})}else say0(t+q)};
 menu=()=>{ticket++;tape.pause();note("");menu1()};
 $("voice").addEventListener("click",()=>{if(!talk){ticket++;tape.pause()}});
 for(let i=0;i<14;i++){const e=document.createElement("span");e.className="ember";e.style.cssText=`left:${i*29%100}%;animation-duration:${7+i%6}s;animation-delay:-${i*1.3}s`;document.body.append(e)}
@@ -348,37 +368,3 @@ draw=()=>{draw11();const x=N[S.at],p=$("page");if(!S.at||S.hp<=0)return;
 const flee=[...p.querySelectorAll("button")].find(b=>b.textContent.includes("Visszafordulok"));
 const at=x.luck&&!S.foe?[...p.querySelectorAll("button")].find(b=>b.textContent.includes("Próbára")):flee;
 if(at)at.insertAdjacentHTML("beforebegin",`<p><small>🍀 ${need(S.lk)}</small></p>`)};
-
-
-/* Éjféli tolvaj: automatikus ügyesség- és képességpróbák */
-const drawChecksBase=draw;
-function runStoryCheck(x){
-  if(busy||!x||!x.check)return;
-  const z=x.check;let target;
-  if(z.stat==='wager'){
-    const answer=prompt('Hány aranytallért ajánlasz fel?','1');
-    if(answer===null)return;target=Math.max(0,Math.floor(Number(answer)));
-    if(!Number.isFinite(target))return alert('Adj meg egy számot.');
-  }else target=z.stat==='hp'?Math.max(0,S.hp):z.stat==='lk'?Math.max(0,S.lk):S.sk;
-  const count=z.dice||2,vals=Array.from({length:count},()=>d());
-  const total=vals.reduce((a,b)=>a+b,0)+(z.mod||0);
-  anim([[count===1?'Próbadobás':'Ügyességpróba',vals]],()=>{
-    const ok=total<=target;
-    if(!ok&&z.damageFail)S.hp-=z.damageFail;
-    const dest=ok?z.success:z.fail;
-    const msg=`Automatikus próba: ${vals.join(' + ')}${z.mod?` ${z.mod>0?'+':''}${z.mod}`:''} = ${total}; határ: ${target}. `+(ok?'Sikerült!':'Nem sikerült.');
-    go(dest,msg);
-    result(ok?'🎯 Sikeres próba':'🎲 Sikertelen próba',`<p>Dobás: <b>${vals.join(' + ')}${z.mod?` ${z.mod>0?'+':''}${z.mod}`:''} = ${total}</b></p><p>Elérendő érték: <b>${target}</b></p><p>${ok?'Sikerült!':`Nem sikerült.${z.damageFail?` −${z.damageFail} életerő.`:''}`}</p>`);
-  });
-}
-draw=()=>{
-  drawChecksBase();
-  if(S.story!=='e'||!S.at||S.hp<=0)return;
-  const x=N[S.at],z=x&&x.check;if(!z)return;
-  const p=$('page');
-  for(const i of z.hide||[]){const c=x.c&&x.c[i];if(!c)continue;
-    const b=[...p.querySelectorAll('button')].find(q=>q.textContent.startsWith(c[0]));if(b)b.hidden=true;
-  }
-  const b=document.createElement('button');b.textContent=z.stat==='wager'?'🎲 Ajánlat és dobás':z.dice===1?'🎲 Dobok egy kockával':'🎲 Automatikus próbadobás';b.onclick=()=>runStoryCheck(x);
-  const first=p.querySelector('button');if(first)first.before(b);else p.append(b);
-};
