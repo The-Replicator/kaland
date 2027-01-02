@@ -368,3 +368,32 @@ draw=()=>{draw11();const x=N[S.at],p=$("page");if(!S.at||S.hp<=0)return;
 const flee=[...p.querySelectorAll("button")].find(b=>b.textContent.includes("Visszafordulok"));
 const at=x.luck&&!S.foe?[...p.querySelectorAll("button")].find(b=>b.textContent.includes("Próbára")):flee;
 if(at)at.insertAdjacentHTML("beforebegin",`<p><small>🍀 ${need(S.lk)}</small></p>`)};
+
+
+// 278. fejezet: automatikus, kétkockás ügyességpróba
+const drawBefore278Roll=draw;
+function roll278(){
+ if(busy)return;
+ const q=N[S.at].roll;
+ const v=[d(),d()];
+ anim([[q.label||"Ügyességpróba",v]],()=>{
+   const total=v[0]+v[1],target=S.sk,ok=total<=target;
+   go(ok?q.success:q.failure,
+      `Ügyességpróba: ${v[0]} + ${v[1]} = ${total}. `+
+      (ok?`Sikerült (ügyesség: ${target})!`:`Nem sikerült (ügyesség: ${target}).`));
+ });
+}
+draw=()=>{
+ drawBefore278Roll();
+ if(S.story==="e" && Number(S.at)===278 && S.hp>0){
+   const p=$("page");
+   // Remove any old, self-declared outcome buttons that may remain from a saved/older story.
+   [...p.querySelectorAll("button")].forEach(b=>{
+     if(/dobott összeg|összeg nagyobb|ügyesség pontjaid/i.test(b.textContent))b.remove();
+   });
+   if(![...p.querySelectorAll("button")].some(b=>b.dataset.roll278==="1")){
+     const b=btn("🎲 Dobok a két kockával",roll278);
+     b.dataset.roll278="1";
+   }
+ }
+};
